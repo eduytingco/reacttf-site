@@ -630,22 +630,28 @@ function initBrandLetters() {
 }
 /* Report-a-crime (geolocation-based Google search)
    -------------------------------------------------------------------------- */
-function initReportCrime() {
-    const link = $('#report-a-crime');
-    if (!link)
+function openReportCrimeSearch() {
+    const fallback = 'https://www.google.com/search?q=how+to+report+a+crime+near+me';
+    if (!navigator.geolocation) {
+        window.open(fallback, '_blank');
         return;
-    link.addEventListener('click', (e) => {
-        e.preventDefault();
-        const fallback = 'https://www.google.com/search?q=how+to+report+a+crime+near+me';
-        if (!navigator.geolocation) {
-            window.open(fallback, '_blank');
-            return;
-        }
-        navigator.geolocation.getCurrentPosition((pos) => {
-            const q = encodeURIComponent(`how to report a crime near ${pos.coords.latitude},${pos.coords.longitude}`);
-            window.open(`https://www.google.com/search?q=${q}`, '_blank');
-        }, () => window.open(fallback, '_blank'));
-    });
+    }
+    navigator.geolocation.getCurrentPosition((pos) => {
+        const q = encodeURIComponent(`how to report a crime near ${pos.coords.latitude},${pos.coords.longitude}`);
+        window.open(`https://www.google.com/search?q=${q}`, '_blank');
+    }, () => window.open(fallback, '_blank'));
+}
+function initReportCrime() {
+    const links = [
+        ...$$('#report-a-crime'),
+        ...$$('.report-crime-link'),
+    ];
+    for (const link of links) {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            openReportCrimeSearch();
+        });
+    }
 }
 /* Dev: column overlay toggle (remove for production)
    -------------------------------------------------------------------------- */
