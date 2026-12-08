@@ -754,6 +754,28 @@ function initBrandLetters(): void {
   }
 }
 
+/* Report-a-crime (geolocation-based Google search)
+   -------------------------------------------------------------------------- */
+
+function initReportCrime(): void {
+  const link = $<HTMLElement>('#report-a-crime');
+  if (!link) return;
+  link.addEventListener('click', (e: MouseEvent) => {
+    e.preventDefault();
+    const fallback = 'https://www.google.com/search?q=how+to+report+a+crime+near+me';
+    if (!navigator.geolocation) { window.open(fallback, '_blank'); return; }
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        const q = encodeURIComponent(
+          `how to report a crime near ${pos.coords.latitude},${pos.coords.longitude}`,
+        );
+        window.open(`https://www.google.com/search?q=${q}`, '_blank');
+      },
+      () => window.open(fallback, '_blank'),
+    );
+  });
+}
+
 /* Dev: column overlay toggle (remove for production)
    -------------------------------------------------------------------------- */
 
@@ -777,6 +799,7 @@ async function main(): Promise<void> {
   initMenu();
   initSearch();
   $$<HTMLElement>('.carousel').forEach((c) => initCarousel(c));
+  initReportCrime();
   initColumnToggle();
 }
 
