@@ -213,9 +213,9 @@
         ? '<td class="media-col-action"><button class="media-delete" type="button" data-id="' + r.id + '" aria-label="Delete entry">&times;</button></td>'
         : '';
       return '<tr>'
-        + '<td>' + escHtml(r.publication) + '</td>'
-        + '<td>' + articleCell + '</td>'
-        + '<td>' + escHtml(formatDate(r.release_date)) + '</td>'
+        + '<td data-label="Publication">' + escHtml(r.publication) + '</td>'
+        + '<td data-label="Article">' + articleCell + '</td>'
+        + '<td data-label="Release Date">' + escHtml(formatDate(r.release_date)) + '</td>'
         + deleteCell
         + '</tr>';
     }).join('');

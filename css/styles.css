@@ -1605,6 +1605,43 @@ body[data-animate] .brand-tagline {
   cursor: not-allowed;
 }
 
+@media (max-width: 639px) {
+  .media-table thead {
+    display: none;
+  }
+  .media-table tbody tr {
+    display: block;
+    padding: 16px;
+    margin-bottom: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+  }
+  .media-table tbody tr:hover {
+    background: var(--accent-soft);
+  }
+  .media-table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 4px 0;
+    border: 0;
+  }
+  .media-table td::before {
+    content: attr(data-label);
+    flex-shrink: 0;
+    margin-right: 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .media-table .media-col-action {
+    justify-content: flex-end;
+    width: auto;
+  }
+}
 .media-loading,
 .media-empty {
   color: var(--muted);
