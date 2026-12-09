@@ -144,39 +144,55 @@
     "pig-butchering": {
       "category": "crimes",
       "titleKey": "crimes.pigButchering",
-      "intro": "",
+      "intro": "A pig butchering scam is a type of online fraud where scammers build a romantic relationship with a victim, then manipulate them into investing in fake cryptocurrency or other schemes, ultimately stealing their money. The term alludes to the practice of fattening a hog before slaughter. More recently, it refers to how scammers feed their victims with promises of romance and riches before taking all their money.",
       "sections": [
         {
-          "heading": "Types of High-Tech Crimes",
-          "paragraphs": [],
-          "list": [
-            "Hacking and Unauthorized Access – Gaining unauthorized access to computer systems or networks, often to steal data or disrupt services.",
-            "Malware and Viruses – Distributing malicious software designed to damage computer systems, steal information, or disrupt operations.",
-            "Fraud and Identity Theft – Using technology to defraud individuals or businesses, such as through phishing scams or identity theft.",
-            "Data Breaches – Unauthorized access and disclosure of confidential or sensitive data.",
-            "Cyberstalking and Cyberbullying – Harassing or intimidating individuals through online means.",
-            "Intellectual Property Theft – Stealing copyrighted material, patents, or trade secrets.",
-            "Ransomware – Attacking computer systems with malicious software, demanding payment for the return of access or data.",
-            "Dark Web Activities – Using the dark web for illegal activities, such as trading illegal goods or engaging in cybercrime operations."
+          "heading": "How it works",
+          "paragraphs": []
+        },
+        {
+          "heading": "Building a Relationship",
+          "paragraphs": [
+            "Scammers start by creating a fake online persona, often using stolen photos or fabricated profiles. They will engage in conversations, building a relationship with their target, often claiming to have met through a mutual friend or through dating apps."
           ]
         },
         {
-          "heading": "Understand common crimes and risks online",
+          "heading": "Luring into Investment",
+          "paragraphs": [
+            "Once trust is established, the scammer will introduce a fake investment opportunity, often involving cryptocurrency. They may even allow the victim to withdraw a small amount initially to build confidence."
+          ]
+        },
+        {
+          "heading": "Exploiting the Relationship",
+          "paragraphs": [
+            "The scammer will then pressure the victim to invest larger amounts, promising quick and significant returns. They may use the established relationship to exert influence and control."
+          ]
+        },
+        {
+          "heading": "The Butchering Stage",
+          "paragraphs": [
+            "Once the victim has invested a significant sum, the scammer will refuse to allow withdrawals from the supposed investment accounts and will come up with one excuse after another for why if the victim pays just a little more money, they'll be able to get their money out. The scammers will often continue to correspond with the victim as long as there might be any chance that they will contribute more money to the scam. They are not satisfied until they take everything they can, leaving the victim financially ruined."
+          ]
+        },
+        {
+          "heading": "Key characteristics of pig butchering scams",
           "paragraphs": [],
           "list": [
-            "Business email compromise (BEC) scams exploit the fact that so many of us rely on email to conduct business—both personal and professional—and it's one of the most financially damaging online crimes.",
-            "Identity theft happens when someone steals your personal information, like your Social Security number, and uses it to commit theft or fraud.",
-            "Ransomware is a type of malicious software, or malware, that prevents you from accessing your computer files, systems, or networks and demands you pay a ransom for their return.",
-            "Online predators are a growing threat to young people.",
-            "More common crimes and scams"
+            "Online romance – Scammers use fake profiles and build romantic relationships to gain trust and control.",
+            "Fake investment schemes – They offer unrealistic investment opportunities, often involving cryptocurrency.",
+            "Emotional manipulation – Scammers use tactics like love bombing and guilt-tripping to pressure victims into investing.",
+            "Inability to realize supposed earnings – Once the victim tries to make significant withdrawals to realize their supposed earnings, excuses are offered for why such a withdrawal is not allowed and additional contributions are required to enable them—but the excuses never end."
           ]
         },
         {
           "heading": "How to Protect Yourself",
           "paragraphs": [],
           "list": [
-            "Taking the right security measures and being alert and aware when connected are key ways to prevent cyber intrusions and online crimes.",
-            "Learn how to protect your computer, network, and personal information."
+            "Be wary of unsolicited messages – Especially those from unknown contacts or those claiming to have met through a dating app.",
+            "Don't share personal information – Avoid sharing financial details or other personal information with people you haven't met in person.",
+            "Research investment opportunities – Before investing, research the investment and the person or company offering it.",
+            "Don't fall for unrealistic promises – Be skeptical of promises of guaranteed returns or quick riches.",
+            "Be vigilant – If something feels off or too good to be true, it probably is."
           ]
         }
       ]
