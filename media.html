@@ -104,6 +104,8 @@
   var form = document.getElementById('media-form');
   var msg = document.getElementById('form-msg');
 
+  var CACHE_KEY = 'media_cache';
+  var CACHE_TTL = 5 * 60 * 1000;
   var sortAsc = false;
   var mediaRows = [];
   var sortBtn = document.getElementById('sort-date');
@@ -221,10 +223,37 @@
     }).join('');
   }
 
-  function loadMedia() {
+  function getCachedMedia() {
+    try {
+      var raw = sessionStorage.getItem(CACHE_KEY);
+      if (!raw) return null;
+      var cached = JSON.parse(raw);
+      if (Date.now() - cached.ts > CACHE_TTL) return null;
+      return cached.data;
+    } catch (e) { return null; }
+  }
+
+  function setCachedMedia(data) {
+    try {
+      sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data: data }));
+    } catch (e) {}
+  }
+
+  function clearMediaCache() {
+    try { sessionStorage.removeItem(CACHE_KEY); } catch (e) {}
+  }
+
+  function loadMedia(skipCache) {
+    if (!skipCache) {
+      var cached = getCachedMedia();
+      if (cached) { renderRows(cached); return; }
+    }
     fetch(API, { credentials: 'include' })
       .then(parseJSON)
-      .then(renderRows)
+      .then(function (rows) {
+        setCachedMedia(rows);
+        renderRows(rows);
+      })
       .catch(function (err) {
         var cols = isEdit ? 4 : 3;
         tbody.innerHTML = '<tr><td colspan="' + cols + '" class="media-empty">' + escHtml(err.message) + '</td></tr>';
@@ -239,7 +268,7 @@
     btn.disabled = true;
     fetch(API + '?id=' + encodeURIComponent(id), { method: 'DELETE', credentials: 'include' })
       .then(parseJSON)
-      .then(function () { loadMedia(); })
+      .then(function () { clearMediaCache(); loadMedia(true); })
       .catch(function (err) { alert(err.message); });
   });
 
@@ -267,7 +296,8 @@
       form.reset();
       msg.textContent = 'Entry added.';
       msg.className = 'media-form-msg success';
-      loadMedia();
+      clearMediaCache();
+      loadMedia(true);
     })
     .catch(function (err) {
       msg.textContent = err.message;
