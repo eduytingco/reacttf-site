@@ -4,31 +4,39 @@
     "high-tech-crimes": {
       "category": "crimes",
       "titleKey": "crimes.highCrimes",
-      "intro": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+      "intro": "",
       "sections": [
         {
-          "heading": "Lorem ipsum dolor",
-          "paragraphs": [
-            "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-            "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
-          ]
-        },
-        {
-          "heading": "Consectetur adipiscing",
-          "paragraphs": [
-            "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo."
-          ],
+          "heading": "Types of High-Tech Crimes",
+          "paragraphs": [],
           "list": [
-            "Nemo enim ipsam voluptatem quia voluptas sit aspernatur",
-            "Neque porro quisquam est qui dolorem ipsum",
-            "Quis autem vel eum iure reprehenderit qui in ea",
-            "At vero eos et accusamus et iusto odio dignissimos"
+            "Hacking and Unauthorized Access – Gaining unauthorized access to computer systems or networks, often to steal data or disrupt services.",
+            "Malware and Viruses – Distributing malicious software designed to damage computer systems, steal information, or disrupt operations.",
+            "Fraud and Identity Theft – Using technology to defraud individuals or businesses, such as through phishing scams or identity theft.",
+            "Data Breaches – Unauthorized access and disclosure of confidential or sensitive data.",
+            "Cyberstalking and Cyberbullying – Harassing or intimidating individuals through online means.",
+            "Intellectual Property Theft – Stealing copyrighted material, patents, or trade secrets.",
+            "Ransomware – Attacking computer systems with malicious software, demanding payment for the return of access or data.",
+            "Dark Web Activities – Using the dark web for illegal activities, such as trading illegal goods or engaging in cybercrime operations."
           ]
         },
         {
-          "heading": "Sed do eiusmod",
-          "paragraphs": [
-            "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+          "heading": "Understand common crimes and risks online",
+          "paragraphs": [],
+          "list": [
+            "Business email compromise (BEC) scams exploit the fact that so many of us rely on email to conduct business—both personal and professional—and it's one of the most financially damaging online crimes.",
+            "Identity theft happens when someone steals your personal information, like your Social Security number, and uses it to commit theft or fraud.",
+            "Ransomware is a type of malicious software, or malware, that prevents you from accessing your computer files, systems, or networks and demands you pay a ransom for their return.",
+            "Online predators are a growing threat to young people.",
+            "More common crimes and scams"
+          ]
+        },
+        {
+          "heading": "How to Protect Yourself",
+          "paragraphs": [],
+          "list": [
+            "Taking the right security measures and being alert and aware when connected are key ways to prevent cyber intrusions and online crimes.",
+            "Learn how to protect your computer, network, and personal information."
           ]
         }
       ]
@@ -36,31 +44,39 @@
     "cryptocurrency-scam": {
       "category": "crimes",
       "titleKey": "crimes.cryptoScam",
-      "intro": "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.",
+      "intro": "",
       "sections": [
         {
-          "heading": "Lorem ipsum dolor",
-          "paragraphs": [
-            "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-            "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
-          ]
-        },
-        {
-          "heading": "Consectetur adipiscing",
-          "paragraphs": [
-            "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo."
-          ],
+          "heading": "Types of High-Tech Crimes",
+          "paragraphs": [],
           "list": [
-            "Nemo enim ipsam voluptatem quia voluptas sit aspernatur",
-            "Neque porro quisquam est qui dolorem ipsum",
-            "Quis autem vel eum iure reprehenderit qui in ea",
-            "At vero eos et accusamus et iusto odio dignissimos"
+            "Hacking and Unauthorized Access – Gaining unauthorized access to computer systems or networks, often to steal data or disrupt services.",
+            "Malware and Viruses – Distributing malicious software designed to damage computer systems, steal information, or disrupt operations.",
+            "Fraud and Identity Theft – Using technology to defraud individuals or businesses, such as through phishing scams or identity theft.",
+            "Data Breaches – Unauthorized access and disclosure of confidential or sensitive data.",
+            "Cyberstalking and Cyberbullying – Harassing or intimidating individuals through online means.",
+            "Intellectual Property Theft – Stealing copyrighted material, patents, or trade secrets.",
+            "Ransomware – Attacking computer systems with malicious software, demanding payment for the return of access or data.",
+            "Dark Web Activities – Using the dark web for illegal activities, such as trading illegal goods or engaging in cybercrime operations."
           ]
         },
         {
-          "heading": "Sed do eiusmod",
-          "paragraphs": [
-            "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+          "heading": "Understand common crimes and risks online",
+          "paragraphs": [],
+          "list": [
+            "Business email compromise (BEC) scams exploit the fact that so many of us rely on email to conduct business—both personal and professional—and it's one of the most financially damaging online crimes.",
+            "Identity theft happens when someone steals your personal information, like your Social Security number, and uses it to commit theft or fraud.",
+            "Ransomware is a type of malicious software, or malware, that prevents you from accessing your computer files, systems, or networks and demands you pay a ransom for their return.",
+            "Online predators are a growing threat to young people.",
+            "More common crimes and scams"
+          ]
+        },
+        {
+          "heading": "How to Protect Yourself",
+          "paragraphs": [],
+          "list": [
+            "Taking the right security measures and being alert and aware when connected are key ways to prevent cyber intrusions and online crimes.",
+            "Learn how to protect your computer, network, and personal information."
           ]
         }
       ]
@@ -68,31 +84,39 @@
     "pig-butchering": {
       "category": "crimes",
       "titleKey": "crimes.pigButchering",
-      "intro": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+      "intro": "",
       "sections": [
         {
-          "heading": "Lorem ipsum dolor",
-          "paragraphs": [
-            "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-            "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
-          ]
-        },
-        {
-          "heading": "Consectetur adipiscing",
-          "paragraphs": [
-            "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo."
-          ],
+          "heading": "Types of High-Tech Crimes",
+          "paragraphs": [],
           "list": [
-            "Nemo enim ipsam voluptatem quia voluptas sit aspernatur",
-            "Neque porro quisquam est qui dolorem ipsum",
-            "Quis autem vel eum iure reprehenderit qui in ea",
-            "At vero eos et accusamus et iusto odio dignissimos"
+            "Hacking and Unauthorized Access – Gaining unauthorized access to computer systems or networks, often to steal data or disrupt services.",
+            "Malware and Viruses – Distributing malicious software designed to damage computer systems, steal information, or disrupt operations.",
+            "Fraud and Identity Theft – Using technology to defraud individuals or businesses, such as through phishing scams or identity theft.",
+            "Data Breaches – Unauthorized access and disclosure of confidential or sensitive data.",
+            "Cyberstalking and Cyberbullying – Harassing or intimidating individuals through online means.",
+            "Intellectual Property Theft – Stealing copyrighted material, patents, or trade secrets.",
+            "Ransomware – Attacking computer systems with malicious software, demanding payment for the return of access or data.",
+            "Dark Web Activities – Using the dark web for illegal activities, such as trading illegal goods or engaging in cybercrime operations."
           ]
         },
         {
-          "heading": "Sed do eiusmod",
-          "paragraphs": [
-            "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+          "heading": "Understand common crimes and risks online",
+          "paragraphs": [],
+          "list": [
+            "Business email compromise (BEC) scams exploit the fact that so many of us rely on email to conduct business—both personal and professional—and it's one of the most financially damaging online crimes.",
+            "Identity theft happens when someone steals your personal information, like your Social Security number, and uses it to commit theft or fraud.",
+            "Ransomware is a type of malicious software, or malware, that prevents you from accessing your computer files, systems, or networks and demands you pay a ransom for their return.",
+            "Online predators are a growing threat to young people.",
+            "More common crimes and scams"
+          ]
+        },
+        {
+          "heading": "How to Protect Yourself",
+          "paragraphs": [],
+          "list": [
+            "Taking the right security measures and being alert and aware when connected are key ways to prevent cyber intrusions and online crimes.",
+            "Learn how to protect your computer, network, and personal information."
           ]
         }
       ]
@@ -260,24 +284,26 @@
     "about": {
       "category": "about",
       "titleKey": "nav.about",
-      "intro": "The REACT Task Force (Regional Endorsement Allied Computer Team) is a multi-agency task force dedicated to investigating and prosecuting high-technology crimes affecting individuals, businesses, and communities.",
+      "intro": "The REACT Task Force is a multi-jurisdictional team of local, state, and federal agencies formed to combat the escalating problem of high technology crime and the threat it poses to the health and welfare of our public and private communities. REACT supports local law enforcement agencies with cryptocurrency tracing and other high technology related investigations.",
       "sections": [
         {
-          "heading": "Our Mission",
+          "heading": "Mission",
           "paragraphs": [
-            "REACT works to protect the public from high-technology crime through regional collaboration, education, and law enforcement partnerships. We investigate complex cases involving cybercrime, identity theft, cryptocurrency fraud, and other technology-facilitated offenses."
+            "By creating a multi-jurisdictional team that combines resources and specific expertise, REACT is able to investigate, arrest, and prosecute a wide range of criminal offenders and offenses."
+          ],
+          "list": [
+            "Assist in the investigation of high technology-related crime including cryptocurrency scams, pig butchering schemes, investment fraud, phishing attacks, and blackmail scams",
+            "White Collar Crimes including automated teller machine, skimmer, and credit card fraud committed by means of electronic or computer-related media",
+            "Network intrusion",
+            "Money laundering accomplished with the aid of computer networks or electronic banking transfers",
+            "SIM-Swapping",
+            "Assume an active role in the education and distribution of information on high technology crime throughout the community and law enforcement through presentations to community groups, private industry, the media, and law enforcement"
           ]
         },
         {
-          "heading": "What We Do",
+          "heading": "Our History",
           "paragraphs": [
-            "Our team of experienced investigators and analysts work across jurisdictions to combat high-tech crime. We partner with local, state, and federal agencies to pursue cases that cross traditional boundaries."
-          ],
-          "list": [
-            "Investigate high-technology and computer-facilitated crimes",
-            "Provide public education and awareness about emerging threats",
-            "Collaborate with law enforcement agencies across the region",
-            "Support victims of cybercrime and identity theft"
+            "REACT was established in 1997 by the State of California, Department of Justice, in response to both public and industry concerns over the spread of a new type of crime directly tied to our increasingly computer-oriented economy and widespread use of the internet. REACT is one of five task forces in the State of California authorized under California Penal Code 13848."
           ]
         }
       ]
@@ -304,24 +330,110 @@
     "contacts": {
       "category": "contacts",
       "titleKey": "nav.contacts",
-      "intro": "Get in touch with the REACT Task Force for inquiries, crime reporting, or general information.",
+      "intro": "Contact your local law enforcement agency to file a crime report for all computer-related or identity theft crimes.",
       "sections": [
         {
-          "heading": "Headquarters",
+          "heading": "REACT Does Not Take Crime Reports",
           "paragraphs": [
-            "REACT Task Force is based in San Jose, California. For general inquiries or to report a high-tech crime, please contact us using the information below."
+            "The local law enforcement agency will refer appropriate cases to REACT. Please review the list below to contact the agency in your area."
           ]
         },
         {
-          "heading": "Contact Information",
-          "paragraphs": [
-            "Phone: (408) 282-2420"
+          "heading": "Federal Government Agencies",
+          "paragraphs": [],
+          "list": [
+            "Federal Bureau of Investigation Cyber Crime Division",
+            "United States Secret Service",
+            "United States Postal Inspection Service",
+            "United States Department of Justice Computer Crimes and Intellectual Property Section",
+            "Federal Bureau of Investigation Cyber Crime Division Fraud Hotline: (800) CALL-FBI (225-5324)",
+            "Social Security Administration Office of the Inspector General: (800) 269-0271",
+            "Internet Crime Complaint Center"
           ]
         },
         {
-          "heading": "Emergency",
-          "paragraphs": [
-            "If you are experiencing an emergency or a crime in progress, call 911 immediately. To report a non-emergency matter, contact your local law enforcement agency."
+          "heading": "California High Tech Task Forces",
+          "paragraphs": [],
+          "list": [
+            "Northern California Computer Crimes Task Force",
+            "Sacramento Valley Hi Tech Crimes Task Force",
+            "Southern California CATCH Task Force",
+            "Southern California High Technology Crime Task Force"
+          ]
+        },
+        {
+          "heading": "California Government Agencies",
+          "paragraphs": [],
+          "list": [
+            "California Office of the Attorney General",
+            "California Department of Motor Vehicles",
+            "California Highway Patrol"
+          ]
+        },
+        {
+          "heading": "Local Agencies",
+          "paragraphs": []
+        },
+        {
+          "heading": "Santa Clara County Law Enforcement",
+          "paragraphs": [],
+          "list": [
+            "Santa Clara County Office of the District Attorney",
+            "San Jose Police Department",
+            "Gilroy Police Department",
+            "Morgan Hill Police Department",
+            "Milpitas Police Department",
+            "Santa Clara County Sheriff's Office",
+            "Campbell Police Department",
+            "Mt. View Police Department",
+            "Los Gatos / Monte Sereno Police Department"
+          ]
+        },
+        {
+          "heading": "Alameda County Law Enforcement",
+          "paragraphs": [],
+          "list": [
+            "Alameda County District Attorney's Office",
+            "Fremont Police Department",
+            "Oakland Police Department",
+            "Union City Police Department",
+            "Alameda County Sheriff's Office"
+          ]
+        },
+        {
+          "heading": "San Francisco County Law Enforcement",
+          "paragraphs": [],
+          "list": [
+            "San Francisco District Attorney's Office",
+            "San Francisco Police Department",
+            "San Francisco Sheriff's Department"
+          ]
+        },
+        {
+          "heading": "San Mateo County Law Enforcement",
+          "paragraphs": [],
+          "list": [
+            "San Mateo County District Attorney's Office",
+            "San Mateo County Sheriff's Office",
+            "San Mateo Police Department",
+            "Redwood City Police Department",
+            "Burlingame Police Department",
+            "Atherton Police Department",
+            "Belmont Police Department",
+            "East Palo Alto Police Department",
+            "Menlo Park Police Department"
+          ]
+        },
+        {
+          "heading": "Santa Cruz County Law Enforcement",
+          "paragraphs": [],
+          "list": [
+            "Santa Cruz County District Attorney",
+            "Santa Cruz County Sheriff's Office",
+            "Santa Cruz Police Department",
+            "Capitola Police Department",
+            "Scotts Valley Police Department",
+            "Watsonville Police Department"
           ]
         }
       ]
