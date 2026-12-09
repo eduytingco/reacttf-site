@@ -346,31 +346,23 @@
     "credit-bureaus": {
       "category": "resources",
       "titleKey": "resources.creditBureaus",
-      "intro": "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.",
+      "intro": "The Fair Credit Reporting Act (FCRA) requires each of the nationwide consumer reporting companies – Equifax, Experian, and TransUnion – to provide you with a free copy of your credit report, at your request, once every 12 months. The FCRA promotes the accuracy and privacy of information in the files of the nation's consumer reporting companies. The Federal Trade Commission (FTC), the nation's consumer protection agency, enforces the FCRA with respect to consumer reporting companies.",
       "sections": [
         {
-          "heading": "Lorem ipsum dolor",
+          "heading": "How to Order Your Free Credit Report",
           "paragraphs": [
-            "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-            "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+            "The three nationwide consumer reporting companies have set up a central website, a toll-free telephone number, and a mailing address through which you can order your free annual report.",
+            "To order, visit annualcreditreport.com, call 1-877-322-8228. Or complete the Annual Credit Report Request Form and mail it to: Annual Credit Report Request Service, PO Box 105281, Atlanta, GA 30348-5281.",
+            "Do not contact the three nationwide consumer reporting companies individually. They are providing free annual credit reports only through AnnualCreditReport.com."
           ]
         },
         {
-          "heading": "Consectetur adipiscing",
-          "paragraphs": [
-            "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo."
-          ],
+          "heading": "Consumer Reporting Companies",
+          "paragraphs": [],
           "list": [
-            "Nemo enim ipsam voluptatem quia voluptas sit aspernatur",
-            "Neque porro quisquam est qui dolorem ipsum",
-            "Quis autem vel eum iure reprehenderit qui in ea",
-            "At vero eos et accusamus et iusto odio dignissimos"
-          ]
-        },
-        {
-          "heading": "Sed do eiusmod",
-          "paragraphs": [
-            "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+            "TransUnion – P.O. Box 6790, Fullerton, CA 92834 – (800) 680-7289",
+            "Experian – P.O. Box 1017, Allen, TX 75013 – (888) 397-3742",
+            "Equifax – P.O. Box 740256, Atlanta, GA 30374 – (888) 766-0008"
           ]
         }
       ]
