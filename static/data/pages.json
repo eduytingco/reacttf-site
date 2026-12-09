@@ -44,39 +44,99 @@
     "cryptocurrency-scam": {
       "category": "crimes",
       "titleKey": "crimes.cryptoScam",
-      "intro": "",
+      "intro": "A cryptocurrency scam is a fraudulent scheme that uses cryptocurrency as a tool to deceive individuals or institutions, often involving promises of high returns or the use of fake platforms or investments. These scams can manifest in various forms, including investment fraud, fake ICOs, phishing attacks, and pig butchering schemes.",
       "sections": [
         {
-          "heading": "Types of High-Tech Crimes",
-          "paragraphs": [],
-          "list": [
-            "Hacking and Unauthorized Access – Gaining unauthorized access to computer systems or networks, often to steal data or disrupt services.",
-            "Malware and Viruses – Distributing malicious software designed to damage computer systems, steal information, or disrupt operations.",
-            "Fraud and Identity Theft – Using technology to defraud individuals or businesses, such as through phishing scams or identity theft.",
-            "Data Breaches – Unauthorized access and disclosure of confidential or sensitive data.",
-            "Cyberstalking and Cyberbullying – Harassing or intimidating individuals through online means.",
-            "Intellectual Property Theft – Stealing copyrighted material, patents, or trade secrets.",
-            "Ransomware – Attacking computer systems with malicious software, demanding payment for the return of access or data.",
-            "Dark Web Activities – Using the dark web for illegal activities, such as trading illegal goods or engaging in cybercrime operations."
+          "heading": "Common Crypto Scams",
+          "paragraphs": [
+            "The most common crypto scams include imposter scams, where scammers impersonate legitimate entities to gain access to user information, and pig butchering scams, where scammers build relationships to manipulate victims into investing. Phishing scams, giveaway scams, and romance scams are also prevalent, with scammers using fake profiles, promising free crypto, or luring victims into investments with the promise of high returns. Rug pulls, where developers abandon projects and steal investors' money, are another common type, particularly in DeFi."
           ]
         },
         {
-          "heading": "Understand common crimes and risks online",
-          "paragraphs": [],
+          "heading": "Imposter Scams",
+          "paragraphs": [
+            "Scammers impersonate legitimate businesses, government agencies, or well-known figures to gain trust and access to sensitive information like private keys or passwords.",
+            "They may create fake websites, emails, or social media profiles to trick victims into revealing personal information or sending cryptocurrency."
+          ]
+        },
+        {
+          "heading": "Pig Butchering Scams",
+          "paragraphs": [
+            "Scammers build a relationship with victims, often through social media or dating apps, to gain their trust and confidence.",
+            "They then gradually introduce fake investment opportunities, promising high returns, and manipulate victims into sending cryptocurrency."
+          ]
+        },
+        {
+          "heading": "Phishing Scams",
+          "paragraphs": [
+            "Scammers send fake emails, texts, or messages that look legitimate but are designed to steal login credentials, passwords, or crypto wallet keys.",
+            "They may use fake websites or links that redirect victims to malicious sites to capture their personal information."
+          ]
+        },
+        {
+          "heading": "Giveaway Scams",
+          "paragraphs": [
+            "Scammers promise to give away free cryptocurrency or match investments, often using fake celebrity endorsements or social media promotions.",
+            "They may require victims to send cryptocurrency to a specific address, promising to return a larger amount, which is never delivered."
+          ]
+        },
+        {
+          "heading": "Romance Scams",
+          "paragraphs": [
+            "Scammers build fake romantic relationships with victims, often on dating apps or social media, to gain their trust and confidence.",
+            "They then manipulate victims into investing in cryptocurrency, promising high returns, and eventually steal the funds."
+          ]
+        },
+        {
+          "heading": "Rug Pulls",
+          "paragraphs": [
+            "Scammers create a new cryptocurrency project, often in DeFi, and aggressively promote it to attract investors.",
+            "Once the project gains traction and the price of the token increases, the scammers withdraw all the liquidity, causing the price to crash and leaving investors with worthless tokens."
+          ]
+        },
+        {
+          "heading": "Pump and Dump Schemes",
+          "paragraphs": [
+            "Scammers artificially inflate the price of a cryptocurrency by spreading misleading information or rumors.",
+            "They then sell their holdings at a profit"
+          ],
           "list": [
-            "Business email compromise (BEC) scams exploit the fact that so many of us rely on email to conduct business—both personal and professional—and it's one of the most financially damaging online crimes.",
-            "Identity theft happens when someone steals your personal information, like your Social Security number, and uses it to commit theft or fraud.",
-            "Ransomware is a type of malicious software, or malware, that prevents you from accessing your computer files, systems, or networks and demands you pay a ransom for their return.",
-            "Online predators are a growing threat to young people.",
-            "More common crimes and scams"
+            "causing the price to plummet and leaving other investors with significant losses."
+          ]
+        },
+        {
+          "heading": "Investment Group Scams",
+          "paragraphs": [
+            "Scammers use private messaging groups (like WhatsApp or Telegram) to promote fraudulent investment opportunities.",
+            "They may promise high returns with low risk, but the investment is a scam, and the victims lose their money."
+          ]
+        },
+        {
+          "heading": "Fake Charitable Donation Scams",
+          "paragraphs": [
+            "Scammers create fake websites that appear to be legitimate charities to solicit cryptocurrency donations.",
+            "They may use emotional appeals to trick victims into sending cryptocurrency"
+          ],
+          "list": [
+            "which they then steal."
+          ]
+        },
+        {
+          "heading": "Blackmail Scams",
+          "paragraphs": [
+            "Scammers claim to have compromising photos or videos of victims and demand payment in cryptocurrency to prevent their release.",
+            "They may threaten to share photos or videos with others if the victims do not comply."
           ]
         },
         {
           "heading": "How to Protect Yourself",
           "paragraphs": [],
           "list": [
-            "Taking the right security measures and being alert and aware when connected are key ways to prevent cyber intrusions and online crimes.",
-            "Learn how to protect your computer, network, and personal information."
+            "Be wary of unsolicited messages or requests for cryptocurrency payments.",
+            "Research any investment opportunity thoroughly before sending cryptocurrency.",
+            "Be skeptical of promises of guaranteed returns or low risk.",
+            "Use strong passwords and enable two-factor authentication on your crypto wallets.",
+            "Report any suspicious activity to the authorities or the relevant platform."
           ]
         }
       ]
@@ -124,31 +184,65 @@
     "identity-theft": {
       "category": "crimes",
       "titleKey": "crimes.identityTheft",
-      "intro": "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.",
+      "intro": "Identity theft is a crime where someone uses another person's personal information, like their name, Social Security number, or bank account details, to commit fraud or other illegal activities. It can lead to significant financial harm and emotional distress for the victim.",
       "sections": [
         {
-          "heading": "Lorem ipsum dolor",
-          "paragraphs": [
-            "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-            "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
-          ]
-        },
-        {
-          "heading": "Consectetur adipiscing",
-          "paragraphs": [
-            "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo."
-          ],
+          "heading": "What is Identity Theft",
+          "paragraphs": [],
           "list": [
-            "Nemo enim ipsam voluptatem quia voluptas sit aspernatur",
-            "Neque porro quisquam est qui dolorem ipsum",
-            "Quis autem vel eum iure reprehenderit qui in ea",
-            "At vero eos et accusamus et iusto odio dignissimos"
+            "Identity theft involves someone stealing another person's identity and using it to impersonate them, often for financial gain.",
+            "Thieves use various methods to acquire personal information, including stealing documents, using social engineering techniques, or exploiting data breaches.",
+            "Identity theft can result in unauthorized purchases, opening new accounts in the victim's name, applying for loans, or even filing fraudulent tax returns.",
+            "Victims can face damaged credit, incorrect information on their records, and even wrongful arrest.",
+            "Identity theft can manifest in different forms, such as financial, medical, or child identity theft."
           ]
         },
         {
-          "heading": "Sed do eiusmod",
+          "heading": "How to Protect Yourself",
           "paragraphs": [
-            "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+            "To protect yourself from identity theft, use strong, unique passwords for all online accounts, regularly monitor your credit reports, and be cautious about sharing personal information online and offline. Keep your devices secure with software updates, firewalls, and antivirus protection, and consider using two-factor authentication."
+          ]
+        },
+        {
+          "heading": "Safeguard Your Personal Information",
+          "paragraphs": [],
+          "list": [
+            "Create unique and strong passwords for all your online accounts, including email, social media, and banking. A strong password should be at least 12 characters long, with a mix of uppercase and lowercase letters, numbers, and symbols.",
+            "Use a password manager to generate and store strong, unique passwords for each of your accounts.",
+            "Be mindful of the personal information you share online and offline. Avoid posting your Social Security number, date of birth, or other sensitive details on social media.",
+            "Shred any documents containing sensitive information, such as bank statements, credit card statements, and tax forms, before discarding them.",
+            "Regularly check your mailbox for mail containing personal information, such as pre-approved credit offers or new credit card statements, as mail theft is a common method of identity theft.",
+            "Be cautious of unsolicited phone calls, emails, or texts requesting personal information. Verify the legitimacy of any request before providing information."
+          ]
+        },
+        {
+          "heading": "Protect Your Devices",
+          "paragraphs": [],
+          "list": [
+            "Keep your computer and smartphone software updated with the latest security patches to protect against known vulnerabilities.",
+            "Install and regularly update firewall and antivirus software on your devices to protect against malware and other threats.",
+            "Secure your home Wi-Fi network with a strong password and enable encryption.",
+            "Enable two-factor authentication for your online accounts whenever possible, as it adds an extra layer of security.",
+            "Avoid using public Wi-Fi networks for sensitive transactions, as they may be vulnerable to eavesdropping."
+          ]
+        },
+        {
+          "heading": "Monitor Your Accounts and Credit Reports",
+          "paragraphs": [],
+          "list": [
+            "Review your credit reports regularly for any suspicious activity, such as unauthorized credit inquiries or new accounts you don't recognize.",
+            "Regularly review your bank and credit card statements for any unauthorized transactions.",
+            "Consider placing a fraud alert or credit freeze on your credit reports if you're concerned about identity theft.",
+            "Consider enrolling in a credit monitoring service to receive alerts about suspicious activity on your credit reports."
+          ]
+        },
+        {
+          "heading": "Take Action if You Suspect Identity Theft",
+          "paragraphs": [],
+          "list": [
+            "Report it to the Federal Trade Commission (FTC).",
+            "Contact any financial institutions or companies where your identity has been used fraudulently.",
+            "If you believe a crime has been committed, report it to the police."
           ]
         }
       ]
@@ -311,18 +405,92 @@
     "resources": {
       "category": "resources",
       "titleKey": "nav.resources",
-      "intro": "Find helpful resources for reporting crime, protecting yourself from fraud, and getting assistance if you've been a victim of high-tech crime.",
+      "intro": "",
       "sections": [
         {
-          "heading": "Reporting Resources",
+          "heading": "Report a Pig Butchering Crime or Other Cyber-Enabled Crime",
+          "paragraphs": []
+        },
+        {
+          "heading": "How to Report a Crime",
           "paragraphs": [
-            "If you believe you have been a victim of a high-tech crime, it is important to report it promptly. The following resources can help you file a report and begin the recovery process."
+            "REACT Does Not Take Crime Reports. The local law enforcement agency in your area will refer appropriate cases to REACT if necessary."
+          ]
+        },
+        {
+          "heading": "IC3 – Internet Crime Complaint Center",
+          "paragraphs": [
+            "Run by the FBI, hub for reporting cyber-enabled crime. File a complaint or learn about the latest and most harmful threats and scams."
+          ]
+        },
+        {
+          "heading": "FTC – Federal Trade Commission",
+          "paragraphs": [
+            "Report fraud, scams, and bad business practices."
+          ]
+        },
+        {
+          "heading": "Chainabuse",
+          "paragraphs": [
+            "Platform for reporting malicious crypto activity. Report a crypto scam, get support, and warn others about malicious crypto activity."
+          ]
+        },
+        {
+          "heading": "Pig Butchering Awareness / Education",
+          "paragraphs": []
+        },
+        {
+          "heading": "Operation Shamrock",
+          "paragraphs": [
+            "Operation Shamrock is an organization committed to raising awareness of Pig Butchering. Their mission is to educate the public, mobilize collective action, and disrupt the operations networks of transnational organized crimes to prevent further harm."
+          ]
+        },
+        {
+          "heading": "CA Department of Financial Protection & Innovation",
+          "paragraphs": [
+            "DFPI protects consumers, regulates financial services, and fosters responsible innovation. Report crypto scams and learn about other scams through their Crypto Scam Tracker."
+          ]
+        },
+        {
+          "heading": "Victim Assistance and Support Groups",
+          "paragraphs": []
+        },
+        {
+          "heading": "AARP Fraud Victim Support Group",
+          "paragraphs": [
+            "If you have been affected by a scam, the AARP Fraud Watch Network offers free, confidential discussion groups for victims of fraud and their loved ones. Stay informed on the latest scams, get support and guidance from fraud specialists, advocate for laws and regulations."
+          ]
+        },
+        {
+          "heading": "FightCybercrime.org",
+          "paragraphs": [
+            "Cybercrime support network. Recognize, Report, and Recover from Cybercrime. Join a network who shares similar experiences. Access personalized resources. Receive ongoing support."
+          ]
+        },
+        {
+          "heading": "Identity Theft Resource Center",
+          "paragraphs": [
+            "National non-profit that provides live, direct identity crime advice and victim assistance at no cost."
+          ]
+        },
+        {
+          "heading": "National Elder Fraud Hotline",
+          "paragraphs": [
+            "US DOJ Office for Victims of Crime. Provides services to adults aged 60 and older who may be victims of financial fraud."
+          ]
+        },
+        {
+          "heading": "Credit Bureaus",
+          "paragraphs": [
+            "The Fair Credit Reporting Act (FCRA) requires each of the nationwide consumer reporting companies – Equifax, Experian, and TransUnion – to provide you with a free copy of your credit report, at your request, once every 12 months. The FCRA promotes the accuracy and privacy of information in the files of the nation's consumer reporting companies. The Federal Trade Commission (FTC), the nation's consumer protection agency, enforces the FCRA with respect to consumer reporting companies.",
+            "The three nationwide consumer reporting companies have set up a central website, a toll-free telephone number, and a mailing address through which you can order your free annual report.",
+            "To order, visit annualcreditreport.com, call 1-877-322-8228. Or complete the Annual Credit Report Request Form and mail it to: Annual Credit Report Request Service, PO Box 105281, Atlanta, GA 30348-5281.",
+            "Do not contact the three nationwide consumer reporting companies individually. They are providing free annual credit reports only through AnnualCreditReport.com."
           ],
           "list": [
-            "How to report a crime — step-by-step guidance for filing a report",
-            "Pig butchering awareness — learn to recognize and avoid this common scam",
-            "Victim assistance and support groups — connect with organizations that can help",
-            "Credit bureaus — protect your credit and monitor for fraudulent activity"
+            "TransUnion – P.O. Box 6790, Fullerton, CA 92834 – (800) 680-7289",
+            "Experian – P.O. Box 1017, Allen, TX 75013 – (888) 397-3742",
+            "Equifax – P.O. Box 740256, Atlanta, GA 30374 – (888) 766-0008"
           ]
         }
       ]
