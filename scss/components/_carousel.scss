@@ -113,22 +113,40 @@ $placeholder-gradients: (
     font-weight: 700;
     line-height: 1.25;
   }
+
+  @include down(md) {
+    inset: 0;
+    left: 0;
+    min-width: unset;
+    min-height: unset;
+    max-width: unset;
+    width: 100vw;
+    height: 100%;
+    border-radius: 0;
+    padding: 16px;
+    justify-content: flex-end;
+  }
 }
 
 .slide-cta {
-  margin-top: auto;
+  margin-top: 16px;
   align-self: flex-start;
   display: inline-block;
   padding: 8px 20px;
-  background: rgba(0, 0, 0, .45);
+  @include glass(rgba(255, 255, 255, .15), $radius-sm);
+  border: 1px solid rgba(255, 255, 255, .25);
   color: #fff;
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
-  border-radius: $radius-sm;
   transition: background-color $ease-fast;
 
-  &:hover { background: rgba(0, 0, 0, .65); }
+  &:hover { background: rgba(255, 255, 255, .3); }
+
+  @include down(md) {
+    align-self: stretch;
+    text-align: center;
+  }
 }
 
 .carousel-controls {
