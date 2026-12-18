@@ -606,7 +606,7 @@ interface CarouselOptions {
 }
 
 const DEFAULT_CAROUSEL_OPTIONS: CarouselOptions = {
-  dwell: 2000,
+  dwell: 5000,
   introAutoplay: true,
 };
 

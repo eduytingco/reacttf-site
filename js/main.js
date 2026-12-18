@@ -498,7 +498,7 @@ function initMenu() {
     });
 }
 const DEFAULT_CAROUSEL_OPTIONS = {
-    dwell: 2000,
+    dwell: 5000,
     introAutoplay: true,
 };
 /** Finds every element the carousel needs; returns null if markup is incomplete. */
