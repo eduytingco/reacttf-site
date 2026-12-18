@@ -384,6 +384,11 @@ async function renderPage() {
     }
     container.replaceChildren(...content);
     container.setAttribute('aria-busy', 'false');
+    if (location.hash) {
+        const target = document.getElementById(location.hash.slice(1));
+        if (target)
+            target.scrollIntoView({ behavior: 'smooth' });
+    }
 }
 /* Search results (search.html?q=<query>)
    -------------------------------------------------------------------------- */
