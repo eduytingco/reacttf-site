@@ -398,6 +398,12 @@ function renderRelated(slug: string, page: PageData, all: Record<string, PageDat
     ]);
   }
 
+  const SLUG_REDIRECTS: Record<string, string> = {
+    'pig-butchering-awareness': 'page.html?page=resources#pig-butchering-awareness-education',
+    'victim-assistance': 'page.html?page=resources#victim-assistance-and-support-groups',
+    'credit-bureaus': 'page.html?page=resources#credit-bureaus',
+  };
+
   const categoryTitle = t(CATEGORY_INFO[page.category].titleKey);
   const links = Object.entries(all)
     .filter(([s, p]) => p.category === page.category && s !== slug)
@@ -405,7 +411,7 @@ function renderRelated(slug: string, page: PageData, all: Record<string, PageDat
       el('li', {}, [el('a', {
         className: s === 'report-a-crime' ? 'report-crime-link' : '',
         text: t(p.titleKey),
-        attrs: { href: `page.html?page=${encodeURIComponent(s)}` },
+        attrs: { href: SLUG_REDIRECTS[s] ?? `page.html?page=${encodeURIComponent(s)}` },
       })]),
     );
 
