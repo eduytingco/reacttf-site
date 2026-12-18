@@ -520,32 +520,32 @@
           "heading": "Federal Government Agencies",
           "paragraphs": [],
           "list": [
-            "Federal Bureau of Investigation Cyber Crime Division",
-            "United States Secret Service",
-            "United States Postal Inspection Service",
-            "United States Department of Justice Computer Crimes and Intellectual Property Section",
-            "Federal Bureau of Investigation Cyber Crime Division Fraud Hotline: (800) CALL-FBI (225-5324)",
-            "Social Security Administration Office of the Inspector General: (800) 269-0271",
-            "Internet Crime Complaint Center"
+            {"text": "Federal Bureau of Investigation Cyber Crime Division", "url": "https://www.fbi.gov/investigate/cyber"},
+            {"text": "United States Secret Service", "url": "https://www.secretservice.gov"},
+            {"text": "United States Postal Inspection Service", "url": "https://www.uspis.gov"},
+            {"text": "United States Department of Justice Computer Crimes and Intellectual Property Section", "url": "https://www.justice.gov/criminal-ccips"},
+            {"text": "Federal Bureau of Investigation Fraud Hotline: (800) CALL-FBI (225-5324)", "url": "https://www.fbi.gov/investigate/cyber"},
+            {"text": "Social Security Administration Office of the Inspector General: (800) 269-0271", "url": "https://oig.ssa.gov"},
+            {"text": "Internet Crime Complaint Center", "url": "https://www.ic3.gov"}
           ]
         },
         {
           "heading": "California High Tech Task Forces",
           "paragraphs": [],
           "list": [
-            "Northern California Computer Crimes Task Force",
-            "Sacramento Valley Hi Tech Crimes Task Force",
-            "Southern California CATCH Task Force",
-            "Southern California High Technology Crime Task Force"
+            {"text": "Northern California Computer Crimes Task Force", "url": "https://www.oag.ca.gov/ecrime/httap"},
+            {"text": "Sacramento Valley Hi Tech Crimes Task Force", "url": "https://sacvalleyhitech.com"},
+            {"text": "Southern California CATCH Task Force", "url": "https://www.sdsheriff.gov/bureaus/law-enforcement-services-bureau/support-services/c-a-t-c-h"},
+            {"text": "Southern California High Technology Crime Task Force", "url": "https://www.oag.ca.gov/ecrime/httap"}
           ]
         },
         {
           "heading": "California Government Agencies",
           "paragraphs": [],
           "list": [
-            "California Office of the Attorney General",
-            "California Department of Motor Vehicles",
-            "California Highway Patrol"
+            {"text": "California Office of the Attorney General", "url": "https://oag.ca.gov"},
+            {"text": "California Department of Motor Vehicles", "url": "https://www.dmv.ca.gov"},
+            {"text": "California Highway Patrol", "url": "https://www.chp.ca.gov"}
           ]
         },
         {
@@ -556,62 +556,62 @@
           "heading": "Santa Clara County Law Enforcement",
           "paragraphs": [],
           "list": [
-            "Santa Clara County Office of the District Attorney",
-            "San Jose Police Department",
-            "Gilroy Police Department",
-            "Morgan Hill Police Department",
-            "Milpitas Police Department",
-            "Santa Clara County Sheriff's Office",
-            "Campbell Police Department",
-            "Mt. View Police Department",
-            "Los Gatos / Monte Sereno Police Department"
+            {"text": "Santa Clara County Office of the District Attorney", "url": "https://da.santaclaracounty.gov"},
+            {"text": "San Jose Police Department", "url": "https://www.sjpd.org"},
+            {"text": "Gilroy Police Department", "url": "https://www.cityofgilroy.org/151/Police-Department"},
+            {"text": "Morgan Hill Police Department", "url": "https://www.morganhill.ca.gov/129"},
+            {"text": "Milpitas Police Department", "url": "https://www.milpitas.gov/1101/Police"},
+            {"text": "Santa Clara County Sheriff's Office", "url": "https://countysheriff.sccgov.org"},
+            {"text": "Campbell Police Department", "url": "https://www.campbellca.gov/278"},
+            {"text": "Mt. View Police Department", "url": "https://www.mountainview.gov/our-city/departments/police"},
+            {"text": "Los Gatos / Monte Sereno Police Department", "url": "https://www.losgatosca.gov/43"}
           ]
         },
         {
           "heading": "Alameda County Law Enforcement",
           "paragraphs": [],
           "list": [
-            "Alameda County District Attorney's Office",
-            "Fremont Police Department",
-            "Oakland Police Department",
-            "Union City Police Department",
-            "Alameda County Sheriff's Office"
+            {"text": "Alameda County District Attorney's Office", "url": "https://da.alamedacountyca.gov"},
+            {"text": "Fremont Police Department", "url": "https://www.fremontpolice.gov"},
+            {"text": "Oakland Police Department", "url": "https://www.oaklandca.gov/departments/police"},
+            {"text": "Union City Police Department", "url": "https://www.unioncity.org/197/Police"},
+            {"text": "Alameda County Sheriff's Office", "url": "https://www.alamedasheriff.gov"}
           ]
         },
         {
           "heading": "San Francisco County Law Enforcement",
           "paragraphs": [],
           "list": [
-            "San Francisco District Attorney's Office",
-            "San Francisco Police Department",
-            "San Francisco Sheriff's Department"
+            {"text": "San Francisco District Attorney's Office", "url": "https://www.sfdistrictattorney.org"},
+            {"text": "San Francisco Police Department", "url": "https://www.sanfranciscopolice.org"},
+            {"text": "San Francisco Sheriff's Department", "url": "https://www.sfsheriff.com"}
           ]
         },
         {
           "heading": "San Mateo County Law Enforcement",
           "paragraphs": [],
           "list": [
-            "San Mateo County District Attorney's Office",
-            "San Mateo County Sheriff's Office",
-            "San Mateo Police Department",
-            "Redwood City Police Department",
-            "Burlingame Police Department",
-            "Atherton Police Department",
-            "Belmont Police Department",
-            "East Palo Alto Police Department",
-            "Menlo Park Police Department"
+            {"text": "San Mateo County District Attorney's Office", "url": "https://www.smcgov.org/da"},
+            {"text": "San Mateo County Sheriff's Office", "url": "https://www.smcgov.org/sheriff"},
+            {"text": "San Mateo Police Department", "url": "https://www.cityofsanmateo.org/273/Police"},
+            {"text": "Redwood City Police Department", "url": "https://www.redwoodcity.org/departments/police-department"},
+            {"text": "Burlingame Police Department", "url": "https://www.burlingame.org/departments/police_department"},
+            {"text": "Atherton Police Department", "url": "https://www.athertonca.gov/635"},
+            {"text": "Belmont Police Department", "url": "https://www.belmont.gov/departments/police"},
+            {"text": "East Palo Alto Police Department", "url": "https://www.cityofepa.org/police"},
+            {"text": "Menlo Park Police Department", "url": "https://www.menlopark.gov/Government/Departments/Police"}
           ]
         },
         {
           "heading": "Santa Cruz County Law Enforcement",
           "paragraphs": [],
           "list": [
-            "Santa Cruz County District Attorney",
-            "Santa Cruz County Sheriff's Office",
-            "Santa Cruz Police Department",
-            "Capitola Police Department",
-            "Scotts Valley Police Department",
-            "Watsonville Police Department"
+            {"text": "Santa Cruz County District Attorney", "url": "https://datinternet.santacruzcounty.us"},
+            {"text": "Santa Cruz County Sheriff's Office", "url": "https://shf.santacruzcountyca.gov"},
+            {"text": "Santa Cruz Police Department", "url": "https://www.santacruzca.gov/Government/City-Departments/Police"},
+            {"text": "Capitola Police Department", "url": "https://www.cityofcapitola.org/police"},
+            {"text": "Scotts Valley Police Department", "url": "https://www.scottsvalleypd.com"},
+            {"text": "Watsonville Police Department", "url": "https://www.watsonville.gov/199/Police-Services"}
           ]
         }
       ]

@@ -262,10 +262,15 @@ const PAGES_URL = 'static/data/pages.json';
 
 type Category = 'crimes' | 'resources' | 'about' | 'contacts';
 
+interface PageLink {
+  text: string;
+  url: string;
+}
+
 interface PageSection {
   heading: string;
   paragraphs: string[];
-  list?: string[];
+  list?: (string | PageLink)[];
   alert?: boolean;
 }
 
@@ -338,7 +343,10 @@ function renderArticle(page: PageData): HTMLElement {
       el('h2', { text: section.heading }),
       ...section.paragraphs.map((p) => el('p', { text: p })),
       ...(section.list?.length
-        ? [el('ul', {}, section.list.map((item) => el('li', { text: item })))]
+        ? [el('ul', {}, section.list.map((item) => {
+            if (typeof item === 'string') return el('li', { text: item });
+            return el('li', {}, [el('a', { text: item.text, attrs: { href: item.url, target: '_blank', rel: 'noopener noreferrer' } })]);
+          }))]
         : []),
     ]),
   );
@@ -413,7 +421,7 @@ function collectPageText(page: PageData): string {
   for (const section of page.sections) {
     parts.push(section.heading);
     parts.push(...section.paragraphs);
-    if (section.list) parts.push(...section.list);
+    if (section.list) parts.push(...section.list.map((item) => typeof item === 'string' ? item : item.text));
   }
   return parts.join(' ');
 }

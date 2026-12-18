@@ -279,7 +279,11 @@ function renderArticle(page) {
         el('h2', { text: section.heading }),
         ...section.paragraphs.map((p) => el('p', { text: p })),
         ...(section.list?.length
-            ? [el('ul', {}, section.list.map((item) => el('li', { text: item })))]
+            ? [el('ul', {}, section.list.map((item) => {
+                    if (typeof item === 'string')
+                        return el('li', { text: item });
+                    return el('li', {}, [el('a', { text: item.text, attrs: { href: item.url, target: '_blank', rel: 'noopener noreferrer' } })]);
+                }))]
             : []),
     ]));
     return el('article', { className: 'detail-article col-12 lg-8' }, [
@@ -346,7 +350,7 @@ function collectPageText(page) {
         parts.push(section.heading);
         parts.push(...section.paragraphs);
         if (section.list)
-            parts.push(...section.list);
+            parts.push(...section.list.map((item) => typeof item === 'string' ? item : item.text));
     }
     return parts.join(' ');
 }
