@@ -19,6 +19,7 @@
     data-i18n-args="a, b"           -> fills {0}, {1}; "$year" = current year
 -->
 <div class="page">
+  <a class="skip-nav" href="#main">Skip to main content</a>
 
   <div data-include="header"></div>
 
@@ -66,51 +67,51 @@
       <div class="carousel" role="region" aria-roledescription="carousel" aria-label="Featured stories" data-i18n-attr="aria-label:carousel.label">
         <div class="carousel-track" tabindex="0">
           <figure class="slide" role="group" aria-roledescription="slide" aria-label="1 of 6">
-            <div class="slide-img s1"></div>
+            <div class="slide-img s1" role="img" aria-label="About Us"></div>
             <figcaption>
               <h3 data-i18n="carousel.slide1.headline">Slide 1 Headline</h3>
               <span data-i18n="carousel.slide1.caption">Lorem ipsum dolor</span>
-              <a href="#" class="slide-cta" data-i18n-attr="href:carousel.slide1.url">Learn More</a>
+              <a href="#" class="slide-cta" data-i18n-attr="href:carousel.slide1.url" aria-label="Learn more about us">Learn More</a>
             </figcaption>
           </figure>
           <figure class="slide" role="group" aria-roledescription="slide" aria-label="2 of 6">
-            <div class="slide-img s2"></div>
+            <div class="slide-img s2" role="img" aria-label="High-Tech Crimes"></div>
             <figcaption>
               <h3 data-i18n="carousel.slide2.headline">Slide 2 Headline</h3>
               <span data-i18n="carousel.slide2.caption">Consectetur adipiscing</span>
-              <a href="#" class="slide-cta" data-i18n-attr="href:carousel.slide2.url">Learn More</a>
+              <a href="#" class="slide-cta" data-i18n-attr="href:carousel.slide2.url" aria-label="Learn more about high-tech crimes">Learn More</a>
             </figcaption>
           </figure>
           <figure class="slide" role="group" aria-roledescription="slide" aria-label="3 of 6">
-            <div class="slide-img s3"></div>
+            <div class="slide-img s3" role="img" aria-label="Pig Butchering Scams"></div>
             <figcaption>
               <h3 data-i18n="carousel.slide3.headline">Slide 3 Headline</h3>
               <span data-i18n="carousel.slide3.caption">Sed do eiusmod</span>
-              <a href="#" class="slide-cta" data-i18n-attr="href:carousel.slide3.url">Learn More</a>
+              <a href="#" class="slide-cta" data-i18n-attr="href:carousel.slide3.url" aria-label="Learn more about pig butchering">Learn More</a>
             </figcaption>
           </figure>
           <figure class="slide" role="group" aria-roledescription="slide" aria-label="4 of 6">
-            <div class="slide-img s4"></div>
+            <div class="slide-img s4" role="img" aria-label="Identity Theft"></div>
             <figcaption>
               <h3 data-i18n="carousel.slide4.headline">Slide 4 Headline</h3>
               <span data-i18n="carousel.slide4.caption">Tempor incididunt</span>
-              <a href="#" class="slide-cta" data-i18n-attr="href:carousel.slide4.url">Learn More</a>
+              <a href="#" class="slide-cta" data-i18n-attr="href:carousel.slide4.url" aria-label="Learn more about identity theft">Learn More</a>
             </figcaption>
           </figure>
           <figure class="slide" role="group" aria-roledescription="slide" aria-label="5 of 6">
-            <div class="slide-img s5"></div>
+            <div class="slide-img s5" role="img" aria-label="Cryptocurrency Scams"></div>
             <figcaption>
               <h3 data-i18n="carousel.slide5.headline">Slide 5 Headline</h3>
               <span data-i18n="carousel.slide5.caption">Ut enim ad minim</span>
-              <a href="#" class="slide-cta" data-i18n-attr="href:carousel.slide5.url">Learn More</a>
+              <a href="#" class="slide-cta" data-i18n-attr="href:carousel.slide5.url" aria-label="Learn more about cryptocurrency scams">Learn More</a>
             </figcaption>
           </figure>
           <figure class="slide" role="group" aria-roledescription="slide" aria-label="6 of 6">
-            <div class="slide-img s6"></div>
+            <div class="slide-img s6" role="img" aria-label="Resources"></div>
             <figcaption>
               <h3 data-i18n="carousel.slide6.headline">Slide 6 Headline</h3>
               <span data-i18n="carousel.slide6.caption">Quis nostrud exercitation</span>
-              <a href="#" class="slide-cta" data-i18n-attr="href:carousel.slide6.url">Learn More</a>
+              <a href="#" class="slide-cta" data-i18n-attr="href:carousel.slide6.url" aria-label="Learn more about resources">Learn More</a>
             </figcaption>
           </figure>
         </div>
@@ -133,19 +134,19 @@
       <h2 class="section-title" id="crimes-title" data-i18n="crimes.title">Crimes</h2>
 
       <a class="icon-tile col-6 md-3" href="page.html?page=high-tech-crimes">
-        <img src="static/images/high-tech-crime.png" alt="" width="96" height="96"/>
+        <img src="static/images/high-tech-crime.png" alt="High-tech crimes icon" width="96" height="96"/>
         <span data-i18n="crimes.highCrimes">High-Tech Crimes</span>
       </a>
       <a class="icon-tile col-6 md-3" href="page.html?page=cryptocurrency-scam">
-        <img src="static/images/crypto-currency.png" alt="" width="96" height="96"/>
+        <img src="static/images/crypto-currency.png" alt="Cryptocurrency scams icon" width="96" height="96"/>
         <span data-i18n="crimes.cryptoScam">Cryptocurrency scam</span>
       </a>
       <a class="icon-tile col-6 md-3" href="page.html?page=pig-butchering">
-        <img src="static/images/pig-butchering.png" alt="" width="96" height="96"/>
+        <img src="static/images/pig-butchering.png" alt="Pig butchering scam icon" width="96" height="96"/>
         <span data-i18n="crimes.pigButchering">Pig butchering</span>
       </a>
       <a class="icon-tile col-6 md-3" href="page.html?page=identity-theft">
-        <img src="static/images/id-theft.png" alt="" width="96" height="96"/>
+        <img src="static/images/id-theft.png" alt="Identity theft icon" width="96" height="96"/>
         <span data-i18n="crimes.identityTheft">Identity theft</span>
       </a>
     </section>
@@ -154,20 +155,20 @@
     <section class="icon-links bleed" aria-labelledby="resources-title">
       <h2 class="section-title" id="resources-title" data-i18n="resources.title">Resources</h2>
 
-      <a id="report-a-crime" class="icon-tile col-6 md-3">
-        <img src="static/images/crime-reporting.png" alt="" width="96" height="96"/>
+      <a id="report-a-crime" class="icon-tile col-6 md-3" href="#" role="button">
+        <img src="static/images/crime-reporting.png" alt="Crime reporting icon" width="96" height="96"/>
         <span data-i18n="resources.reportCrime">How to report a crime</span>
       </a>
       <a class="icon-tile col-6 md-3" href="page.html?page=pig-butchering-awareness">
-        <img src="static/images/pig-butchering-awareness.png" alt="" width="96" height="96"/>
+        <img src="static/images/pig-butchering-awareness.png" alt="Pig butchering awareness icon" width="96" height="96"/>
         <span data-i18n="resources.pigButcheringAwareness">Pig butchering awareness</span>
       </a>
       <a class="icon-tile col-6 md-3" href="page.html?page=victim-assistance">
-        <img src="static/images/victim-assist-support-group.png" alt="" width="96" height="96"/>
+        <img src="static/images/victim-assist-support-group.png" alt="Victim assistance icon" width="96" height="96"/>
         <span data-i18n="resources.victimAssistance">Victim assistance / support groups</span>
       </a>
       <a class="icon-tile col-6 md-3" href="page.html?page=credit-bureaus">
-        <img src="static/images/credit-bureau-tips.png" alt="" width="96" height="96"/>
+        <img src="static/images/credit-bureau-tips.png" alt="Credit bureaus icon" width="96" height="96"/>
         <span data-i18n="resources.creditBureaus">Credit bureaus</span>
       </a>
     </section>

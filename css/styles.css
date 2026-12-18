@@ -46,6 +46,27 @@ body {
   flex-direction: column;
 }
 
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.skip-nav {
+  position: absolute;
+  top: -100%;
+  left: 16px;
+  z-index: 100;
+  padding: 8px 16px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 6px;
+}
+.skip-nav:focus {
+  top: 8px;
+}
+
 .bleed {
   position: relative;
   isolation: isolate;
