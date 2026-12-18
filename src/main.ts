@@ -359,7 +359,7 @@ function parseInlineLinks(text: string): Node[] {
 function renderArticle(page: PageData): HTMLElement {
   const sections = page.sections.map((section) =>
     el('section', { className: `detail-section${section.alert ? ' detail-alert' : ''}` }, [
-      el('h2', { attrs: { id: slugify(section.heading) } }, section.url
+      el(section.url ? 'h3' : 'h2', { attrs: { id: slugify(section.heading) } }, section.url
         ? [el('a', { text: section.heading, attrs: { href: section.url, target: '_blank', rel: 'noopener noreferrer' } })]
         : [document.createTextNode(section.heading)]),
       ...section.paragraphs.map((p) => el('p', {}, parseInlineLinks(p))),

@@ -137,6 +137,7 @@
   margin-top: 32px;
 
   h2 { margin: 0 0 12px; font-size: 1.35rem; letter-spacing: -0.01em; scroll-margin-top: 100px; }
+  h3 { margin: 0 0 12px; font-size: 1.15rem; letter-spacing: -0.01em; scroll-margin-top: 100px; }
   p,
   li { color: $color-text-body; line-height: 1.7; }
   p { margin: 0 0 16px; max-width: 68ch; }
@@ -151,6 +152,14 @@
   border-radius: 0 $radius-lg $radius-lg 0;
 
   h2 {
+    color: #e65100;
+
+    &::before {
+      content: "\26A0\FE0F";
+      margin-right: 8px;
+    }
+  }
+  h3 {
     color: #e65100;
 
     &::before {
