@@ -125,6 +125,10 @@ $placeholder-gradients: (
     border-radius: 0;
     padding: 16px;
     justify-content: flex-end;
+    overflow-y: auto;
+
+    h3 { font-size: 18px; }
+    span { font-size: 14px; }
   }
 }
 

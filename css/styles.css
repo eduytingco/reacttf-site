@@ -757,6 +757,13 @@ body[data-animate] .brand-tagline {
     border-radius: 0;
     padding: 16px;
     justify-content: flex-end;
+    overflow-y: auto;
+  }
+  .slide figcaption h3 {
+    font-size: 18px;
+  }
+  .slide figcaption span {
+    font-size: 14px;
   }
 }
 
