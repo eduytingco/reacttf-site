@@ -173,7 +173,7 @@
 // Related links reuse the glass tile material
 .detail-related {
   position: sticky;
-  top: 24px;
+  top: calc(#{$header-height} + 24px);
   padding: 24px;
   @include glass;
   border: 1px solid var(--border);

@@ -365,7 +365,7 @@ function renderArticle(page: PageData): HTMLElement {
       ...section.paragraphs.map((p) => el('p', {}, parseInlineLinks(p))),
       ...(section.list?.length
         ? [el('ul', {}, section.list.map((item) => {
-            if (typeof item === 'string') return el('li', { text: item });
+            if (typeof item === 'string') return el('li', {}, parseInlineLinks(item));
             return el('li', {}, [el('a', { text: item.text, attrs: { href: item.url, target: '_blank', rel: 'noopener noreferrer' } })]);
           }))]
         : []),

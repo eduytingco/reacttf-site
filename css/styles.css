@@ -1390,7 +1390,7 @@ body[data-animate] .brand-tagline {
 
 .detail-related {
   position: sticky;
-  top: 24px;
+  top: calc(76px + 24px);
   padding: 24px;
   background: rgba(255, 255, 255, 0.6);
   -webkit-backdrop-filter: blur(24px) saturate(180%);
