@@ -1378,6 +1378,47 @@ body[data-animate] .brand-tagline {
   }
 }
 
+.related-contact {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+.related-contact:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+.related-contact h3 {
+  margin: 0 0 12px;
+  font-size: 1.1rem;
+}
+.related-contact ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.related-contact li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  color: var(--text);
+  font-weight: 600;
+}
+.related-contact svg {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+.related-contact a {
+  color: var(--text);
+  text-decoration: none;
+}
+.related-contact a:hover {
+  color: var(--accent);
+}
+
 .detail-message p {
   color: var(--muted);
   max-width: 60ch;
