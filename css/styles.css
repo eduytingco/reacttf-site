@@ -227,6 +227,26 @@ main.grid {
   padding-bottom: var(--gutter);
 }
 
+header.grid {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  isolation: isolate;
+}
+header.grid::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  z-index: -1;
+  background: rgba(255, 255, 255, 0.85);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  backdrop-filter: blur(16px) saturate(180%);
+  border-bottom: 1px solid var(--border);
+}
+
 .header {
   position: relative;
   display: flex;
@@ -1150,7 +1170,7 @@ body[data-animate] .brand-tagline {
   grid-template-columns: subgrid;
   row-gap: 32px;
   align-items: start;
-  padding-block: 24px 48px;
+  padding-block: 0 48px;
   min-height: 50vh;
 }
 

@@ -4,6 +4,26 @@
 //  4. Header (markup: static/partials/header.html)
 // ==========================================================================
 
+header.grid {
+  position: sticky;
+  top: 0;
+  z-index: $z-menu;
+  isolation: isolate;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    left: 50%;
+    width: 100vw;
+    transform: translateX(-50%);
+    z-index: -1;
+    background: rgba(255, 255, 255, .85);
+    @include backdrop(blur(16px) saturate(180%));
+    border-bottom: 1px solid var(--border);
+  }
+}
+
 .header {
   position: relative;
   display: flex;
