@@ -613,6 +613,107 @@
           ]
         }
       ]
+    },
+    "terms-and-privacy": {
+      "category": "about",
+      "titleKey": "footer.termsAndPrivacy",
+      "intro": "This privacy policy outlines how the REACT Task Force and reacttf.org (hereinafter, \"REACT\") uses and protects the personal information you provide on the REACT website (hereinafter, \"the Website\" or \"Website\").",
+      "sections": [
+        {
+          "heading": "Your Use of The REACT Website",
+          "paragraphs": [
+            "The content of the site is for your personal, noncommercial use. Users may copy, download, or print information from this site only for personal noncommercial use. Content copied, downloaded, or printed must retain all copyright, trademark, and other proprietary notices. Except as expressly set forth in this agreement, you may not modify, copy, distribute, disclose, retransmit, sell, publish, broadcast, or circulate this site in whole or in part without REACT's prior written consent.",
+            "This website does not collect, store, or retain any personal information from its visitors. Any interactions with the site are anonymous, and no identifying data is gathered or saved. We do not use cookies, analytics tools, tracking technologies, or third-party services that gather data.",
+            "Our website offers a link to \"How to report a crime near my area\". This tool is optional and requires location/IP data. For privacy and security, your precise location is not stored by REACT or this website. The data is used only for the current session to help you locate your local law enforcement agency."
+          ]
+        },
+        {
+          "heading": "Limitation of Liability",
+          "paragraphs": [
+            "We attempt to ensure that information on this web site is complete, accurate, and current; however, REACT provides no warranty for the information contained in this website, either express or implied, including but not limited to, the implied warranties of merchantability, fitness for a particular purpose, or non-infringement. REACT expressly disclaims liability for errors and omissions in this web site. While we try to keep the information timely and accurate, we make no guarantees. We will make an effort to correct errors brought to our attention.",
+            "REACT does not assume responsibility if this service is used to violate or infringe on the rights of others. This service is provided on a strictly \"as is\" basis. The user assumes the risk of verifying any materials used or relied upon. REACT shall not be liable under any circumstances for any direct, indirect, incidental, punitive, or consequential damages of any kind whatsoever with respect to the services, materials, or products on REACT's web site. The information we make available is subject to change without notice. REACT may suspend or discontinue this web site and services at any time."
+          ]
+        },
+        {
+          "heading": "Links to Other Websites",
+          "paragraphs": [
+            "REACT's website may contain links to other sites, entities, products, or materials. We try to link to sites that share our high standards and our respect for privacy. REACT provides these links and pointers solely for your information and convenience. When you select a link to an external website, you are subject to the privacy, copyright, security, and information quality policies of that website. By clicking links, users do so entirely at their own risk."
+          ]
+        },
+        {
+          "heading": "No Endorsement of Linked Sites or Resources",
+          "paragraphs": [
+            "REACT makes no warranties, express or implied, concerning the performance of these links or the content of outside sites. REACT is not responsible for the content of external sites and our reference to these external sites or resources does not constitute an endorsement of those linked websites, the views they express, or the products/services they offer. The views and opinions of authors expressed herein do not necessarily reflect those of REACT, and agreement with those views may not be implied as a result of inclusion of any media articles or posts included on this website."
+          ]
+        },
+        {
+          "heading": "Copyrights and Trademarks",
+          "paragraphs": [
+            "The contents of this website are copyrighted by REACT and all rights are reserved. Our trademarks and service marks include, without limitation, REACT, REACT Task Force, REACT \"star badge\", and any associated trademarks, service marks, and logos, which may not be used or reproduced in any form without express written permission of REACT. All trademarks and service marks on the website not owned by REACT are the property of their respective owners."
+          ]
+        }
+      ]
+    },
+    "accessibility": {
+      "category": "about",
+      "titleKey": "footer.accessibility",
+      "intro": "The REACT Task Force is committed to ensuring that our website is accessible to all visitors, including those with disabilities. We strive to meet or exceed the requirements of the Web Content Accessibility Guidelines (WCAG) 2.1 Level AA.",
+      "sections": [
+        {
+          "heading": "Our Commitment",
+          "paragraphs": [
+            "We believe that every person should have equal access to information and services provided on our website. We are continually improving the user experience for everyone and applying the relevant accessibility standards to ensure we provide equal access to all users."
+          ]
+        },
+        {
+          "heading": "Accessibility Standards",
+          "paragraphs": [
+            "Our website aims to conform to the Web Content Accessibility Guidelines (WCAG) 2.1 at Level AA. These guidelines explain how to make web content more accessible for people with disabilities and are the internationally recognized benchmark for web accessibility."
+          ],
+          "list": [
+            "Perceivable — Information and user interface components are presentable to users in ways they can perceive, including text alternatives for images and captions for multimedia.",
+            "Operable — User interface components and navigation are operable via keyboard, with sufficient time to read content and no content that could cause seizures.",
+            "Understandable — Information and the operation of the user interface are understandable, with readable text, predictable navigation, and input assistance.",
+            "Robust — Content is robust enough to be interpreted reliably by a wide variety of user agents, including assistive technologies."
+          ]
+        },
+        {
+          "heading": "Measures We Take",
+          "paragraphs": [
+            "We take the following measures to ensure accessibility of our website:"
+          ],
+          "list": [
+            "Semantic HTML markup to ensure proper document structure and navigation.",
+            "Sufficient color contrast ratios between text and backgrounds.",
+            "Keyboard-accessible navigation and interactive elements.",
+            "ARIA labels and roles where appropriate to support screen readers.",
+            "Responsive design that adapts to different screen sizes and zoom levels.",
+            "Skip navigation links and logical tab order for keyboard users.",
+            "Text alternatives for all non-decorative images.",
+            "Reduced motion support for users who prefer minimal animation."
+          ]
+        },
+        {
+          "heading": "Known Limitations",
+          "paragraphs": [
+            "While we strive to ensure accessibility of our website, there may be some limitations. We are actively working to identify and resolve any accessibility barriers. If you encounter any issues, please contact us so we can address them promptly."
+          ]
+        },
+        {
+          "heading": "Feedback",
+          "paragraphs": [
+            "We welcome your feedback on the accessibility of this website. If you experience any difficulty accessing any part of this site, or if you have suggestions for improvement, please contact us:",
+            "Phone: (408) 282-2420",
+            "We will make every effort to respond to your feedback within 2 business days and to resolve any accessibility concerns."
+          ]
+        },
+        {
+          "heading": "Enforcement",
+          "paragraphs": [
+            "This statement was last updated in December 2026. We review and update this statement periodically to ensure it reflects our current accessibility practices and standards compliance."
+          ]
+        }
+      ]
     }
   }
 }
