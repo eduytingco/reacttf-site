@@ -290,7 +290,11 @@ function renderRelated(slug, page, all) {
     const categoryTitle = t(CATEGORY_INFO[page.category].titleKey);
     const links = Object.entries(all)
         .filter(([s, p]) => p.category === page.category && s !== slug)
-        .map(([s, p]) => el('li', {}, [el('a', { text: t(p.titleKey), attrs: { href: `page.html?page=${encodeURIComponent(s)}` } })]));
+        .map(([s, p]) => el('li', {}, [el('a', {
+            className: s === 'report-a-crime' ? 'report-crime-link' : '',
+            text: t(p.titleKey),
+            attrs: { href: `page.html?page=${encodeURIComponent(s)}` },
+        })]));
     return el('aside', { className: 'detail-related col-12 lg-4', attrs: { 'aria-labelledby': 'related-title' } }, [
         el('h2', { text: t('detail.related.title', [categoryTitle]), attrs: { id: 'related-title' } }),
         el('ul', {}, links),

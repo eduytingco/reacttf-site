@@ -352,7 +352,11 @@ function renderRelated(slug: string, page: PageData, all: Record<string, PageDat
   const links = Object.entries(all)
     .filter(([s, p]) => p.category === page.category && s !== slug)
     .map(([s, p]) =>
-      el('li', {}, [el('a', { text: t(p.titleKey), attrs: { href: `page.html?page=${encodeURIComponent(s)}` } })]),
+      el('li', {}, [el('a', {
+        className: s === 'report-a-crime' ? 'report-crime-link' : '',
+        text: t(p.titleKey),
+        attrs: { href: `page.html?page=${encodeURIComponent(s)}` },
+      })]),
     );
 
   return el('aside', { className: 'detail-related col-12 lg-4', attrs: { 'aria-labelledby': 'related-title' } }, [
