@@ -269,6 +269,7 @@ interface PageLink {
 
 interface PageSection {
   heading: string;
+  url?: string;
   paragraphs: string[];
   list?: (string | PageLink)[];
   alert?: boolean;
@@ -341,11 +342,27 @@ function slugify(text: string): string {
   return text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 }
 
+function parseInlineLinks(text: string): Node[] {
+  const nodes: Node[] = [];
+  const re = /\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g;
+  let last = 0;
+  let match: RegExpExecArray | null;
+  while ((match = re.exec(text)) !== null) {
+    if (match.index > last) nodes.push(document.createTextNode(text.slice(last, match.index)));
+    nodes.push(el('a', { text: match[1], attrs: { href: match[2], target: '_blank', rel: 'noopener noreferrer' } }));
+    last = re.lastIndex;
+  }
+  if (last < text.length) nodes.push(document.createTextNode(text.slice(last)));
+  return nodes;
+}
+
 function renderArticle(page: PageData): HTMLElement {
   const sections = page.sections.map((section) =>
     el('section', { className: `detail-section${section.alert ? ' detail-alert' : ''}` }, [
-      el('h2', { text: section.heading, attrs: { id: slugify(section.heading) } }),
-      ...section.paragraphs.map((p) => el('p', { text: p })),
+      el('h2', { attrs: { id: slugify(section.heading) } }, section.url
+        ? [el('a', { text: section.heading, attrs: { href: section.url, target: '_blank', rel: 'noopener noreferrer' } })]
+        : [document.createTextNode(section.heading)]),
+      ...section.paragraphs.map((p) => el('p', {}, parseInlineLinks(p))),
       ...(section.list?.length
         ? [el('ul', {}, section.list.map((item) => {
             if (typeof item === 'string') return el('li', { text: item });

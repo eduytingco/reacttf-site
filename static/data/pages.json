@@ -368,17 +368,17 @@
           "heading": "How to Order Your Free Credit Report",
           "paragraphs": [
             "The three nationwide consumer reporting companies have set up a central website, a toll-free telephone number, and a mailing address through which you can order your free annual report.",
-            "To order, visit annualcreditreport.com, call 1-877-322-8228. Or complete the Annual Credit Report Request Form and mail it to: Annual Credit Report Request Service, PO Box 105281, Atlanta, GA 30348-5281.",
-            "Do not contact the three nationwide consumer reporting companies individually. They are providing free annual credit reports only through AnnualCreditReport.com."
+            "To order, visit [annualcreditreport.com](https://www.annualcreditreport.com), call 1-877-322-8228. Or complete the Annual Credit Report Request Form and mail it to: Annual Credit Report Request Service, PO Box 105281, Atlanta, GA 30348-5281.",
+            "Do not contact the three nationwide consumer reporting companies individually. They are providing free annual credit reports only through [AnnualCreditReport.com](https://www.annualcreditreport.com)."
           ]
         },
         {
           "heading": "Consumer Reporting Companies",
           "paragraphs": [],
           "list": [
-            "TransUnion – P.O. Box 6790, Fullerton, CA 92834 – (800) 680-7289",
-            "Experian – P.O. Box 1017, Allen, TX 75013 – (888) 397-3742",
-            "Equifax – P.O. Box 740256, Atlanta, GA 30374 – (888) 766-0008"
+            {"text": "TransUnion – P.O. Box 6790, Fullerton, CA 92834 – (800) 680-7289", "url": "https://www.transunion.com"},
+            {"text": "Experian – P.O. Box 1017, Allen, TX 75013 – (888) 397-3742", "url": "https://www.experian.com"},
+            {"text": "Equifax – P.O. Box 740256, Atlanta, GA 30374 – (888) 766-0008", "url": "https://www.equifax.com"}
           ]
         }
       ]
@@ -417,17 +417,20 @@
       "sections": [
         {
           "heading": "Report a Pig Butchering Crime or Other Cyber-Enabled Crime",
-          "paragraphs": []
+          "paragraphs": [],
+          "url": ""
         },
         {
           "heading": "How to Report a Crime",
           "alert": true,
           "paragraphs": [
             "REACT Does Not Take Crime Reports. The local law enforcement agency in your area will refer appropriate cases to REACT if necessary."
-          ]
+          ],
+          "url": ""
         },
         {
           "heading": "IC3 – Internet Crime Complaint Center",
+          "url": "https://www.ic3.gov/",
           "paragraphs": [
             "Run by the FBI, hub for reporting cyber-enabled crime. File a complaint or learn about the latest and most harmful threats and scams."
           ]
@@ -436,13 +439,15 @@
           "heading": "FTC – Federal Trade Commission",
           "paragraphs": [
             "Report fraud, scams, and bad business practices."
-          ]
+          ],
+          "url": "https://reportfraud.ftc.gov/"
         },
         {
           "heading": "Chainabuse",
           "paragraphs": [
             "Platform for reporting malicious crypto activity. Report a crypto scam, get support, and warn others about malicious crypto activity."
-          ]
+          ],
+          "url": "https://www.chainabuse.com/"
         },
         {
           "heading": "Pig Butchering Awareness / Education",
@@ -452,13 +457,15 @@
           "heading": "Operation Shamrock",
           "paragraphs": [
             "Operation Shamrock is an organization committed to raising awareness of Pig Butchering. Their mission is to educate the public, mobilize collective action, and disrupt the operations networks of transnational organized crimes to prevent further harm."
-          ]
+          ],
+          "url": "https://operationshamrock.org/"
         },
         {
           "heading": "CA Department of Financial Protection & Innovation",
           "paragraphs": [
             "DFPI protects consumers, regulates financial services, and fosters responsible innovation. Report crypto scams and learn about other scams through their Crypto Scam Tracker."
-          ]
+          ],
+          "url": "https://dfpi.ca.gov/consumers/crypto/"
         },
         {
           "heading": "Victim Assistance and Support Groups",
@@ -468,38 +475,42 @@
           "heading": "AARP Fraud Victim Support Group",
           "paragraphs": [
             "If you have been affected by a scam, the AARP Fraud Watch Network offers free, confidential discussion groups for victims of fraud and their loved ones. Stay informed on the latest scams, get support and guidance from fraud specialists, advocate for laws and regulations."
-          ]
+          ],
+          "url": "https://heypeers.com/organizations/154"
         },
         {
           "heading": "FightCybercrime.org",
           "paragraphs": [
             "Cybercrime support network. Recognize, Report, and Recover from Cybercrime. Join a network who shares similar experiences. Access personalized resources. Receive ongoing support."
-          ]
+          ],
+          "url": "https://fightcybercrime.org/programs/romance-scam-recovery-group/"
         },
         {
           "heading": "Identity Theft Resource Center",
           "paragraphs": [
             "National non-profit that provides live, direct identity crime advice and victim assistance at no cost."
-          ]
+          ],
+          "url": "https://www.idtheftcenter.org/victim-help-center/"
         },
         {
           "heading": "National Elder Fraud Hotline",
           "paragraphs": [
             "US DOJ Office for Victims of Crime. Provides services to adults aged 60 and older who may be victims of financial fraud."
-          ]
+          ],
+          "url": "https://ovc.ojp.gov/program/stop-elder-fraud/providing-help-restoring-hope"
         },
         {
           "heading": "Credit Bureaus",
           "paragraphs": [
             "The Fair Credit Reporting Act (FCRA) requires each of the nationwide consumer reporting companies – Equifax, Experian, and TransUnion – to provide you with a free copy of your credit report, at your request, once every 12 months. The FCRA promotes the accuracy and privacy of information in the files of the nation's consumer reporting companies. The Federal Trade Commission (FTC), the nation's consumer protection agency, enforces the FCRA with respect to consumer reporting companies.",
             "The three nationwide consumer reporting companies have set up a central website, a toll-free telephone number, and a mailing address through which you can order your free annual report.",
-            "To order, visit annualcreditreport.com, call 1-877-322-8228. Or complete the Annual Credit Report Request Form and mail it to: Annual Credit Report Request Service, PO Box 105281, Atlanta, GA 30348-5281.",
-            "Do not contact the three nationwide consumer reporting companies individually. They are providing free annual credit reports only through AnnualCreditReport.com."
+            "To order, visit [annualcreditreport.com](https://www.annualcreditreport.com), call 1-877-322-8228. Or complete the [Annual Credit Report Request Form](https://www.annualcreditreport.com/requestReportAction.action) and mail it to: Annual Credit Report Request Service, PO Box 105281, Atlanta, GA 30348-5281.",
+            "Do not contact the three nationwide consumer reporting companies individually. They are providing free annual credit reports only through [AnnualCreditReport.com](https://www.annualcreditreport.com)."
           ],
           "list": [
-            "TransUnion – P.O. Box 6790, Fullerton, CA 92834 – (800) 680-7289",
-            "Experian – P.O. Box 1017, Allen, TX 75013 – (888) 397-3742",
-            "Equifax – P.O. Box 740256, Atlanta, GA 30374 – (888) 766-0008"
+            {"text": "TransUnion – P.O. Box 6790, Fullerton, CA 92834 – (800) 680-7289", "url": "https://www.transunion.com"},
+            {"text": "Experian – P.O. Box 1017, Allen, TX 75013 – (888) 397-3742", "url": "https://www.experian.com"},
+            {"text": "Equifax – P.O. Box 740256, Atlanta, GA 30374 – (888) 766-0008", "url": "https://www.equifax.com"}
           ]
         }
       ]
@@ -520,32 +531,74 @@
           "heading": "Federal Government Agencies",
           "paragraphs": [],
           "list": [
-            {"text": "Federal Bureau of Investigation Cyber Crime Division", "url": "https://www.fbi.gov/investigate/cyber"},
-            {"text": "United States Secret Service", "url": "https://www.secretservice.gov"},
-            {"text": "United States Postal Inspection Service", "url": "https://www.uspis.gov"},
-            {"text": "United States Department of Justice Computer Crimes and Intellectual Property Section", "url": "https://www.justice.gov/criminal-ccips"},
-            {"text": "Federal Bureau of Investigation Fraud Hotline: (800) CALL-FBI (225-5324)", "url": "https://www.fbi.gov/investigate/cyber"},
-            {"text": "Social Security Administration Office of the Inspector General: (800) 269-0271", "url": "https://oig.ssa.gov"},
-            {"text": "Internet Crime Complaint Center", "url": "https://www.ic3.gov"}
+            {
+              "text": "Federal Bureau of Investigation Cyber Crime Division",
+              "url": "https://www.fbi.gov/investigate/cyber"
+            },
+            {
+              "text": "United States Secret Service",
+              "url": "https://www.secretservice.gov"
+            },
+            {
+              "text": "United States Postal Inspection Service",
+              "url": "https://www.uspis.gov"
+            },
+            {
+              "text": "United States Department of Justice Computer Crimes and Intellectual Property Section",
+              "url": "https://www.justice.gov/criminal-ccips"
+            },
+            {
+              "text": "Federal Bureau of Investigation Fraud Hotline: (800) CALL-FBI (225-5324)",
+              "url": "https://www.fbi.gov/investigate/cyber"
+            },
+            {
+              "text": "Social Security Administration Office of the Inspector General: (800) 269-0271",
+              "url": "https://oig.ssa.gov"
+            },
+            {
+              "text": "Internet Crime Complaint Center",
+              "url": "https://www.ic3.gov"
+            }
           ]
         },
         {
           "heading": "California High Tech Task Forces",
           "paragraphs": [],
           "list": [
-            {"text": "Northern California Computer Crimes Task Force", "url": "https://www.oag.ca.gov/ecrime/httap"},
-            {"text": "Sacramento Valley Hi Tech Crimes Task Force", "url": "https://sacvalleyhitech.com"},
-            {"text": "Southern California CATCH Task Force", "url": "https://www.sdsheriff.gov/bureaus/law-enforcement-services-bureau/support-services/c-a-t-c-h"},
-            {"text": "Southern California High Technology Crime Task Force", "url": "https://www.oag.ca.gov/ecrime/httap"}
+            {
+              "text": "Northern California Computer Crimes Task Force",
+              "url": "https://www.oag.ca.gov/ecrime/httap"
+            },
+            {
+              "text": "Sacramento Valley Hi Tech Crimes Task Force",
+              "url": "https://sacvalleyhitech.com"
+            },
+            {
+              "text": "Southern California CATCH Task Force",
+              "url": "https://www.sdsheriff.gov/bureaus/law-enforcement-services-bureau/support-services/c-a-t-c-h"
+            },
+            {
+              "text": "Southern California High Technology Crime Task Force",
+              "url": "https://www.oag.ca.gov/ecrime/httap"
+            }
           ]
         },
         {
           "heading": "California Government Agencies",
           "paragraphs": [],
           "list": [
-            {"text": "California Office of the Attorney General", "url": "https://oag.ca.gov"},
-            {"text": "California Department of Motor Vehicles", "url": "https://www.dmv.ca.gov"},
-            {"text": "California Highway Patrol", "url": "https://www.chp.ca.gov"}
+            {
+              "text": "California Office of the Attorney General",
+              "url": "https://oag.ca.gov"
+            },
+            {
+              "text": "California Department of Motor Vehicles",
+              "url": "https://www.dmv.ca.gov"
+            },
+            {
+              "text": "California Highway Patrol",
+              "url": "https://www.chp.ca.gov"
+            }
           ]
         },
         {
@@ -556,62 +609,158 @@
           "heading": "Santa Clara County Law Enforcement",
           "paragraphs": [],
           "list": [
-            {"text": "Santa Clara County Office of the District Attorney", "url": "https://da.santaclaracounty.gov"},
-            {"text": "San Jose Police Department", "url": "https://www.sjpd.org"},
-            {"text": "Gilroy Police Department", "url": "https://www.cityofgilroy.org/151/Police-Department"},
-            {"text": "Morgan Hill Police Department", "url": "https://www.morganhill.ca.gov/129"},
-            {"text": "Milpitas Police Department", "url": "https://www.milpitas.gov/1101/Police"},
-            {"text": "Santa Clara County Sheriff's Office", "url": "https://countysheriff.sccgov.org"},
-            {"text": "Campbell Police Department", "url": "https://www.campbellca.gov/278"},
-            {"text": "Mt. View Police Department", "url": "https://www.mountainview.gov/our-city/departments/police"},
-            {"text": "Los Gatos / Monte Sereno Police Department", "url": "https://www.losgatosca.gov/43"}
+            {
+              "text": "Santa Clara County Office of the District Attorney",
+              "url": "https://da.santaclaracounty.gov"
+            },
+            {
+              "text": "San Jose Police Department",
+              "url": "https://www.sjpd.org"
+            },
+            {
+              "text": "Gilroy Police Department",
+              "url": "https://www.cityofgilroy.org/151/Police-Department"
+            },
+            {
+              "text": "Morgan Hill Police Department",
+              "url": "https://www.morganhill.ca.gov/129"
+            },
+            {
+              "text": "Milpitas Police Department",
+              "url": "https://www.milpitas.gov/1101/Police"
+            },
+            {
+              "text": "Santa Clara County Sheriff's Office",
+              "url": "https://countysheriff.sccgov.org"
+            },
+            {
+              "text": "Campbell Police Department",
+              "url": "https://www.campbellca.gov/278"
+            },
+            {
+              "text": "Mt. View Police Department",
+              "url": "https://www.mountainview.gov/our-city/departments/police"
+            },
+            {
+              "text": "Los Gatos / Monte Sereno Police Department",
+              "url": "https://www.losgatosca.gov/43"
+            }
           ]
         },
         {
           "heading": "Alameda County Law Enforcement",
           "paragraphs": [],
           "list": [
-            {"text": "Alameda County District Attorney's Office", "url": "https://da.alamedacountyca.gov"},
-            {"text": "Fremont Police Department", "url": "https://www.fremontpolice.gov"},
-            {"text": "Oakland Police Department", "url": "https://www.oaklandca.gov/departments/police"},
-            {"text": "Union City Police Department", "url": "https://www.unioncity.org/197/Police"},
-            {"text": "Alameda County Sheriff's Office", "url": "https://www.alamedasheriff.gov"}
+            {
+              "text": "Alameda County District Attorney's Office",
+              "url": "https://da.alamedacountyca.gov"
+            },
+            {
+              "text": "Fremont Police Department",
+              "url": "https://www.fremontpolice.gov"
+            },
+            {
+              "text": "Oakland Police Department",
+              "url": "https://www.oaklandca.gov/departments/police"
+            },
+            {
+              "text": "Union City Police Department",
+              "url": "https://www.unioncity.org/197/Police"
+            },
+            {
+              "text": "Alameda County Sheriff's Office",
+              "url": "https://www.alamedasheriff.gov"
+            }
           ]
         },
         {
           "heading": "San Francisco County Law Enforcement",
           "paragraphs": [],
           "list": [
-            {"text": "San Francisco District Attorney's Office", "url": "https://www.sfdistrictattorney.org"},
-            {"text": "San Francisco Police Department", "url": "https://www.sanfranciscopolice.org"},
-            {"text": "San Francisco Sheriff's Department", "url": "https://www.sfsheriff.com"}
+            {
+              "text": "San Francisco District Attorney's Office",
+              "url": "https://www.sfdistrictattorney.org"
+            },
+            {
+              "text": "San Francisco Police Department",
+              "url": "https://www.sanfranciscopolice.org"
+            },
+            {
+              "text": "San Francisco Sheriff's Department",
+              "url": "https://www.sfsheriff.com"
+            }
           ]
         },
         {
           "heading": "San Mateo County Law Enforcement",
           "paragraphs": [],
           "list": [
-            {"text": "San Mateo County District Attorney's Office", "url": "https://www.smcgov.org/da"},
-            {"text": "San Mateo County Sheriff's Office", "url": "https://www.smcgov.org/sheriff"},
-            {"text": "San Mateo Police Department", "url": "https://www.cityofsanmateo.org/273/Police"},
-            {"text": "Redwood City Police Department", "url": "https://www.redwoodcity.org/departments/police-department"},
-            {"text": "Burlingame Police Department", "url": "https://www.burlingame.org/departments/police_department"},
-            {"text": "Atherton Police Department", "url": "https://www.athertonca.gov/635"},
-            {"text": "Belmont Police Department", "url": "https://www.belmont.gov/departments/police"},
-            {"text": "East Palo Alto Police Department", "url": "https://www.cityofepa.org/police"},
-            {"text": "Menlo Park Police Department", "url": "https://www.menlopark.gov/Government/Departments/Police"}
+            {
+              "text": "San Mateo County District Attorney's Office",
+              "url": "https://www.smcgov.org/da"
+            },
+            {
+              "text": "San Mateo County Sheriff's Office",
+              "url": "https://www.smcgov.org/sheriff"
+            },
+            {
+              "text": "San Mateo Police Department",
+              "url": "https://www.cityofsanmateo.org/273/Police"
+            },
+            {
+              "text": "Redwood City Police Department",
+              "url": "https://www.redwoodcity.org/departments/police-department"
+            },
+            {
+              "text": "Burlingame Police Department",
+              "url": "https://www.burlingame.org/departments/police_department"
+            },
+            {
+              "text": "Atherton Police Department",
+              "url": "https://www.athertonca.gov/635"
+            },
+            {
+              "text": "Belmont Police Department",
+              "url": "https://www.belmont.gov/departments/police"
+            },
+            {
+              "text": "East Palo Alto Police Department",
+              "url": "https://www.cityofepa.org/police"
+            },
+            {
+              "text": "Menlo Park Police Department",
+              "url": "https://www.menlopark.gov/Government/Departments/Police"
+            }
           ]
         },
         {
           "heading": "Santa Cruz County Law Enforcement",
           "paragraphs": [],
           "list": [
-            {"text": "Santa Cruz County District Attorney", "url": "https://datinternet.santacruzcounty.us"},
-            {"text": "Santa Cruz County Sheriff's Office", "url": "https://shf.santacruzcountyca.gov"},
-            {"text": "Santa Cruz Police Department", "url": "https://www.santacruzca.gov/Government/City-Departments/Police"},
-            {"text": "Capitola Police Department", "url": "https://www.cityofcapitola.org/police"},
-            {"text": "Scotts Valley Police Department", "url": "https://www.scottsvalleypd.com"},
-            {"text": "Watsonville Police Department", "url": "https://www.watsonville.gov/199/Police-Services"}
+            {
+              "text": "Santa Cruz County District Attorney",
+              "url": "https://datinternet.santacruzcounty.us"
+            },
+            {
+              "text": "Santa Cruz County Sheriff's Office",
+              "url": "https://shf.santacruzcountyca.gov"
+            },
+            {
+              "text": "Santa Cruz Police Department",
+              "url": "https://www.santacruzca.gov/Government/City-Departments/Police"
+            },
+            {
+              "text": "Capitola Police Department",
+              "url": "https://www.cityofcapitola.org/police"
+            },
+            {
+              "text": "Scotts Valley Police Department",
+              "url": "https://www.scottsvalleypd.com"
+            },
+            {
+              "text": "Watsonville Police Department",
+              "url": "https://www.watsonville.gov/199/Police-Services"
+            }
           ]
         }
       ]
