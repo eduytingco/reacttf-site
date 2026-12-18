@@ -144,6 +144,23 @@
   li + li { margin-top: 6px; }
 }
 
+.detail-alert {
+  padding: 20px 24px;
+  background: #fff8e1;
+  border-left: 4px solid #f9a825;
+  border-radius: 0 $radius-lg $radius-lg 0;
+
+  h2 {
+    color: #e65100;
+
+    &::before {
+      content: "\26A0\FE0F";
+      margin-right: 8px;
+    }
+  }
+  p  { color: #4e342e; }
+}
+
 // Related links reuse the glass tile material
 .detail-related {
   position: sticky;

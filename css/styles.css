@@ -1,3 +1,4 @@
+@charset "UTF-8";
 :root {
   color-scheme: light;
   --bg: #ffffff;
@@ -1282,6 +1283,23 @@ body[data-animate] .brand-tagline {
 }
 .detail-section li + li {
   margin-top: 6px;
+}
+
+.detail-alert {
+  padding: 20px 24px;
+  background: #fff8e1;
+  border-left: 4px solid #f9a825;
+  border-radius: 0 10px 10px 0;
+}
+.detail-alert h2 {
+  color: #e65100;
+}
+.detail-alert h2::before {
+  content: "⚠️";
+  margin-right: 8px;
+}
+.detail-alert p {
+  color: #4e342e;
 }
 
 .detail-related {

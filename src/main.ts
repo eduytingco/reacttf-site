@@ -266,6 +266,7 @@ interface PageSection {
   heading: string;
   paragraphs: string[];
   list?: string[];
+  alert?: boolean;
 }
 
 interface PageData {
@@ -333,7 +334,7 @@ function renderPageHero(page: PageData): HTMLElement {
 
 function renderArticle(page: PageData): HTMLElement {
   const sections = page.sections.map((section) =>
-    el('section', { className: 'detail-section' }, [
+    el('section', { className: `detail-section${section.alert ? ' detail-alert' : ''}` }, [
       el('h2', { text: section.heading }),
       ...section.paragraphs.map((p) => el('p', { text: p })),
       ...(section.list?.length

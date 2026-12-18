@@ -421,6 +421,7 @@
         },
         {
           "heading": "How to Report a Crime",
+          "alert": true,
           "paragraphs": [
             "REACT Does Not Take Crime Reports. The local law enforcement agency in your area will refer appropriate cases to REACT if necessary."
           ]
