@@ -337,10 +337,14 @@ function renderPageHero(page: PageData): HTMLElement {
   return wrapper;
 }
 
+function slugify(text: string): string {
+  return text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+}
+
 function renderArticle(page: PageData): HTMLElement {
   const sections = page.sections.map((section) =>
     el('section', { className: `detail-section${section.alert ? ' detail-alert' : ''}` }, [
-      el('h2', { text: section.heading }),
+      el('h2', { text: section.heading, attrs: { id: slugify(section.heading) } }),
       ...section.paragraphs.map((p) => el('p', { text: p })),
       ...(section.list?.length
         ? [el('ul', {}, section.list.map((item) => {
@@ -357,6 +361,26 @@ function renderArticle(page: PageData): HTMLElement {
 }
 
 function renderRelated(slug: string, page: PageData, all: Record<string, PageData>): HTMLElement {
+  const useQuickLinks = slug === 'contacts';
+
+  if (useQuickLinks) {
+    const links = page.sections
+      .filter((s) => s.heading)
+      .map((s) =>
+        el('li', {}, [el('a', { text: s.heading, attrs: { href: `#${slugify(s.heading)}` } })]),
+      );
+    const reportLink = el('li', {}, [el('a', {
+      className: 'report-crime-link',
+      text: t('resources.reportCrime'),
+      attrs: { href: 'page.html?page=report-a-crime' },
+    })]);
+
+    return el('aside', { className: 'detail-related col-12 lg-4', attrs: { 'aria-labelledby': 'related-title' } }, [
+      el('h2', { text: 'Quick Links', attrs: { id: 'related-title' } }),
+      el('ul', {}, [reportLink, ...links]),
+    ]);
+  }
+
   const categoryTitle = t(CATEGORY_INFO[page.category].titleKey);
   const links = Object.entries(all)
     .filter(([s, p]) => p.category === page.category && s !== slug)
