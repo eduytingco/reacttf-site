@@ -47,6 +47,13 @@
       "intro": "A cryptocurrency scam is a fraudulent scheme that uses cryptocurrency as a tool to deceive individuals or institutions, often involving promises of high returns or the use of fake platforms or investments. These scams can manifest in various forms, including investment fraud, fake ICOs, phishing attacks, and pig butchering schemes.",
       "sections": [
         {
+          "heading": "Scam Warning",
+          "alert": true,
+          "paragraphs": [
+            "REACT does not provide recovery services, nor endorse any company that claims it will recover your funds. If you receive communication from anyone claiming to work on our behalf, please contact [IC3.gov](https://www.ic3.gov/)."
+          ]
+        },
+        {
           "heading": "Common Crypto Scams",
           "paragraphs": [
             "The most common crypto scams include imposter scams, where scammers impersonate legitimate entities to gain access to user information, and pig butchering scams, where scammers build relationships to manipulate victims into investing. Phishing scams, giveaway scams, and romance scams are also prevalent, with scammers using fake profiles, promising free crypto, or luring victims into investments with the promise of high returns. Rug pulls, where developers abandon projects and steal investors' money, are another common type, particularly in DeFi."
@@ -433,6 +440,10 @@
           "url": "https://www.ic3.gov/",
           "paragraphs": [
             "Run by the FBI, hub for reporting cyber-enabled crime. File a complaint or learn about the latest and most harmful threats and scams."
+          ],
+          "list": [
+            { "text": "IRS Tax Memo", "url": "static/data/IRS-Tax-Memo-1.pdf" },
+            { "text": "IC3 Impersonation", "url": "static/data/IC3-Impersonation.pdf" }
           ]
         },
         {

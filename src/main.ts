@@ -409,9 +409,21 @@ function renderRelated(slug: string, page: PageData, all: Record<string, PageDat
       })]),
     );
 
+  const downloads: HTMLElement[] = [];
+  if (slug === 'resources') {
+    downloads.push(
+      el('h3', { text: 'Downloads' }),
+      el('ul', {}, [
+        el('li', {}, [el('a', { text: 'IRS Tax Memo', attrs: { href: 'static/data/IRS-Tax-Memo-1.pdf', target: '_blank', rel: 'noopener noreferrer' } })]),
+        el('li', {}, [el('a', { text: 'IC3 Impersonation', attrs: { href: 'static/data/IC3-Impersonation.pdf', target: '_blank', rel: 'noopener noreferrer' } })]),
+      ]),
+    );
+  }
+
   return el('aside', { className: 'detail-related col-12 lg-4', attrs: { 'aria-labelledby': 'related-title' } }, [
     el('h2', { text: t('detail.related.title', [categoryTitle]), attrs: { id: 'related-title' } }),
     el('ul', {}, links),
+    ...downloads,
   ]);
 }
 
