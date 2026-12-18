@@ -24,11 +24,11 @@
           "heading": "Understand common crimes and risks online",
           "paragraphs": [],
           "list": [
-            "[Business email compromise (BEC)](https://www.fbi.gov/how-we-can-help-you/scams-and-safety/common-frauds-and-scams/business-email-compromise) scams exploit the fact that so many of us rely on email to conduct business—both personal and professional—and it's one of the most financially damaging online crimes.",
-            "[Identity theft](https://consumer.ftc.gov/features/identity-theft) happens when someone steals your personal information, like your Social Security number, and uses it to commit theft or fraud.",
-            "[Ransomware](https://www.fbi.gov/how-we-can-help-you/scams-and-safety/common-frauds-and-scams/ransomware) is a type of malicious software, or malware, that prevents you from accessing your computer files, systems, or networks and demands you pay a ransom for their return.",
-            "[Online predators](https://www.fbi.gov/how-we-can-help-you/parents-and-caregivers-protecting-your-kids) are a growing threat to young people.",
-            "[More common crimes and scams](https://www.fbi.gov/how-we-can-help-you/online-safety)"
+            "Business email compromise (BEC) scams exploit the fact that so many of us rely on email to conduct business—both personal and professional—and it's one of the most financially damaging online crimes.",
+            "Identity theft happens when someone steals your personal information, like your Social Security number, and uses it to commit theft or fraud.",
+            "Ransomware is a type of malicious software, or malware, that prevents you from accessing your computer files, systems, or networks and demands you pay a ransom for their return.",
+            "Online predators are a growing threat to young people.",
+            "More common crimes and scams"
           ]
         },
         {
@@ -36,7 +36,7 @@
           "paragraphs": [],
           "list": [
             "Taking the right security measures and being alert and aware when connected are key ways to prevent cyber intrusions and online crimes.",
-            "[Learn how to protect](https://www.fbi.gov/how-we-can-help-you/scams-and-safety/on-the-internet) your computer, network, and personal information."
+            "Learn how to protect your computer, network, and personal information."
           ]
         }
       ]
@@ -46,13 +46,6 @@
       "titleKey": "crimes.cryptoScam",
       "intro": "A cryptocurrency scam is a fraudulent scheme that uses cryptocurrency as a tool to deceive individuals or institutions, often involving promises of high returns or the use of fake platforms or investments. These scams can manifest in various forms, including investment fraud, fake ICOs, phishing attacks, and pig butchering schemes.",
       "sections": [
-        {
-          "heading": "Scam Warning",
-          "alert": true,
-          "paragraphs": [
-            "REACT does not provide recovery services, nor endorse any company that claims it will recover your funds. If you receive communication from anyone claiming to work on our behalf, please contact [IC3.gov](https://www.ic3.gov/)."
-          ]
-        },
         {
           "heading": "Common Crypto Scams",
           "paragraphs": [
@@ -334,6 +327,38 @@
         }
       ]
     },
+    "victim-assistance": {
+      "category": "resources",
+      "titleKey": "resources.victimAssistance",
+      "intro": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+      "sections": [
+        {
+          "heading": "Lorem ipsum dolor",
+          "paragraphs": [
+            "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+            "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+          ]
+        },
+        {
+          "heading": "Consectetur adipiscing",
+          "paragraphs": [
+            "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo."
+          ],
+          "list": [
+            "Nemo enim ipsam voluptatem quia voluptas sit aspernatur",
+            "Neque porro quisquam est qui dolorem ipsum",
+            "Quis autem vel eum iure reprehenderit qui in ea",
+            "At vero eos et accusamus et iusto odio dignissimos"
+          ]
+        },
+        {
+          "heading": "Sed do eiusmod",
+          "paragraphs": [
+            "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+          ]
+        }
+      ]
+    },
     "credit-bureaus": {
       "category": "resources",
       "titleKey": "resources.creditBureaus",
@@ -343,17 +368,17 @@
           "heading": "How to Order Your Free Credit Report",
           "paragraphs": [
             "The three nationwide consumer reporting companies have set up a central website, a toll-free telephone number, and a mailing address through which you can order your free annual report.",
-            "To order, visit [annualcreditreport.com](https://www.annualcreditreport.com), call 1-877-322-8228. Or complete the Annual Credit Report Request Form and mail it to: Annual Credit Report Request Service, PO Box 105281, Atlanta, GA 30348-5281.",
-            "Do not contact the three nationwide consumer reporting companies individually. They are providing free annual credit reports only through [AnnualCreditReport.com](https://www.annualcreditreport.com)."
+            "To order, visit annualcreditreport.com, call 1-877-322-8228. Or complete the Annual Credit Report Request Form and mail it to: Annual Credit Report Request Service, PO Box 105281, Atlanta, GA 30348-5281.",
+            "Do not contact the three nationwide consumer reporting companies individually. They are providing free annual credit reports only through AnnualCreditReport.com."
           ]
         },
         {
           "heading": "Consumer Reporting Companies",
           "paragraphs": [],
           "list": [
-            {"text": "TransUnion – P.O. Box 6790, Fullerton, CA 92834 – (800) 680-7289", "url": "https://www.transunion.com"},
-            {"text": "Experian – P.O. Box 1017, Allen, TX 75013 – (888) 397-3742", "url": "https://www.experian.com"},
-            {"text": "Equifax – P.O. Box 740256, Atlanta, GA 30374 – (888) 766-0008", "url": "https://www.equifax.com"}
+            "TransUnion – P.O. Box 6790, Fullerton, CA 92834 – (800) 680-7289",
+            "Experian – P.O. Box 1017, Allen, TX 75013 – (888) 397-3742",
+            "Equifax – P.O. Box 740256, Atlanta, GA 30374 – (888) 766-0008"
           ]
         }
       ]
@@ -392,41 +417,31 @@
       "sections": [
         {
           "heading": "Report a Pig Butchering Crime or Other Cyber-Enabled Crime",
-          "paragraphs": [],
-          "url": ""
+          "paragraphs": []
         },
         {
           "heading": "How to Report a Crime",
-          "alert": true,
           "paragraphs": [
             "REACT Does Not Take Crime Reports. The local law enforcement agency in your area will refer appropriate cases to REACT if necessary."
-          ],
-          "url": ""
+          ]
         },
         {
           "heading": "IC3 – Internet Crime Complaint Center",
-          "url": "https://www.ic3.gov/",
           "paragraphs": [
             "Run by the FBI, hub for reporting cyber-enabled crime. File a complaint or learn about the latest and most harmful threats and scams."
-          ],
-          "list": [
-            { "text": "IRS Tax Memo", "url": "static/data/IRS-Tax-Memo-1.pdf" },
-            { "text": "IC3 Impersonation", "url": "static/data/IC3-Impersonation.pdf" }
           ]
         },
         {
           "heading": "FTC – Federal Trade Commission",
           "paragraphs": [
             "Report fraud, scams, and bad business practices."
-          ],
-          "url": "https://reportfraud.ftc.gov/"
+          ]
         },
         {
           "heading": "Chainabuse",
           "paragraphs": [
             "Platform for reporting malicious crypto activity. Report a crypto scam, get support, and warn others about malicious crypto activity."
-          ],
-          "url": "https://www.chainabuse.com/"
+          ]
         },
         {
           "heading": "Pig Butchering Awareness / Education",
@@ -436,15 +451,13 @@
           "heading": "Operation Shamrock",
           "paragraphs": [
             "Operation Shamrock is an organization committed to raising awareness of Pig Butchering. Their mission is to educate the public, mobilize collective action, and disrupt the operations networks of transnational organized crimes to prevent further harm."
-          ],
-          "url": "https://operationshamrock.org/"
+          ]
         },
         {
           "heading": "CA Department of Financial Protection & Innovation",
           "paragraphs": [
             "DFPI protects consumers, regulates financial services, and fosters responsible innovation. Report crypto scams and learn about other scams through their Crypto Scam Tracker."
-          ],
-          "url": "https://dfpi.ca.gov/consumers/crypto/"
+          ]
         },
         {
           "heading": "Victim Assistance and Support Groups",
@@ -454,42 +467,38 @@
           "heading": "AARP Fraud Victim Support Group",
           "paragraphs": [
             "If you have been affected by a scam, the AARP Fraud Watch Network offers free, confidential discussion groups for victims of fraud and their loved ones. Stay informed on the latest scams, get support and guidance from fraud specialists, advocate for laws and regulations."
-          ],
-          "url": "https://heypeers.com/organizations/154"
+          ]
         },
         {
           "heading": "FightCybercrime.org",
           "paragraphs": [
             "Cybercrime support network. Recognize, Report, and Recover from Cybercrime. Join a network who shares similar experiences. Access personalized resources. Receive ongoing support."
-          ],
-          "url": "https://fightcybercrime.org/programs/romance-scam-recovery-group/"
+          ]
         },
         {
           "heading": "Identity Theft Resource Center",
           "paragraphs": [
             "National non-profit that provides live, direct identity crime advice and victim assistance at no cost."
-          ],
-          "url": "https://www.idtheftcenter.org/victim-help-center/"
+          ]
         },
         {
           "heading": "National Elder Fraud Hotline",
           "paragraphs": [
             "US DOJ Office for Victims of Crime. Provides services to adults aged 60 and older who may be victims of financial fraud."
-          ],
-          "url": "https://ovc.ojp.gov/program/stop-elder-fraud/providing-help-restoring-hope"
+          ]
         },
         {
           "heading": "Credit Bureaus",
           "paragraphs": [
             "The Fair Credit Reporting Act (FCRA) requires each of the nationwide consumer reporting companies – Equifax, Experian, and TransUnion – to provide you with a free copy of your credit report, at your request, once every 12 months. The FCRA promotes the accuracy and privacy of information in the files of the nation's consumer reporting companies. The Federal Trade Commission (FTC), the nation's consumer protection agency, enforces the FCRA with respect to consumer reporting companies.",
             "The three nationwide consumer reporting companies have set up a central website, a toll-free telephone number, and a mailing address through which you can order your free annual report.",
-            "To order, visit [annualcreditreport.com](https://www.annualcreditreport.com), call 1-877-322-8228. Or complete the [Annual Credit Report Request Form](https://www.annualcreditreport.com/requestReportAction.action) and mail it to: Annual Credit Report Request Service, PO Box 105281, Atlanta, GA 30348-5281.",
-            "Do not contact the three nationwide consumer reporting companies individually. They are providing free annual credit reports only through [AnnualCreditReport.com](https://www.annualcreditreport.com)."
+            "To order, visit annualcreditreport.com, call 1-877-322-8228. Or complete the Annual Credit Report Request Form and mail it to: Annual Credit Report Request Service, PO Box 105281, Atlanta, GA 30348-5281.",
+            "Do not contact the three nationwide consumer reporting companies individually. They are providing free annual credit reports only through AnnualCreditReport.com."
           ],
           "list": [
-            {"text": "TransUnion – P.O. Box 6790, Fullerton, CA 92834 – (800) 680-7289", "url": "https://www.transunion.com"},
-            {"text": "Experian – P.O. Box 1017, Allen, TX 75013 – (888) 397-3742", "url": "https://www.experian.com"},
-            {"text": "Equifax – P.O. Box 740256, Atlanta, GA 30374 – (888) 766-0008", "url": "https://www.equifax.com"}
+            "TransUnion – P.O. Box 6790, Fullerton, CA 92834 – (800) 680-7289",
+            "Experian – P.O. Box 1017, Allen, TX 75013 – (888) 397-3742",
+            "Equifax – P.O. Box 740256, Atlanta, GA 30374 – (888) 766-0008"
           ]
         }
       ]
@@ -501,7 +510,6 @@
       "sections": [
         {
           "heading": "REACT Does Not Take Crime Reports",
-          "alert": true,
           "paragraphs": [
             "The local law enforcement agency will refer appropriate cases to REACT. Please review the list below to contact the agency in your area."
           ]
@@ -510,74 +518,32 @@
           "heading": "Federal Government Agencies",
           "paragraphs": [],
           "list": [
-            {
-              "text": "Federal Bureau of Investigation Cyber Crime Division",
-              "url": "https://www.fbi.gov/investigate/cyber"
-            },
-            {
-              "text": "United States Secret Service",
-              "url": "https://www.secretservice.gov"
-            },
-            {
-              "text": "United States Postal Inspection Service",
-              "url": "https://www.uspis.gov"
-            },
-            {
-              "text": "United States Department of Justice Computer Crimes and Intellectual Property Section",
-              "url": "https://www.justice.gov/criminal-ccips"
-            },
-            {
-              "text": "Federal Bureau of Investigation Fraud Hotline: (800) CALL-FBI (225-5324)",
-              "url": "https://www.fbi.gov/investigate/cyber"
-            },
-            {
-              "text": "Social Security Administration Office of the Inspector General: (800) 269-0271",
-              "url": "https://oig.ssa.gov"
-            },
-            {
-              "text": "Internet Crime Complaint Center",
-              "url": "https://www.ic3.gov"
-            }
+            "Federal Bureau of Investigation Cyber Crime Division",
+            "United States Secret Service",
+            "United States Postal Inspection Service",
+            "United States Department of Justice Computer Crimes and Intellectual Property Section",
+            "Federal Bureau of Investigation Cyber Crime Division Fraud Hotline: (800) CALL-FBI (225-5324)",
+            "Social Security Administration Office of the Inspector General: (800) 269-0271",
+            "Internet Crime Complaint Center"
           ]
         },
         {
           "heading": "California High Tech Task Forces",
           "paragraphs": [],
           "list": [
-            {
-              "text": "Northern California Computer Crimes Task Force",
-              "url": "https://www.oag.ca.gov/ecrime/httap"
-            },
-            {
-              "text": "Sacramento Valley Hi Tech Crimes Task Force",
-              "url": "https://sacvalleyhitech.com"
-            },
-            {
-              "text": "Southern California CATCH Task Force",
-              "url": "https://www.sdsheriff.gov/bureaus/law-enforcement-services-bureau/support-services/c-a-t-c-h"
-            },
-            {
-              "text": "Southern California High Technology Crime Task Force",
-              "url": "https://www.oag.ca.gov/ecrime/httap"
-            }
+            "Northern California Computer Crimes Task Force",
+            "Sacramento Valley Hi Tech Crimes Task Force",
+            "Southern California CATCH Task Force",
+            "Southern California High Technology Crime Task Force"
           ]
         },
         {
           "heading": "California Government Agencies",
           "paragraphs": [],
           "list": [
-            {
-              "text": "California Office of the Attorney General",
-              "url": "https://oag.ca.gov"
-            },
-            {
-              "text": "California Department of Motor Vehicles",
-              "url": "https://www.dmv.ca.gov"
-            },
-            {
-              "text": "California Highway Patrol",
-              "url": "https://www.chp.ca.gov"
-            }
+            "California Office of the Attorney General",
+            "California Department of Motor Vehicles",
+            "California Highway Patrol"
           ]
         },
         {
@@ -588,259 +554,62 @@
           "heading": "Santa Clara County Law Enforcement",
           "paragraphs": [],
           "list": [
-            {
-              "text": "Santa Clara County Office of the District Attorney",
-              "url": "https://da.santaclaracounty.gov"
-            },
-            {
-              "text": "San Jose Police Department",
-              "url": "https://www.sjpd.org"
-            },
-            {
-              "text": "Gilroy Police Department",
-              "url": "https://www.cityofgilroy.org/151/Police-Department"
-            },
-            {
-              "text": "Morgan Hill Police Department",
-              "url": "https://www.morganhill.ca.gov/129"
-            },
-            {
-              "text": "Milpitas Police Department",
-              "url": "https://www.milpitas.gov/1101/Police"
-            },
-            {
-              "text": "Santa Clara County Sheriff's Office",
-              "url": "https://countysheriff.sccgov.org"
-            },
-            {
-              "text": "Campbell Police Department",
-              "url": "https://www.campbellca.gov/278"
-            },
-            {
-              "text": "Mt. View Police Department",
-              "url": "https://www.mountainview.gov/our-city/departments/police"
-            },
-            {
-              "text": "Los Gatos / Monte Sereno Police Department",
-              "url": "https://www.losgatosca.gov/43"
-            }
+            "Santa Clara County Office of the District Attorney",
+            "San Jose Police Department",
+            "Gilroy Police Department",
+            "Morgan Hill Police Department",
+            "Milpitas Police Department",
+            "Santa Clara County Sheriff's Office",
+            "Campbell Police Department",
+            "Mt. View Police Department",
+            "Los Gatos / Monte Sereno Police Department"
           ]
         },
         {
           "heading": "Alameda County Law Enforcement",
           "paragraphs": [],
           "list": [
-            {
-              "text": "Alameda County District Attorney's Office",
-              "url": "https://da.alamedacountyca.gov"
-            },
-            {
-              "text": "Fremont Police Department",
-              "url": "https://www.fremontpolice.gov"
-            },
-            {
-              "text": "Oakland Police Department",
-              "url": "https://www.oaklandca.gov/departments/police"
-            },
-            {
-              "text": "Union City Police Department",
-              "url": "https://www.unioncity.org/197/Police"
-            },
-            {
-              "text": "Alameda County Sheriff's Office",
-              "url": "https://www.alamedasheriff.gov"
-            }
+            "Alameda County District Attorney's Office",
+            "Fremont Police Department",
+            "Oakland Police Department",
+            "Union City Police Department",
+            "Alameda County Sheriff's Office"
           ]
         },
         {
           "heading": "San Francisco County Law Enforcement",
           "paragraphs": [],
           "list": [
-            {
-              "text": "San Francisco District Attorney's Office",
-              "url": "https://www.sfdistrictattorney.org"
-            },
-            {
-              "text": "San Francisco Police Department",
-              "url": "https://www.sanfranciscopolice.org"
-            },
-            {
-              "text": "San Francisco Sheriff's Department",
-              "url": "https://www.sfsheriff.com"
-            }
+            "San Francisco District Attorney's Office",
+            "San Francisco Police Department",
+            "San Francisco Sheriff's Department"
           ]
         },
         {
           "heading": "San Mateo County Law Enforcement",
           "paragraphs": [],
           "list": [
-            {
-              "text": "San Mateo County District Attorney's Office",
-              "url": "https://www.smcgov.org/da"
-            },
-            {
-              "text": "San Mateo County Sheriff's Office",
-              "url": "https://www.smcgov.org/sheriff"
-            },
-            {
-              "text": "San Mateo Police Department",
-              "url": "https://www.cityofsanmateo.org/273/Police"
-            },
-            {
-              "text": "Redwood City Police Department",
-              "url": "https://www.redwoodcity.org/departments/police-department"
-            },
-            {
-              "text": "Burlingame Police Department",
-              "url": "https://www.burlingame.org/departments/police_department"
-            },
-            {
-              "text": "Atherton Police Department",
-              "url": "https://www.athertonca.gov/635"
-            },
-            {
-              "text": "Belmont Police Department",
-              "url": "https://www.belmont.gov/departments/police"
-            },
-            {
-              "text": "East Palo Alto Police Department",
-              "url": "https://www.cityofepa.org/police"
-            },
-            {
-              "text": "Menlo Park Police Department",
-              "url": "https://www.menlopark.gov/Government/Departments/Police"
-            }
+            "San Mateo County District Attorney's Office",
+            "San Mateo County Sheriff's Office",
+            "San Mateo Police Department",
+            "Redwood City Police Department",
+            "Burlingame Police Department",
+            "Atherton Police Department",
+            "Belmont Police Department",
+            "East Palo Alto Police Department",
+            "Menlo Park Police Department"
           ]
         },
         {
           "heading": "Santa Cruz County Law Enforcement",
           "paragraphs": [],
           "list": [
-            {
-              "text": "Santa Cruz County District Attorney",
-              "url": "https://datinternet.santacruzcounty.us"
-            },
-            {
-              "text": "Santa Cruz County Sheriff's Office",
-              "url": "https://shf.santacruzcountyca.gov"
-            },
-            {
-              "text": "Santa Cruz Police Department",
-              "url": "https://www.santacruzca.gov/Government/City-Departments/Police"
-            },
-            {
-              "text": "Capitola Police Department",
-              "url": "https://www.cityofcapitola.org/police"
-            },
-            {
-              "text": "Scotts Valley Police Department",
-              "url": "https://www.scottsvalleypd.com"
-            },
-            {
-              "text": "Watsonville Police Department",
-              "url": "https://www.watsonville.gov/199/Police-Services"
-            }
-          ]
-        }
-      ]
-    },
-    "accessibility": {
-      "category": "about",
-      "titleKey": "footer.accessibility",
-      "intro": "The REACT Task Force is committed to ensuring that our website is accessible to all visitors, including those with disabilities. We strive to meet or exceed the requirements of the Web Content Accessibility Guidelines (WCAG) 2.1 Level AA.",
-      "sections": [
-        {
-          "heading": "Our Commitment",
-          "paragraphs": [
-            "We believe that every person should have equal access to information and services provided on our website. We are continually improving the user experience for everyone and applying the relevant accessibility standards to ensure we provide equal access to all users."
-          ]
-        },
-        {
-          "heading": "Accessibility Standards",
-          "paragraphs": [
-            "Our website aims to conform to the Web Content Accessibility Guidelines (WCAG) 2.1 at Level AA. These guidelines explain how to make web content more accessible for people with disabilities and are the internationally recognized benchmark for web accessibility."
-          ],
-          "list": [
-            "Perceivable — Information and user interface components are presentable to users in ways they can perceive, including text alternatives for images and captions for multimedia.",
-            "Operable — User interface components and navigation are operable via keyboard, with sufficient time to read content and no content that could cause seizures.",
-            "Understandable — Information and the operation of the user interface are understandable, with readable text, predictable navigation, and input assistance.",
-            "Robust — Content is robust enough to be interpreted reliably by a wide variety of user agents, including assistive technologies."
-          ]
-        },
-        {
-          "heading": "Measures We Take",
-          "paragraphs": [
-            "We take the following measures to ensure accessibility of our website:"
-          ],
-          "list": [
-            "Semantic HTML markup to ensure proper document structure and navigation.",
-            "Sufficient color contrast ratios between text and backgrounds.",
-            "Keyboard-accessible navigation and interactive elements.",
-            "ARIA labels and roles where appropriate to support screen readers.",
-            "Responsive design that adapts to different screen sizes and zoom levels.",
-            "Skip navigation links and logical tab order for keyboard users.",
-            "Text alternatives for all non-decorative images.",
-            "Reduced motion support for users who prefer minimal animation."
-          ]
-        },
-        {
-          "heading": "Known Limitations",
-          "paragraphs": [
-            "While we strive to ensure accessibility of our website, there may be some limitations. We are actively working to identify and resolve any accessibility barriers. If you encounter any issues, please contact us so we can address them promptly."
-          ]
-        },
-        {
-          "heading": "Feedback",
-          "paragraphs": [
-            "We welcome your feedback on the accessibility of this website. If you experience any difficulty accessing any part of this site, or if you have suggestions for improvement, please contact us:",
-            "Phone: (408) 282-2420",
-            "We will make every effort to respond to your feedback within 2 business days and to resolve any accessibility concerns."
-          ]
-        },
-        {
-          "heading": "Enforcement",
-          "paragraphs": [
-            "This statement was last updated in December 2026. We review and update this statement periodically to ensure it reflects our current accessibility practices and standards compliance."
-          ]
-        }
-      ]
-    },
-    "terms-and-privacy": {
-      "category": "about",
-      "titleKey": "footer.termsAndPrivacy",
-      "intro": "This privacy policy outlines how the REACT Task Force and reacttf.org (hereinafter, \"REACT\") uses and protects the personal information you provide on the REACT website (hereinafter, \"the Website\" or \"Website\").",
-      "sections": [
-        {
-          "heading": "Your Use of The REACT Website",
-          "paragraphs": [
-            "The content of the site is for your personal, noncommercial use. Users may copy, download, or print information from this site only for personal noncommercial use. Content copied, downloaded, or printed must retain all copyright, trademark, and other proprietary notices. Except as expressly set forth in this agreement, you may not modify, copy, distribute, disclose, retransmit, sell, publish, broadcast, or circulate this site in whole or in part without REACT's prior written consent.",
-            "This website does not collect, store, or retain any personal information from its visitors. Any interactions with the site are anonymous, and no identifying data is gathered or saved. We do not use cookies, analytics tools, tracking technologies, or third-party services that gather data.",
-            "Our website offers a link to \"How to report a crime near my area\". This tool is optional and requires location/IP data. For privacy and security, your precise location is not stored by REACT or this website. The data is used only for the current session to help you locate your local law enforcement agency."
-          ]
-        },
-        {
-          "heading": "Limitation of Liability",
-          "paragraphs": [
-            "We attempt to ensure that information on this web site is complete, accurate, and current; however, REACT provides no warranty for the information contained in this website, either express or implied, including but not limited to, the implied warranties of merchantability, fitness for a particular purpose, or non-infringement. REACT expressly disclaims liability for errors and omissions in this web site. While we try to keep the information timely and accurate, we make no guarantees. We will make an effort to correct errors brought to our attention.",
-            "REACT does not assume responsibility if this service is used to violate or infringe on the rights of others. This service is provided on a strictly \"as is\" basis. The user assumes the risk of verifying any materials used or relied upon. REACT shall not be liable under any circumstances for any direct, indirect, incidental, punitive, or consequential damages of any kind whatsoever with respect to the services, materials, or products on REACT's web site. The information we make available is subject to change without notice. REACT may suspend or discontinue this web site and services at any time."
-          ]
-        },
-        {
-          "heading": "Links to Other Websites",
-          "paragraphs": [
-            "REACT's website may contain links to other sites, entities, products, or materials. We try to link to sites that share our high standards and our respect for privacy. REACT provides these links and pointers solely for your information and convenience. When you select a link to an external website, you are subject to the privacy, copyright, security, and information quality policies of that website. By clicking links, users do so entirely at their own risk."
-          ]
-        },
-        {
-          "heading": "No Endorsement of Linked Sites or Resources",
-          "paragraphs": [
-            "REACT makes no warranties, express or implied, concerning the performance of these links or the content of outside sites. REACT is not responsible for the content of external sites and our reference to these external sites or resources does not constitute an endorsement of those linked websites, the views they express, or the products/services they offer. The views and opinions of authors expressed herein do not necessarily reflect those of REACT, and agreement with those views may not be implied as a result of inclusion of any media articles or posts included on this website."
-          ]
-        },
-        {
-          "heading": "Copyrights and Trademarks",
-          "paragraphs": [
-            "The contents of this website are copyrighted by REACT and all rights are reserved. Our trademarks and service marks include, without limitation, REACT, REACT Task Force, REACT \"star badge\", and any associated trademarks, service marks, and logos, which may not be used or reproduced in any form without express written permission of REACT. All trademarks and service marks on the website not owned by REACT are the property of their respective owners."
+            "Santa Cruz County District Attorney",
+            "Santa Cruz County Sheriff's Office",
+            "Santa Cruz Police Department",
+            "Capitola Police Department",
+            "Scotts Valley Police Department",
+            "Watsonville Police Department"
           ]
         }
       ]
