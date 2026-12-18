@@ -676,6 +676,160 @@
           ]
         }
       ]
+    },
+    "privacy-policy": {
+      "category": "about",
+      "titleKey": "footer.privacy",
+      "intro": "This Privacy Policy describes how the REACT Task Force collects, uses, and protects information when you visit our website. We are committed to safeguarding your privacy and ensuring transparency about our data practices.",
+      "sections": [
+        {
+          "heading": "Information We Collect",
+          "paragraphs": [
+            "We may collect the following types of information when you visit our website:"
+          ],
+          "list": [
+            "Usage data — Information automatically collected when you access our site, such as your IP address, browser type, operating system, referring URLs, pages visited, and the date and time of your visit.",
+            "Cookies and similar technologies — We may use cookies, web beacons, and similar technologies to improve your browsing experience and analyze site traffic.",
+            "Voluntarily provided information — Any information you choose to provide when contacting us, such as your name, email address, or phone number."
+          ]
+        },
+        {
+          "heading": "How We Use Your Information",
+          "paragraphs": [
+            "We use the information we collect for the following purposes:"
+          ],
+          "list": [
+            "To operate, maintain, and improve our website.",
+            "To analyze website usage and trends to enhance user experience.",
+            "To respond to inquiries and provide information you have requested.",
+            "To comply with applicable laws, regulations, and legal processes.",
+            "To protect the security and integrity of our website."
+          ]
+        },
+        {
+          "heading": "Information Sharing",
+          "paragraphs": [
+            "We do not sell, trade, or rent your personal information to third parties. We may share information in the following circumstances:"
+          ],
+          "list": [
+            "With law enforcement agencies and government entities as required by law or in connection with our mission.",
+            "With service providers who assist in operating our website, subject to confidentiality obligations.",
+            "When required by law, subpoena, court order, or other legal process.",
+            "To protect the rights, property, or safety of the REACT Task Force, our users, or the public."
+          ]
+        },
+        {
+          "heading": "Cookies",
+          "paragraphs": [
+            "Our website may use cookies to enhance your experience. Cookies are small text files stored on your device that help us understand how you use our site. You can control cookie settings through your browser preferences. Disabling cookies may affect some functionality of the website."
+          ]
+        },
+        {
+          "heading": "Third-Party Links",
+          "paragraphs": [
+            "Our website may contain links to external websites operated by other organizations. We are not responsible for the privacy practices or content of those sites. We encourage you to review the privacy policies of any external sites you visit."
+          ]
+        },
+        {
+          "heading": "Data Security",
+          "paragraphs": [
+            "We implement reasonable administrative, technical, and physical safeguards to protect the information we collect. However, no method of transmission over the internet or electronic storage is completely secure, and we cannot guarantee absolute security."
+          ]
+        },
+        {
+          "heading": "Children's Privacy",
+          "paragraphs": [
+            "Our website is not directed at children under the age of 13, and we do not knowingly collect personal information from children. If we become aware that we have inadvertently collected information from a child under 13, we will take steps to delete it promptly."
+          ]
+        },
+        {
+          "heading": "Changes to This Policy",
+          "paragraphs": [
+            "We may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated effective date. We encourage you to review this policy periodically.",
+            "Effective date: December 2026"
+          ]
+        },
+        {
+          "heading": "Contact Us",
+          "paragraphs": [
+            "If you have questions or concerns about this Privacy Policy, please contact us:",
+            "Phone: (408) 282-2420",
+            "Location: San Jose, CA"
+          ]
+        }
+      ]
+    },
+    "terms-of-use": {
+      "category": "about",
+      "titleKey": "footer.terms",
+      "intro": "These Terms of Use govern your access to and use of the REACT Task Force website. By accessing or using this website, you agree to be bound by these terms. If you do not agree, please do not use this site.",
+      "sections": [
+        {
+          "heading": "Use of This Website",
+          "paragraphs": [
+            "This website is provided by the REACT Task Force for informational purposes. You may use this site for lawful purposes only and in accordance with these Terms of Use. You agree not to:"
+          ],
+          "list": [
+            "Use this website in any way that violates applicable federal, state, or local laws or regulations.",
+            "Attempt to gain unauthorized access to any portion of this website, its servers, or any connected systems.",
+            "Use any automated means, including bots, scrapers, or spiders, to access or collect information from this website without prior written consent.",
+            "Introduce viruses, malware, or other harmful material to this website.",
+            "Interfere with or disrupt the operation of this website or the servers and networks connected to it."
+          ]
+        },
+        {
+          "heading": "Intellectual Property",
+          "paragraphs": [
+            "All content on this website, including text, graphics, logos, images, and software, is the property of the REACT Task Force or its content suppliers and is protected by applicable intellectual property laws. You may not reproduce, distribute, modify, or create derivative works from any content on this site without prior written permission."
+          ]
+        },
+        {
+          "heading": "Disclaimer of Warranties",
+          "paragraphs": [
+            "This website and its content are provided on an \"as is\" and \"as available\" basis without warranties of any kind, either express or implied. The REACT Task Force does not warrant that the website will be uninterrupted, error-free, or free of viruses or other harmful components.",
+            "The information provided on this website is for general informational purposes and does not constitute legal advice. You should consult with a qualified professional for advice specific to your situation."
+          ]
+        },
+        {
+          "heading": "Limitation of Liability",
+          "paragraphs": [
+            "To the fullest extent permitted by law, the REACT Task Force shall not be liable for any direct, indirect, incidental, consequential, or punitive damages arising from your use of or inability to use this website, including but not limited to damages for loss of data, revenue, or profits."
+          ]
+        },
+        {
+          "heading": "External Links",
+          "paragraphs": [
+            "This website may contain links to third-party websites. These links are provided for convenience only. The REACT Task Force does not endorse, control, or assume responsibility for the content, privacy policies, or practices of any third-party websites. You access external sites at your own risk."
+          ]
+        },
+        {
+          "heading": "Indemnification",
+          "paragraphs": [
+            "You agree to indemnify and hold harmless the REACT Task Force and its member agencies, officers, employees, and agents from any claims, damages, losses, or expenses arising from your use of this website or violation of these Terms of Use."
+          ]
+        },
+        {
+          "heading": "Governing Law",
+          "paragraphs": [
+            "These Terms of Use are governed by and construed in accordance with the laws of the State of California, without regard to its conflict of law provisions. Any disputes arising from these terms shall be subject to the exclusive jurisdiction of the courts in Santa Clara County, California."
+          ]
+        },
+        {
+          "heading": "Changes to These Terms",
+          "paragraphs": [
+            "We reserve the right to modify these Terms of Use at any time. Changes will be effective immediately upon posting on this page. Your continued use of this website after any changes constitutes your acceptance of the revised terms.",
+            "Effective date: December 2026"
+          ]
+        },
+        {
+          "heading": "Contact Us",
+          "paragraphs": [
+            "If you have questions about these Terms of Use, please contact us:",
+            "Phone: (408) 282-2420",
+            "Location: San Jose, CA"
+          ]
+        }
+      ]
     }
   }
 }
