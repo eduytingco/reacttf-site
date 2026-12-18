@@ -732,6 +732,7 @@ body[data-animate] .brand-tagline {
   background: rgba(0, 0, 0, 0.45);
   border-radius: 6px;
   color: #fff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
   font-size: 18px;
   min-width: 40vw;
   min-height: 30vh;
