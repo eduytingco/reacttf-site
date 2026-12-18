@@ -8,13 +8,17 @@ const JSON_PATH = path.join(__dirname, '..', 'static', 'data', 'pages.json');
 // ----------------------------------------------------------------------------
 //  CSV format
 // ----------------------------------------------------------------------------
-//  slug, category, titleKey, intro, sectionHeading, paragraphs, list
+//  slug, category, titleKey, intro, sectionHeading, paragraphs, list, alert, url
 //
 //  - The first row for a slug must have category, titleKey, and intro filled in.
 //  - Additional rows for the same slug are extra sections (leave category,
 //    titleKey, and intro empty).
 //  - paragraphs: multiple paragraphs separated by |
 //  - list: multiple items separated by |  (leave blank for no list)
+//    Items prefixed with => become {text, url} link objects in JSON:
+//      =>[Display Text](https://example.com)
+//  - alert: "true" to mark a section as an alert  (leave blank otherwise)
+//  - url: an external URL for the section heading  (leave blank for none)
 // ----------------------------------------------------------------------------
 
 function parseCSV(text) {
@@ -79,6 +83,8 @@ function convert() {
     const heading = (row[colIndex['sectionHeading']] || '').trim();
     const paragraphs = (row[colIndex['paragraphs']] || '').trim();
     const list = (row[colIndex['list']] || '').trim();
+    const alert = (row[colIndex['alert']] || '').trim();
+    const url = (row[colIndex['url']] || '').trim();
 
     if (slug) currentSlug = slug;
     if (!currentSlug) continue;
@@ -98,11 +104,18 @@ function convert() {
 
     if (heading) {
       const section = {
-        heading: heading,
-        paragraphs: paragraphs ? paragraphs.split('|').map(function (p) { return p.trim(); }) : []
+        heading: heading
       };
+      if (alert === 'true') section.alert = true;
+      if (url) section.url = url;
+      section.paragraphs = paragraphs ? paragraphs.split('|').map(function (p) { return p.trim(); }) : [];
       if (list) {
-        section.list = list.split('|').map(function (item) { return item.trim(); });
+        section.list = list.split('|').map(function (item) {
+          item = item.trim();
+          var m = item.match(/^=>\[([^\]]+)\]\(([^)]*)\)$/);
+          if (m) return { text: m[1], url: m[2] };
+          return item;
+        });
       }
       pages[currentSlug].sections.push(section);
     }
