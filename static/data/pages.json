@@ -511,6 +511,7 @@
       "sections": [
         {
           "heading": "REACT Does Not Take Crime Reports",
+          "alert": true,
           "paragraphs": [
             "The local law enforcement agency will refer appropriate cases to REACT. Please review the list below to contact the agency in your area."
           ]
