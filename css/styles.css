@@ -1755,6 +1755,9 @@ body[data-animate] .brand-tagline {
   text-align: center;
   padding: 32px 16px;
 }
+.media-view-more[hidden] {
+  display: none;
+}
 .media-view-more {
   display: block;
   margin: 20px auto 0;
