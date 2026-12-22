@@ -91,6 +91,7 @@
           </tbody>
         </table>
       </div>
+      <button type="button" class="media-view-more" id="view-more-btn" hidden>View More</button>
     </section>
   </main>
 
@@ -111,8 +112,11 @@
   var form = document.getElementById('media-form');
   var msg = document.getElementById('form-msg');
 
+  var viewMoreBtn = document.getElementById('view-more-btn');
   var CACHE_KEY = 'media_cache';
   var CACHE_TTL = 5 * 60 * 1000;
+  var VISIBLE_LIMIT = 10;
+  var showAll = false;
   var sortAsc = false;
   var mediaRows = [];
   var sortBtn = document.getElementById('sort-date');
@@ -197,6 +201,11 @@
     renderRows(mediaRows);
   });
 
+  viewMoreBtn.addEventListener('click', function () {
+    showAll = true;
+    renderRows(mediaRows);
+  });
+
   function formatDate(iso) {
     var d = new Date(iso + 'T00:00:00');
     return d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
@@ -214,7 +223,15 @@
         ? a.release_date.localeCompare(b.release_date)
         : b.release_date.localeCompare(a.release_date);
     });
-    tbody.innerHTML = sorted.map(function (r) {
+    var visible = showAll ? sorted : sorted.slice(0, VISIBLE_LIMIT);
+    var remaining = sorted.length - VISIBLE_LIMIT;
+    if (remaining > 0 && !showAll) {
+      viewMoreBtn.textContent = 'View More (' + remaining + ')';
+      viewMoreBtn.removeAttribute('hidden');
+    } else {
+      viewMoreBtn.setAttribute('hidden', '');
+    }
+    tbody.innerHTML = visible.map(function (r) {
       var articleCell = r.media_url
         ? '<a href="' + escAttr(r.media_url) + '" target="_blank" rel="noopener">' + escHtml(r.article) + '</a>'
         : escHtml(r.article);

@@ -1755,6 +1755,23 @@ body[data-animate] .brand-tagline {
   text-align: center;
   padding: 32px 16px;
 }
+.media-view-more {
+  display: block;
+  margin: 20px auto 0;
+  padding: 10px 28px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: transparent;
+  border: 1.5px solid var(--accent);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.media-view-more:hover {
+  background: var(--accent);
+  color: #fff;
+}
 
 .overlay {
   display: none;
