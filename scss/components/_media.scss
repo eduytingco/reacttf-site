@@ -280,3 +280,30 @@
   text-align: center;
   padding: 32px 16px;
 }
+
+// --------------------------------------------------------------------------
+//  View More button
+// --------------------------------------------------------------------------
+
+.media-view-more {
+  &[hidden] { display: none; }
+
+  display: block;
+  margin: 20px auto 0;
+  padding: 10px 28px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--fg);
+  background: $color-accent-soft;
+  @include backdrop(blur(20px) saturate(1.8));
+  border: 1px solid rgba($color-accent, 0.15);
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04), 0 0 0 0.5px rgba(255, 255, 255, 0.4) inset;
+  cursor: pointer;
+  transition: background $ease-base, box-shadow $ease-base;
+
+  &:hover {
+    background: rgba($color-accent, 0.14);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06), 0 0 0 0.5px rgba(255, 255, 255, 0.5) inset;
+  }
+}
