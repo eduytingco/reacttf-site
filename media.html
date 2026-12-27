@@ -120,6 +120,7 @@
 <script>
 (function () {
   var isLocal = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+  var API = isLocal ? '/api/media.php' : 'https://api.reacttf.org/media.php';
   var AUTH_API = isLocal ? '/api/auth.php' : 'https://api.reacttf.org/auth.php';
   var JSON_URL = 'static/data/media.json';
   var CSV_URL = 'static/data/media.csv';
@@ -301,15 +302,41 @@
   }
 
   function loadMedia() {
-    fetch(JSON_URL)
-      .then(function (res) { return res.json(); })
-      .then(function (data) { renderRows(data.entries || []); })
-      .catch(function (err) {
-        tbody.innerHTML = '<tr><td colspan="3" class="media-empty">' + escHtml(err.message) + '</td></tr>';
-      });
+    if (isLocal) {
+      fetch(JSON_URL)
+        .then(function (res) { return res.json(); })
+        .then(function (data) { renderRows(data.entries || []); })
+        .catch(function (err) {
+          tbody.innerHTML = '<tr><td colspan="3" class="media-empty">' + escHtml(err.message) + '</td></tr>';
+        });
+    } else {
+      fetch(API, { credentials: 'include' })
+        .then(parseJSONResponse)
+        .then(function (rows) { renderRows(rows); })
+        .catch(function (err) {
+          tbody.innerHTML = '<tr><td colspan="3" class="media-empty">' + escHtml(err.message) + '</td></tr>';
+        });
+    }
   }
 
-  // --- Add Entry (appends to CSV, regenerates JSON) ---
+  function saveLocal(csvText) {
+    return fetch(LOCAL_CSV_API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain' },
+      body: csvText
+    }).then(parseJSONResponse);
+  }
+
+  function saveRemote(entry) {
+    return fetch(API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      body: JSON.stringify(entry)
+    }).then(parseJSONResponse);
+  }
+
+  // --- Add Entry ---
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var btn = form.querySelector('.media-submit');
@@ -330,15 +357,11 @@
       return;
     }
 
-    var updated = mediaRows.concat([entry]);
-    var csvText = entriesToCSV(updated);
+    var promise = isLocal
+      ? saveLocal(entriesToCSV(mediaRows.concat([entry])))
+      : saveRemote(entry);
 
-    fetch(LOCAL_CSV_API, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain' },
-      body: csvText
-    })
-    .then(parseJSONResponse)
+    promise
     .then(function () {
       form.reset();
       msg.textContent = 'Entry added.';
@@ -366,6 +389,77 @@
     csvMsg.textContent = '';
   });
 
+  function parseCSVText(text) {
+    var rows = [];
+    var i = 0;
+    while (i < text.length) {
+      var row = [];
+      while (i < text.length) {
+        var value = '';
+        if (text[i] === '"') {
+          i++;
+          while (i < text.length) {
+            if (text[i] === '"' && text[i + 1] === '"') { value += '"'; i += 2; }
+            else if (text[i] === '"') { i++; break; }
+            else { value += text[i]; i++; }
+          }
+        } else {
+          while (i < text.length && text[i] !== ',' && text[i] !== '\n' && text[i] !== '\r') {
+            value += text[i]; i++;
+          }
+        }
+        row.push(value);
+        if (i < text.length && text[i] === ',') { i++; }
+        else { break; }
+      }
+      if (text[i] === '\r') i++;
+      if (text[i] === '\n') i++;
+      rows.push(row);
+    }
+    return rows;
+  }
+
+  function csvTextToEntries(text) {
+    var rows = parseCSVText(text.trim());
+    var header = rows.shift();
+    if (!header) return [];
+    var colIndex = {};
+    header.forEach(function (name, idx) { colIndex[name.trim()] = idx; });
+    var required = ['publication', 'article', 'media_url', 'release_date'];
+    var missing = required.filter(function (f) { return colIndex[f] === undefined; });
+    if (missing.length) throw new Error('Missing columns: ' + missing.join(', '));
+    return rows.filter(function (r) { return r.length > 1; }).map(function (r) {
+      return {
+        publication: (r[colIndex['publication']] || '').trim(),
+        article: (r[colIndex['article']] || '').trim(),
+        media_url: (r[colIndex['media_url']] || '').trim(),
+        release_date: (r[colIndex['release_date']] || '').trim()
+      };
+    }).filter(function (e) { return e.publication && e.article; });
+  }
+
+  function uploadRemoteEntries(entries, msgEl, onDone) {
+    var done = 0, errors = 0, total = entries.length;
+    function next() {
+      if (done + errors >= total) {
+        if (errors) {
+          msgEl.textContent = done + ' added, ' + errors + ' failed of ' + total + ' rows.';
+          msgEl.className = 'media-form-msg error';
+        } else {
+          msgEl.textContent = done + ' entries uploaded.';
+          msgEl.className = 'media-form-msg success';
+        }
+        onDone();
+        return;
+      }
+      saveRemote(entries[done + errors])
+        .then(function () { done++; })
+        .catch(function () { errors++; })
+        .finally(next);
+    }
+    next();
+  }
+
   csvUploadBtn.addEventListener('click', function () {
     var file = csvUploadInput.files[0];
     if (!file) return;
@@ -375,24 +469,38 @@
 
     var reader = new FileReader();
     reader.onload = function () {
-      fetch(LOCAL_CSV_API, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain' },
-        body: reader.result
-      })
-      .then(parseJSONResponse)
-      .then(function () {
-        csvUploadInput.value = '';
-        csvUploadBtn.disabled = true;
-        csvMsg.textContent = 'CSV uploaded. Table updated.';
-        csvMsg.className = 'media-form-msg success';
-        loadMedia();
-      })
-      .catch(function (err) {
-        csvMsg.textContent = err.message;
-        csvMsg.className = 'media-form-msg error';
-        csvUploadBtn.disabled = false;
-      });
+      var csvText = reader.result;
+
+      if (isLocal) {
+        saveLocal(csvText)
+          .then(function () {
+            csvUploadInput.value = '';
+            csvUploadBtn.disabled = true;
+            csvMsg.textContent = 'CSV uploaded. Table updated.';
+            csvMsg.className = 'media-form-msg success';
+            loadMedia();
+          })
+          .catch(function (err) {
+            csvMsg.textContent = err.message;
+            csvMsg.className = 'media-form-msg error';
+            csvUploadBtn.disabled = false;
+          });
+      } else {
+        try {
+          var entries = csvTextToEntries(csvText);
+          if (!entries.length) throw new Error('No valid rows found in CSV.');
+          csvMsg.textContent = 'Uploading ' + entries.length + ' entries…';
+          uploadRemoteEntries(entries, csvMsg, function () {
+            csvUploadInput.value = '';
+            csvUploadBtn.disabled = true;
+            loadMedia();
+          });
+        } catch (err) {
+          csvMsg.textContent = err.message;
+          csvMsg.className = 'media-form-msg error';
+          csvUploadBtn.disabled = false;
+        }
+      }
     };
     reader.readAsText(file);
   });
