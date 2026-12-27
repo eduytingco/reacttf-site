@@ -419,6 +419,10 @@
     return rows;
   }
 
+  function cleanText(str) {
+    return str.replace(/\uFFFD/g, ' ');
+  }
+
   function normalizeDate(str) {
     if (!str) return '';
     var parts = str.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
@@ -441,8 +445,8 @@
     if (missing.length) throw new Error('Missing columns: ' + missing.join(', '));
     return rows.filter(function (r) { return r.length > 1; }).map(function (r) {
       return {
-        publication: (r[colIndex['publication']] || '').trim(),
-        article: (r[colIndex['article']] || '').trim(),
+        publication: cleanText((r[colIndex['publication']] || '').trim()),
+        article: cleanText((r[colIndex['article']] || '').trim()),
         media_url: (r[colIndex['media_url']] || '').trim(),
         release_date: normalizeDate((r[colIndex['release_date']] || '').trim())
       };
