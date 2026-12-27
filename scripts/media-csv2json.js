@@ -59,6 +59,21 @@ function parseCSV(text) {
   return rows;
 }
 
+function cleanText(str) {
+  return str.replace(/\uFFFD/g, ' ');
+}
+
+function normalizeDate(str) {
+  if (!str) return '';
+  const parts = str.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if (parts) {
+    const mm = parts[1].padStart(2, '0');
+    const dd = parts[2].padStart(2, '0');
+    return parts[3] + '-' + mm + '-' + dd;
+  }
+  return str;
+}
+
 function convert() {
   const raw = fs.readFileSync(CSV_PATH, 'utf-8').trim();
   const rows = parseCSV(raw);
@@ -70,10 +85,10 @@ function convert() {
   const entries = [];
 
   for (const row of rows) {
-    const publication = (row[colIndex['publication']] || '').trim();
-    const article = (row[colIndex['article']] || '').trim();
+    const publication = cleanText((row[colIndex['publication']] || '').trim());
+    const article = cleanText((row[colIndex['article']] || '').trim());
     const media_url = (row[colIndex['media_url']] || '').trim();
-    const release_date = (row[colIndex['release_date']] || '').trim();
+    const release_date = normalizeDate((row[colIndex['release_date']] || '').trim());
 
     if (!publication && !article) continue;
 

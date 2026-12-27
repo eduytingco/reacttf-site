@@ -504,7 +504,7 @@
 
     var reader = new FileReader();
     reader.onload = function () {
-      var csvText = reader.result;
+      var csvText = cleanText(reader.result);
 
       if (isLocal) {
         saveLocal(csvText)
