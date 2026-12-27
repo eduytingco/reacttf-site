@@ -319,7 +319,7 @@ function renderRelated(slug, page, all) {
         const reportLink = el('li', {}, [el('a', {
                 className: 'report-crime-link',
                 text: t('resources.reportCrime'),
-                attrs: { href: 'page.html?page=report-a-crime' },
+                attrs: { href: '#' },
             })]);
         return el('aside', { className: 'detail-related col-12 lg-4', attrs: { 'aria-labelledby': 'related-title' } }, [
             el('h2', { text: 'Quick Links', attrs: { id: 'related-title' } }),
@@ -327,6 +327,7 @@ function renderRelated(slug, page, all) {
         ]);
     }
     const SLUG_REDIRECTS = {
+        'report-a-crime': '#',
         'pig-butchering-awareness': 'page.html?page=resources#pig-butchering-awareness-education',
         'victim-assistance': 'page.html?page=resources#victim-assistance-and-support-groups',
         'credit-bureaus': 'page.html?page=resources#credit-bureaus',

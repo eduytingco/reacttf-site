@@ -389,7 +389,7 @@ function renderRelated(slug: string, page: PageData, all: Record<string, PageDat
     const reportLink = el('li', {}, [el('a', {
       className: 'report-crime-link',
       text: t('resources.reportCrime'),
-      attrs: { href: 'page.html?page=report-a-crime' },
+      attrs: { href: '#' },
     })]);
 
     return el('aside', { className: 'detail-related col-12 lg-4', attrs: { 'aria-labelledby': 'related-title' } }, [
@@ -399,6 +399,7 @@ function renderRelated(slug: string, page: PageData, all: Record<string, PageDat
   }
 
   const SLUG_REDIRECTS: Record<string, string> = {
+    'report-a-crime': '#',
     'pig-butchering-awareness': 'page.html?page=resources#pig-butchering-awareness-education',
     'victim-assistance': 'page.html?page=resources#victim-assistance-and-support-groups',
     'credit-bureaus': 'page.html?page=resources#credit-bureaus',
