@@ -444,11 +444,14 @@
       .then(function (rows) {
         var chain = Promise.resolve();
         rows.forEach(function (r) {
+          if (!r.id) return;
           chain = chain.then(function () {
             return fetch(API + '?id=' + encodeURIComponent(r.id), {
               method: 'DELETE',
               credentials: 'include'
-            }).then(parseJSONResponse);
+            }).then(function (res) {
+              if (!res.ok) throw new Error('Delete failed for id ' + r.id);
+            });
           });
         });
         return chain;
