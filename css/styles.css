@@ -1626,6 +1626,15 @@ body[data-animate] .brand-tagline {
   color: #dc2626;
 }
 
+.media-csv-section {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+.media-csv-section .media-section-title {
+  font-size: 1.1rem;
+}
+
 .media-table-section {
   margin-top: 40px;
   margin-bottom: 48px;

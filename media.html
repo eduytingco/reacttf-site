@@ -72,6 +72,24 @@
         <button type="submit" class="media-submit">Add Entry</button>
         <p class="media-form-msg" id="form-msg" aria-live="polite"></p>
       </form>
+
+      <div class="media-csv-section">
+        <h3 class="media-section-title">CSV Import / Export</h3>
+        <div class="media-form">
+          <div class="media-form-fields">
+            <div class="media-field">
+              <label>Download current media.csv</label>
+              <button type="button" class="media-submit" id="csv-download-btn">Download</button>
+            </div>
+            <div class="media-field">
+              <label for="csv-upload">Upload new media.csv</label>
+              <input type="file" id="csv-upload" accept=".csv">
+            </div>
+          </div>
+          <button type="button" class="media-submit" id="csv-upload-btn" disabled>Upload</button>
+          <p class="media-form-msg" id="csv-msg" aria-live="polite"></p>
+        </div>
+      </div>
     </section>
 
     <section class="media-table-section">
@@ -101,8 +119,12 @@
 
 <script>
 (function () {
-  var API = 'https://api.reacttf.org/media.php';
-  var AUTH_API = 'https://api.reacttf.org/auth.php';
+  var isLocal = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+  var AUTH_API = isLocal ? '/api/auth.php' : 'https://api.reacttf.org/auth.php';
+  var JSON_URL = 'static/data/media.json';
+  var CSV_URL = 'static/data/media.csv';
+  var LOCAL_CSV_API = '/local/media-csv';
+
   var tbody = document.getElementById('media-tbody');
   var formSection = document.querySelector('.media-form-section');
   var loginSection = document.querySelector('.media-login-section');
@@ -111,15 +133,17 @@
   var logoutBtn = document.getElementById('logout-btn');
   var form = document.getElementById('media-form');
   var msg = document.getElementById('form-msg');
-
   var viewMoreBtn = document.getElementById('view-more-btn');
-  var CACHE_KEY = 'media_cache';
-  var CACHE_TTL = 5 * 60 * 1000;
+  var sortBtn = document.getElementById('sort-date');
+  var csvDownloadBtn = document.getElementById('csv-download-btn');
+  var csvUploadInput = document.getElementById('csv-upload');
+  var csvUploadBtn = document.getElementById('csv-upload-btn');
+  var csvMsg = document.getElementById('csv-msg');
+
   var VISIBLE_LIMIT = 10;
   var showAll = false;
   var sortAsc = false;
   var mediaRows = [];
-  var sortBtn = document.getElementById('sort-date');
   var wantsEdit = new URLSearchParams(window.location.search).has('edit');
   var isEdit = false;
 
@@ -133,10 +157,10 @@
     return str.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
 
-  function parseJSON(res) {
+  function parseJSONResponse(res) {
     var ct = res.headers.get('content-type') || '';
     if (!ct.includes('application/json')) {
-      throw new Error('Server did not return JSON. Check that PHP is running.');
+      throw new Error('Server did not return JSON.');
     }
     return res.json().then(function (body) {
       if (!res.ok) throw new Error(body.error || 'Server error');
@@ -144,11 +168,37 @@
     });
   }
 
+  function csvEscape(v) {
+    if (!v) return '';
+    if (v.indexOf(',') !== -1 || v.indexOf('"') !== -1 || v.indexOf('\n') !== -1) {
+      return '"' + v.replace(/"/g, '""') + '"';
+    }
+    return v;
+  }
+
+  function entryKey(e) {
+    if (e.media_url) return e.media_url.trim().toLowerCase();
+    return (e.publication + '|' + e.article + '|' + e.release_date).toLowerCase();
+  }
+
+  function isDuplicate(entry, rows) {
+    var key = entryKey(entry);
+    return rows.some(function (r) { return entryKey(r) === key; });
+  }
+
+  function entriesToCSV(entries) {
+    var fields = ['publication', 'article', 'media_url', 'release_date'];
+    var lines = [fields.join(',')];
+    entries.forEach(function (r) {
+      lines.push(fields.map(function (f) { return csvEscape(r[f] || ''); }).join(','));
+    });
+    return lines.join('\n') + '\n';
+  }
+
   function enableEditMode() {
     isEdit = true;
     loginSection.setAttribute('hidden', '');
     formSection.removeAttribute('hidden');
-    document.querySelector('.media-table thead tr').insertAdjacentHTML('beforeend', '<th class="media-col-action"></th>');
     loadMedia();
   }
 
@@ -158,7 +208,7 @@
 
   if (wantsEdit) {
     fetch(AUTH_API, { credentials: 'include' })
-      .then(parseJSON)
+      .then(parseJSONResponse)
       .then(function (data) {
         if (data.authenticated) enableEditMode();
         else showLogin();
@@ -181,7 +231,7 @@
         password: loginForm.password.value
       })
     })
-    .then(parseJSON)
+    .then(parseJSONResponse)
     .then(function () { enableEditMode(); })
     .catch(function (err) {
       loginMsg.textContent = err.message;
@@ -213,9 +263,8 @@
 
   function renderRows(rows) {
     mediaRows = rows;
-    var cols = isEdit ? 4 : 3;
     if (!rows.length) {
-      tbody.innerHTML = '<tr><td colspan="' + cols + '" class="media-empty">No entries yet.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="3" class="media-empty">No entries yet.</td></tr>';
       return;
     }
     var sorted = rows.slice().sort(function (a, b) {
@@ -235,99 +284,109 @@
       var articleCell = r.media_url
         ? '<a href="' + escAttr(r.media_url) + '" target="_blank" rel="noopener">' + escHtml(r.article) + '</a>'
         : escHtml(r.article);
-      var deleteCell = isEdit
-        ? '<td class="media-col-action"><button class="media-delete" type="button" data-id="' + r.id + '" aria-label="Delete entry">&times;</button></td>'
-        : '';
       return '<tr>'
         + '<td data-label="Publication">' + escHtml(r.publication) + '</td>'
         + '<td data-label="Article">' + articleCell + '</td>'
         + '<td data-label="Release Date">' + escHtml(formatDate(r.release_date)) + '</td>'
-        + deleteCell
         + '</tr>';
     }).join('');
   }
 
-  function getCachedMedia() {
-    try {
-      var raw = sessionStorage.getItem(CACHE_KEY);
-      if (!raw) return null;
-      var cached = JSON.parse(raw);
-      if (Date.now() - cached.ts > CACHE_TTL) return null;
-      return cached.data;
-    } catch (e) { return null; }
-  }
-
-  function setCachedMedia(data) {
-    try {
-      sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data: data }));
-    } catch (e) {}
-  }
-
-  function clearMediaCache() {
-    try { sessionStorage.removeItem(CACHE_KEY); } catch (e) {}
-  }
-
-  function loadMedia(skipCache) {
-    if (!skipCache) {
-      var cached = getCachedMedia();
-      if (cached) { renderRows(cached); return; }
-    }
-    fetch(API, { credentials: 'include' })
-      .then(parseJSON)
-      .then(function (rows) {
-        setCachedMedia(rows);
-        renderRows(rows);
-      })
+  function loadMedia() {
+    fetch(JSON_URL)
+      .then(function (res) { return res.json(); })
+      .then(function (data) { renderRows(data.entries || []); })
       .catch(function (err) {
-        var cols = isEdit ? 4 : 3;
-        tbody.innerHTML = '<tr><td colspan="' + cols + '" class="media-empty">' + escHtml(err.message) + '</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="3" class="media-empty">' + escHtml(err.message) + '</td></tr>';
       });
   }
 
-  tbody.addEventListener('click', function (e) {
-    var btn = e.target.closest('.media-delete');
-    if (!btn) return;
-    if (!confirm('Remove this entry?')) return;
-    var id = btn.getAttribute('data-id');
-    btn.disabled = true;
-    fetch(API + '?id=' + encodeURIComponent(id), { method: 'DELETE', credentials: 'include' })
-      .then(parseJSON)
-      .then(function () { clearMediaCache(); loadMedia(true); })
-      .catch(function (err) { alert(err.message); });
-  });
-
+  // --- Add Entry (appends to CSV, regenerates JSON) ---
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var btn = form.querySelector('.media-submit');
     btn.disabled = true;
     msg.textContent = '';
 
-    var data = {
+    var entry = {
       publication: form.publication.value.trim(),
       article: form.article.value.trim(),
       media_url: form.media_url.value.trim(),
       release_date: form.release_date.value
     };
 
-    fetch(API, {
+    if (isDuplicate(entry, mediaRows)) {
+      msg.textContent = 'Duplicate entry — this article already exists.';
+      msg.className = 'media-form-msg error';
+      btn.disabled = false;
+      return;
+    }
+
+    var updated = mediaRows.concat([entry]);
+    var csvText = entriesToCSV(updated);
+
+    fetch(LOCAL_CSV_API, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      credentials: 'include',
-      body: JSON.stringify(data)
+      headers: { 'Content-Type': 'text/plain' },
+      body: csvText
     })
-    .then(parseJSON)
+    .then(parseJSONResponse)
     .then(function () {
       form.reset();
       msg.textContent = 'Entry added.';
       msg.className = 'media-form-msg success';
-      clearMediaCache();
-      loadMedia(true);
+      loadMedia();
     })
     .catch(function (err) {
       msg.textContent = err.message;
       msg.className = 'media-form-msg error';
     })
     .finally(function () { btn.disabled = false; });
+  });
+
+  // --- CSV Download ---
+  csvDownloadBtn.addEventListener('click', function () {
+    var a = document.createElement('a');
+    a.href = CSV_URL;
+    a.download = 'media.csv';
+    a.click();
+  });
+
+  // --- CSV Upload ---
+  csvUploadInput.addEventListener('change', function () {
+    csvUploadBtn.disabled = !csvUploadInput.files.length;
+    csvMsg.textContent = '';
+  });
+
+  csvUploadBtn.addEventListener('click', function () {
+    var file = csvUploadInput.files[0];
+    if (!file) return;
+    csvUploadBtn.disabled = true;
+    csvMsg.textContent = 'Uploading…';
+    csvMsg.className = 'media-form-msg';
+
+    var reader = new FileReader();
+    reader.onload = function () {
+      fetch(LOCAL_CSV_API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain' },
+        body: reader.result
+      })
+      .then(parseJSONResponse)
+      .then(function () {
+        csvUploadInput.value = '';
+        csvUploadBtn.disabled = true;
+        csvMsg.textContent = 'CSV uploaded. Table updated.';
+        csvMsg.className = 'media-form-msg success';
+        loadMedia();
+      })
+      .catch(function (err) {
+        csvMsg.textContent = err.message;
+        csvMsg.className = 'media-form-msg error';
+        csvUploadBtn.disabled = false;
+      });
+    };
+    reader.readAsText(file);
   });
 
   loadMedia();
