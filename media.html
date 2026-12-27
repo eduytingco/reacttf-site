@@ -438,6 +438,23 @@
     }).filter(function (e) { return e.publication && e.article; });
   }
 
+  function deleteAllRemote() {
+    return fetch(API, { credentials: 'include' })
+      .then(parseJSONResponse)
+      .then(function (rows) {
+        var chain = Promise.resolve();
+        rows.forEach(function (r) {
+          chain = chain.then(function () {
+            return fetch(API + '?id=' + encodeURIComponent(r.id), {
+              method: 'DELETE',
+              credentials: 'include'
+            }).then(parseJSONResponse);
+          });
+        });
+        return chain;
+      });
+  }
+
   function uploadRemoteEntries(entries, msgEl, onDone) {
     var done = 0, errors = 0, total = entries.length;
     function next() {
@@ -489,12 +506,21 @@
         try {
           var entries = csvTextToEntries(csvText);
           if (!entries.length) throw new Error('No valid rows found in CSV.');
-          csvMsg.textContent = 'Uploading ' + entries.length + ' entries…';
-          uploadRemoteEntries(entries, csvMsg, function () {
-            csvUploadInput.value = '';
-            csvUploadBtn.disabled = true;
-            loadMedia();
-          });
+          csvMsg.textContent = 'Clearing existing entries…';
+          deleteAllRemote()
+            .then(function () {
+              csvMsg.textContent = 'Uploading ' + entries.length + ' entries…';
+              uploadRemoteEntries(entries, csvMsg, function () {
+                csvUploadInput.value = '';
+                csvUploadBtn.disabled = true;
+                loadMedia();
+              });
+            })
+            .catch(function (err) {
+              csvMsg.textContent = 'Delete failed: ' + err.message;
+              csvMsg.className = 'media-form-msg error';
+              csvUploadBtn.disabled = false;
+            });
         } catch (err) {
           csvMsg.textContent = err.message;
           csvMsg.className = 'media-form-msg error';
