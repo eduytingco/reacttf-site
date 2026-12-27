@@ -60,7 +60,15 @@ function parseCSV(text) {
 }
 
 function cleanText(str) {
-  return str.replace(/\uFFFD/g, ' ');
+  str = str.replace(/\uFFFD/g, function (m, offset, s) {
+    const before = s[offset - 1] || '';
+    const after = s.substring(offset + 1, offset + 3);
+    if (/[a-zA-Z]/.test(before) && /^(s|t|d|m)\b/i.test(after)) return "'";
+    if (/[a-zA-Z]/.test(before) && /^(re|ll|ve)\b/i.test(after)) return "'";
+    return ' ';
+  });
+  str = str.replace(/\bNoti\?cation\b/g, 'Notification');
+  return str;
 }
 
 function normalizeDate(str) {
