@@ -419,6 +419,17 @@
     return rows;
   }
 
+  function normalizeDate(str) {
+    if (!str) return '';
+    var parts = str.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+    if (parts) {
+      var mm = ('0' + parts[1]).slice(-2);
+      var dd = ('0' + parts[2]).slice(-2);
+      return parts[3] + '-' + mm + '-' + dd;
+    }
+    return str;
+  }
+
   function csvTextToEntries(text) {
     var rows = parseCSVText(text.trim());
     var header = rows.shift();
@@ -433,7 +444,7 @@
         publication: (r[colIndex['publication']] || '').trim(),
         article: (r[colIndex['article']] || '').trim(),
         media_url: (r[colIndex['media_url']] || '').trim(),
-        release_date: (r[colIndex['release_date']] || '').trim()
+        release_date: normalizeDate((r[colIndex['release_date']] || '').trim())
       };
     }).filter(function (e) { return e.publication && e.article; });
   }
