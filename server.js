@@ -10,6 +10,7 @@ const PORT = process.env.PORT || 3000;
 
 const API_ORIGIN = 'https://api.reacttf.org';
 const MEDIA_CSV = path.join(__dirname, 'static', 'data', 'media.csv');
+const PAGES_CSV = path.join(__dirname, 'static', 'data', 'pages.csv');
 
 app.use('/api', function (req, res) {
   const target = new URL(req.url, API_ORIGIN);
@@ -40,6 +41,16 @@ app.post('/local/media-csv', express.text({ type: '*/*', limit: '2mb' }), functi
   try {
     fs.writeFileSync(MEDIA_CSV, req.body);
     execSync('node scripts/media-csv2json.js', { cwd: __dirname });
+    res.json({ ok: true });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.post('/local/pages-csv', express.text({ type: '*/*', limit: '2mb' }), function (req, res) {
+  try {
+    fs.writeFileSync(PAGES_CSV, req.body);
+    execSync('node scripts/csv2json.js', { cwd: __dirname });
     res.json({ ok: true });
   } catch (err) {
     res.status(500).json({ error: err.message });

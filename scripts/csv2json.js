@@ -64,6 +64,18 @@ function parseCSV(text) {
   return rows;
 }
 
+function cleanText(str) {
+  str = str.replace(/\uFFFD/g, function (m, offset, s) {
+    const before = s[offset - 1] || '';
+    const after = s.substring(offset + 1, offset + 3);
+    if (/[a-zA-Z]/.test(before) && /^(s|t|d|m)\b/i.test(after)) return "'";
+    if (/[a-zA-Z]/.test(before) && /^(re|ll|ve)\b/i.test(after)) return "'";
+    return ' ';
+  });
+  str = str.replace(/\bNoti\?cation\b/g, 'Notification');
+  return str;
+}
+
 function convert() {
   const raw = fs.readFileSync(CSV_PATH, 'utf-8').trim();
   const rows = parseCSV(raw);
@@ -78,11 +90,11 @@ function convert() {
   for (const row of rows) {
     const slug = (row[colIndex['slug']] || '').trim();
     const category = (row[colIndex['category']] || '').trim();
-    const titleKey = (row[colIndex['titleKey']] || '').trim();
-    const intro = (row[colIndex['intro']] || '').trim();
-    const heading = (row[colIndex['sectionHeading']] || '').trim();
-    const paragraphs = (row[colIndex['paragraphs']] || '').trim();
-    const list = (row[colIndex['list']] || '').trim();
+    const titleKey = cleanText((row[colIndex['titleKey']] || '').trim());
+    const intro = cleanText((row[colIndex['intro']] || '').trim());
+    const heading = cleanText((row[colIndex['sectionHeading']] || '').trim());
+    const paragraphs = cleanText((row[colIndex['paragraphs']] || '').trim());
+    const list = cleanText((row[colIndex['list']] || '').trim());
     const alert = (row[colIndex['alert']] || '').trim();
     const url = (row[colIndex['url']] || '').trim();
 

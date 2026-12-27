@@ -180,6 +180,143 @@
 </div>
 
 
+<script>
+(function () {
+  var isLocal = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+  var AUTH_API = isLocal ? '/api/auth.php' : 'https://api.reacttf.org/auth.php';
+  var CSV_URL = 'static/data/pages.csv';
+  var LOCAL_CSV_API = '/local/pages-csv';
+
+  var loginSection = document.querySelector('.media-login-section');
+  var formSection = document.querySelector('.media-form-section');
+  var loginForm = document.getElementById('login-form');
+  var loginMsg = document.getElementById('login-msg');
+  var logoutBtn = document.getElementById('logout-btn');
+  var downloadBtn = document.getElementById('download-btn');
+  var csvUploadInput = document.getElementById('csv-upload');
+  var uploadBtn = document.getElementById('upload-btn');
+  var csvMsg = document.getElementById('csv-msg');
+
+  if (!loginSection || !formSection) return;
+
+  var wantsEdit = new URLSearchParams(window.location.search).has('edit');
+  if (!wantsEdit) return;
+
+  function cleanText(str) {
+    str = str.replace(/\uFFFD/g, function (m, offset, s) {
+      var before = s[offset - 1] || '';
+      var after = s.substring(offset + 1, offset + 3);
+      if (/[a-zA-Z]/.test(before) && /^(s|t|d|m)\b/i.test(after)) return "'";
+      if (/[a-zA-Z]/.test(before) && /^(re|ll|ve)\b/i.test(after)) return "'";
+      return ' ';
+    });
+    str = str.replace(/\bNoti\?cation\b/g, 'Notification');
+    return str;
+  }
+
+  function parseJSONResponse(res) {
+    var ct = res.headers.get('content-type') || '';
+    if (!ct.includes('application/json')) {
+      throw new Error('Server did not return JSON.');
+    }
+    return res.json().then(function (body) {
+      if (!res.ok) throw new Error(body.error || 'Server error');
+      return body;
+    });
+  }
+
+  function enableEditMode() {
+    loginSection.setAttribute('hidden', '');
+    formSection.removeAttribute('hidden');
+  }
+
+  function showLogin() {
+    loginSection.removeAttribute('hidden');
+  }
+
+  fetch(AUTH_API, { credentials: 'include' })
+    .then(parseJSONResponse)
+    .then(function (data) {
+      if (data.authenticated) enableEditMode();
+      else showLogin();
+    })
+    .catch(function () { showLogin(); });
+
+  loginForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    loginMsg.textContent = '';
+    var btn = loginForm.querySelector('.media-submit');
+    btn.disabled = true;
+
+    fetch(AUTH_API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      body: JSON.stringify({
+        username: loginForm.username.value.trim(),
+        password: loginForm.password.value
+      })
+    })
+    .then(parseJSONResponse)
+    .then(function () { enableEditMode(); })
+    .catch(function (err) {
+      loginMsg.textContent = err.message;
+      loginMsg.className = 'media-form-msg error';
+    })
+    .finally(function () { btn.disabled = false; });
+  });
+
+  logoutBtn.addEventListener('click', function () {
+    fetch(AUTH_API, { method: 'DELETE', credentials: 'include' })
+      .then(function () { window.location.href = 'index-real.html'; });
+  });
+
+  // Download
+  downloadBtn.addEventListener('click', function () {
+    var a = document.createElement('a');
+    a.href = CSV_URL;
+    a.download = 'pages.csv';
+    a.click();
+  });
+
+  // Upload
+  csvUploadInput.addEventListener('change', function () {
+    uploadBtn.disabled = !csvUploadInput.files.length;
+    csvMsg.textContent = '';
+  });
+
+  uploadBtn.addEventListener('click', function () {
+    var file = csvUploadInput.files[0];
+    if (!file) return;
+    uploadBtn.disabled = true;
+    csvMsg.textContent = 'Uploading…';
+    csvMsg.className = 'media-form-msg';
+
+    var reader = new FileReader();
+    reader.onload = function () {
+      fetch(LOCAL_CSV_API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain' },
+        body: cleanText(reader.result)
+      })
+      .then(parseJSONResponse)
+      .then(function () {
+        csvUploadInput.value = '';
+        uploadBtn.disabled = true;
+        csvMsg.textContent = 'CSV uploaded. Pages updated.';
+        csvMsg.className = 'media-form-msg success';
+      })
+      .catch(function (err) {
+        csvMsg.textContent = err.message;
+        csvMsg.className = 'media-form-msg error';
+        uploadBtn.disabled = false;
+      });
+    };
+    reader.readAsText(file);
+  });
+})();
+</script>
+
 <!-- Dev: 12-column overlay (remove for production) -->
 <button class="toggle" type="button" data-i18n="dev.columns">Columns</button>
 <div class="overlay" aria-hidden="true">
