@@ -8,7 +8,6 @@
    - Secondary page (builds page.html from static/data/pages.json)
    - Mobile menu
    - Carousel (controls, dots, keyboard, swipe sync, intro autoplay)
-   - Dev: column overlay toggle
    ========================================================================== */
 /* Helpers
    -------------------------------------------------------------------------- */
@@ -721,14 +720,6 @@ function initReportCrime() {
         });
     }
 }
-/* Dev: column overlay toggle (remove for production)
-   -------------------------------------------------------------------------- */
-function initColumnToggle() {
-    const toggle = $('.toggle');
-    if (!toggle)
-        return;
-    toggle.addEventListener('click', () => document.body.classList.toggle('show-cols'));
-}
 /* Init
    -------------------------------------------------------------------------- */
 async function main() {
@@ -742,7 +733,6 @@ async function main() {
     initSearch();
     $$('.carousel').forEach((c) => initCarousel(c));
     initReportCrime();
-    initColumnToggle();
 }
 main().catch((err) => console.error('[main] Startup failed:', err));
 //# sourceMappingURL=main.js.map

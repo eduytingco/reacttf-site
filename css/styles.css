@@ -1788,41 +1788,5 @@ body[data-animate] .brand-tagline {
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06), 0 0 0 0.5px rgba(255, 255, 255, 0.5) inset;
 }
 
-.overlay {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 10;
-  pointer-events: none;
-}
-.overlay .grid {
-  height: 100%;
-}
-.overlay .grid > div {
-  grid-column: span 1;
-  background: var(--accent-soft);
-  outline: 1px dashed var(--accent);
-  opacity: 0.6;
-}
-
-body.show-cols .overlay {
-  display: block;
-}
-
-.toggle {
-  position: fixed;
-  right: 16px;
-  bottom: 16px;
-  z-index: 30;
-  padding: 6px 10px;
-  background: var(--accent);
-  border: 0;
-  border-radius: 6px;
-  color: #fff;
-  font: inherit;
-  font-size: 12px;
-  opacity: 0.85;
-  cursor: pointer;
-}
 
 /*# sourceMappingURL=styles.css.map */
