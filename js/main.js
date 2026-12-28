@@ -227,7 +227,8 @@ function el(tag, options = {}, children = []) {
 }
 /* Secondary page (page.html?page=<slug>)
    -------------------------------------------------------------------------- */
-const PAGES_URL = 'static/data/pages.json';
+const IS_LOCAL = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+const PAGES_URL = IS_LOCAL ? 'static/data/pages.json' : 'https://api.reacttf.org/pages.php?format=json';
 /** Section anchor on the home page and its title key, per category. */
 const CATEGORY_INFO = {
     crimes: { anchor: 'index-real.html#crimes-title', titleKey: 'crimes.title' },

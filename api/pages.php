@@ -9,16 +9,29 @@ header('Access-Control-Allow-Credentials: true');
 
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') { http_response_code(204); exit; }
 
+$csvPath  = __DIR__ . '/../static/data/pages.csv';
+$jsonPath = __DIR__ . '/../static/data/pages.json';
+$method   = $_SERVER['REQUEST_METHOD'];
+
+// Public JSON endpoint: no auth required
+if ($method === 'GET' && ($_GET['format'] ?? '') === 'json') {
+    if (!file_exists($jsonPath)) {
+        http_response_code(404);
+        header('Content-Type: application/json; charset=utf-8');
+        echo json_encode(['error' => 'pages.json not found.']);
+        exit;
+    }
+    header('Content-Type: application/json; charset=utf-8');
+    readfile($jsonPath);
+    exit;
+}
+
 if (empty($_SESSION['admin'])) {
     http_response_code(401);
     header('Content-Type: application/json; charset=utf-8');
     echo json_encode(['error' => 'Not authenticated.']);
     exit;
 }
-
-$csvPath  = __DIR__ . '/../static/data/pages.csv';
-$jsonPath = __DIR__ . '/../static/data/pages.json';
-$method   = $_SERVER['REQUEST_METHOD'];
 
 function parseListItem(string $item): mixed {
     $item = trim($item);

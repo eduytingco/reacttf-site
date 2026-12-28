@@ -258,7 +258,8 @@ function el<K extends keyof HTMLElementTagNameMap>(
 /* Secondary page (page.html?page=<slug>)
    -------------------------------------------------------------------------- */
 
-const PAGES_URL = 'static/data/pages.json';
+const IS_LOCAL = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+const PAGES_URL = IS_LOCAL ? 'static/data/pages.json' : 'https://api.reacttf.org/pages.php?format=json';
 
 type Category = 'crimes' | 'resources' | 'about' | 'contacts';
 
