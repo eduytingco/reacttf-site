@@ -20,6 +20,14 @@ $csvPath  = __DIR__ . '/../static/data/pages.csv';
 $jsonPath = __DIR__ . '/../static/data/pages.json';
 $method   = $_SERVER['REQUEST_METHOD'];
 
+function parseListItem(string $item): mixed {
+    $item = trim($item);
+    if (preg_match('/^=>\[([^\]]+)\]\(([^)]*)\)$/', $item, $m)) {
+        return ['text' => $m[1], 'url' => $m[2]];
+    }
+    return $item;
+}
+
 function csvToJson(string $csvPath, string $jsonPath): void {
     $raw = trim(file_get_contents($csvPath));
     $rows = [];
@@ -79,6 +87,8 @@ function csvToJson(string $csvPath, string $jsonPath): void {
         $heading  = trim($row[$colIndex['sectionHeading']] ?? '');
         $paras    = trim($row[$colIndex['paragraphs']] ?? '');
         $list     = trim($row[$colIndex['list']] ?? '');
+        $alert    = trim($row[$colIndex['alert']] ?? '');
+        $url      = trim($row[$colIndex['url']] ?? '');
 
         if ($slug !== '') $currentSlug = $slug;
         if ($currentSlug === null) continue;
@@ -97,12 +107,12 @@ function csvToJson(string $csvPath, string $jsonPath): void {
         }
 
         if ($heading !== '') {
-            $section = [
-                'heading'    => $heading,
-                'paragraphs' => $paras !== '' ? array_map('trim', explode('|', $paras)) : [],
-            ];
+            $section = ['heading' => $heading];
+            if (strtolower($alert) === 'true') $section['alert'] = true;
+            if ($url !== '') $section['url'] = $url;
+            $section['paragraphs'] = $paras !== '' ? array_map('trim', explode('|', $paras)) : [];
             if ($list !== '') {
-                $section['list'] = array_map('trim', explode('|', $list));
+                $section['list'] = array_map('parseListItem', explode('|', $list));
             }
             $pages[$currentSlug]['sections'][] = $section;
         }
