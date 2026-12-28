@@ -48,7 +48,6 @@
       "sections": [
         {
           "heading": "Scam Warning",
-          "alert": true,
           "paragraphs": [
             "REACT does not provide recovery services, nor endorse any company that claims it will recover your funds. If you receive communication from anyone claiming to work on our behalf, please contact [IC3.gov](https://www.ic3.gov/)."
           ]
@@ -92,7 +91,7 @@
         {
           "heading": "Rug Pulls",
           "paragraphs": [
-            "Scammers create a new cryptocurrency project, often in DeFi, and aggressively promote it to attract investors. Once the project gains traction and the price of the token increases, the scammers withdraw all the liquidity, causing the price to crash and leaving investors with worthless tokens."
+            "Scammers create a new cryptocurrency project, often in DeFi, and aggressively promote it to attract investors.  Once the project gains traction and the price of the token increases, the scammers withdraw all the liquidity, causing the price to crash and leaving investors with worthless tokens."
           ]
         },
         {
@@ -325,7 +324,6 @@
         },
         {
           "heading": "How to Report a Crime",
-          "alert": true,
           "paragraphs": [
             "REACT Does Not Take Crime Reports. The local law enforcement agency in your area will refer appropriate cases to REACT if necessary."
           ]
@@ -334,7 +332,7 @@
           "heading": "IC3 – Internet Crime Complaint Center",
           "url": "https://www.ic3.gov/",
           "paragraphs": [
-            "Run by the FBI, hub for reporting cyber-enabled crime. File a complaint or learn about the latest and most harmful threats and scams."
+            "Run by the FBI, hub for reporting cyber-enabled crime. File a complaint or learn about the latest and most harmful threats and scams. It is important to file with IC3 if the scam included recent financial wires from banks. Reporting to IC3 with the bank wire details can help initiate a FFKC (Financial Fraud Kill Chain) to stop the wires, but it must be done quickly."
           ],
           "list": [
             {
@@ -443,7 +441,6 @@
       "sections": [
         {
           "heading": "REACT Does Not Take Crime Reports",
-          "alert": true,
           "paragraphs": [
             "The local law enforcement agency will refer appropriate cases to REACT. Please review the list below to contact the agency in your area."
           ]
@@ -488,15 +485,15 @@
           "list": [
             {
               "text": "Northern California Computer Crimes Task Force",
-              "url": "https://www.oag.ca.gov/ecrime/httap"
+              "url": "https://www.nc3tf.org/"
             },
             {
               "text": "Sacramento Valley Hi Tech Crimes Task Force",
               "url": "https://sacvalleyhitech.com"
             },
             {
-              "text": "Southern California CATCH Task Force",
-              "url": "https://www.sdsheriff.gov/bureaus/law-enforcement-services-bureau/support-services/c-a-t-c-h"
+              "text": "San Diego Region CATCH Task Force",
+              "url": "https://catchteamca.gov/"
             },
             {
               "text": "Southern California High Technology Crime Task Force",
@@ -614,45 +611,7 @@
         },
         {
           "heading": "San Mateo County Law Enforcement",
-          "paragraphs": [],
-          "list": [
-            {
-              "text": "San Mateo County District Attorney's Office",
-              "url": "https://www.smcgov.org/da"
-            },
-            {
-              "text": "San Mateo County Sheriff's Office",
-              "url": "https://www.smcgov.org/sheriff"
-            },
-            {
-              "text": "San Mateo Police Department",
-              "url": "https://www.cityofsanmateo.org/273/Police"
-            },
-            {
-              "text": "Redwood City Police Department",
-              "url": "https://www.redwoodcity.org/departments/police-department"
-            },
-            {
-              "text": "Burlingame Police Department",
-              "url": "https://www.burlingame.org/departments/police_department"
-            },
-            {
-              "text": "Atherton Police Department",
-              "url": "https://www.athertonca.gov/635"
-            },
-            {
-              "text": "Belmont Police Department",
-              "url": "https://www.belmont.gov/departments/police"
-            },
-            {
-              "text": "East Palo Alto Police Department",
-              "url": "https://www.cityofepa.org/police"
-            },
-            {
-              "text": "Menlo Park Police Department",
-              "url": "https://www.menlopark.gov/Government/Departments/Police"
-            }
-          ]
+          "paragraphs": []
         },
         {
           "heading": "Santa Cruz County Law Enforcement",
