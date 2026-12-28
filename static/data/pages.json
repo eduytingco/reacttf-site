@@ -48,6 +48,7 @@
       "sections": [
         {
           "heading": "Scam Warning",
+          "alert": true,
           "paragraphs": [
             "REACT does not provide recovery services, nor endorse any company that claims it will recover your funds. If you receive communication from anyone claiming to work on our behalf, please contact [IC3.gov](https://www.ic3.gov/)."
           ]
@@ -324,6 +325,7 @@
         },
         {
           "heading": "How to Report a Crime",
+          "alert": true,
           "paragraphs": [
             "REACT Does Not Take Crime Reports. The local law enforcement agency in your area will refer appropriate cases to REACT if necessary."
           ]
@@ -441,6 +443,7 @@
       "sections": [
         {
           "heading": "REACT Does Not Take Crime Reports",
+          "alert": true,
           "paragraphs": [
             "The local law enforcement agency will refer appropriate cases to REACT. Please review the list below to contact the agency in your area."
           ]
