@@ -240,16 +240,21 @@ function isPagesFile(value) {
     return typeof value === 'object' && value !== null
         && typeof value.pages === 'object';
 }
+let _pagesPromise = null;
 async function fetchPages() {
-    if (location.protocol === 'file:')
-        throw new Error('Opened from disk');
-    const res = await fetch(PAGES_URL);
-    if (!res.ok)
-        throw new Error(`${res.status} ${res.statusText}`);
-    const data = await res.json();
-    if (!isPagesFile(data))
-        throw new Error('pages.json has an unexpected shape');
-    return data;
+    if (_pagesPromise) return _pagesPromise;
+    _pagesPromise = (async () => {
+        if (location.protocol === 'file:')
+            throw new Error('Opened from disk');
+        const res = await fetch(PAGES_URL);
+        if (!res.ok)
+            throw new Error(`${res.status} ${res.statusText}`);
+        const data = await res.json();
+        if (!isPagesFile(data))
+            throw new Error('pages.json has an unexpected shape');
+        return data;
+    })();
+    return _pagesPromise;
 }
 function renderBreadcrumb(page) {
     const category = CATEGORY_INFO[page.category];
