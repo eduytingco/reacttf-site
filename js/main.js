@@ -471,6 +471,10 @@ function renderSearchResults() {
             container.replaceChildren(hero, breadcrumb, el('div', { className: 'detail-message col-12 lg-8' }, [
                 el('h2', { text: t('search.noResults', [query]) }),
                 el('p', { text: t('search.noResultsHint') }),
+                el('p', {}, [
+                    document.createTextNode('Try searching on '),
+                    el('a', { text: 'Google', attrs: { href: 'https://www.google.com', target: '_blank', rel: 'noopener noreferrer' } }),
+                ]),
                 el('a', { className: 'detail-back', text: t('detail.back'), attrs: { href: 'index-real.html' } }),
             ]));
         }
