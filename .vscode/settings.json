@@ -1,0 +1,9 @@
+{
+  "VsCodeTaskButtons.tasks": [
+      {
+        "label": "$(rocket) Dev",
+        "task": "Dev",
+        "tooltip": "Serve + Watch + open browser"
+      }
+  ]
+}
