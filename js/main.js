@@ -8,6 +8,7 @@
    - Secondary page (builds page.html from static/data/pages.json)
    - Mobile menu
    - Carousel (controls, dots, keyboard, swipe sync, intro autoplay)
+   - Dev: column overlay toggle
    ========================================================================== */
 /* Helpers
    -------------------------------------------------------------------------- */
@@ -239,21 +240,16 @@ function isPagesFile(value) {
     return typeof value === 'object' && value !== null
         && typeof value.pages === 'object';
 }
-let _pagesPromise = null;
 async function fetchPages() {
-    if (_pagesPromise) return _pagesPromise;
-    _pagesPromise = (async () => {
-        if (location.protocol === 'file:')
-            throw new Error('Opened from disk');
-        const res = await fetch(PAGES_URL);
-        if (!res.ok)
-            throw new Error(`${res.status} ${res.statusText}`);
-        const data = await res.json();
-        if (!isPagesFile(data))
-            throw new Error('pages.json has an unexpected shape');
-        return data;
-    })();
-    return _pagesPromise;
+    if (location.protocol === 'file:')
+        throw new Error('Opened from disk');
+    const res = await fetch(PAGES_URL);
+    if (!res.ok)
+        throw new Error(`${res.status} ${res.statusText}`);
+    const data = await res.json();
+    if (!isPagesFile(data))
+        throw new Error('pages.json has an unexpected shape');
+    return data;
 }
 function renderBreadcrumb(page) {
     const category = CATEGORY_INFO[page.category];
@@ -654,12 +650,105 @@ function initSearch() {
     const form = $('.search-bar');
     if (!header || !toggle)
         return;
+    // Autocomplete dropdown
+    const dropdown = document.createElement('ul');
+    dropdown.className = 'search-autocomplete';
+    dropdown.setAttribute('role', 'listbox');
+    dropdown.setAttribute('aria-label', 'Search suggestions');
+    form?.appendChild(dropdown);
+    input?.setAttribute('role', 'combobox');
+    input?.setAttribute('aria-autocomplete', 'list');
+    input?.setAttribute('aria-expanded', 'false');
+    input?.setAttribute('aria-controls', 'search-autocomplete');
+    dropdown.id = 'search-autocomplete';
+    let suggestions = [];
+    let activeIndex = -1;
+    const closeSuggestions = () => {
+        dropdown.innerHTML = '';
+        dropdown.classList.remove('open');
+        activeIndex = -1;
+        input?.setAttribute('aria-expanded', 'false');
+    };
+    const showSuggestions = (items) => {
+        dropdown.innerHTML = '';
+        if (items.length === 0) {
+            closeSuggestions();
+            return;
+        }
+        suggestions = items;
+        activeIndex = -1;
+        for (let i = 0; i < items.length; i++) {
+            const li = document.createElement('li');
+            li.setAttribute('role', 'option');
+            li.textContent = items[i].title;
+            li.addEventListener('pointerdown', (e) => {
+                e.preventDefault();
+                location.href = `page.html?page=${encodeURIComponent(items[i].slug)}`;
+            });
+            dropdown.appendChild(li);
+        }
+        dropdown.classList.add('open');
+        input?.setAttribute('aria-expanded', 'true');
+    };
+    const setActive = (i) => {
+        const items = $$('li', dropdown);
+        items.forEach((li) => li.classList.remove('active'));
+        activeIndex = i;
+        if (i >= 0 && i < items.length) {
+            items[i].classList.add('active');
+            items[i].scrollIntoView({ block: 'nearest' });
+        }
+    };
+    let debounceTimer;
+    input?.addEventListener('input', () => {
+        window.clearTimeout(debounceTimer);
+        const q = input.value.trim().toLowerCase();
+        if (q.length < 2) {
+            closeSuggestions();
+            return;
+        }
+        debounceTimer = window.setTimeout(() => {
+            fetchPages().then(({ pages }) => {
+                const matches = [];
+                for (const [slug, page] of Object.entries(pages)) {
+                    const title = t(page.titleKey);
+                    const text = collectPageText(page);
+                    if (title.toLowerCase().includes(q) || text.toLowerCase().includes(q)) {
+                        matches.push({ slug, title });
+                    }
+                    if (matches.length >= 6)
+                        break;
+                }
+                showSuggestions(matches);
+            }).catch(() => closeSuggestions());
+        }, 150);
+    });
+    input?.addEventListener('keydown', (e) => {
+        if (!dropdown.classList.contains('open'))
+            return;
+        if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            setActive(Math.min(activeIndex + 1, suggestions.length - 1));
+        }
+        else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            setActive(Math.max(activeIndex - 1, -1));
+        }
+        else if (e.key === 'Enter' && activeIndex >= 0) {
+            e.preventDefault();
+            location.href = `page.html?page=${encodeURIComponent(suggestions[activeIndex].slug)}`;
+        }
+    });
+    input?.addEventListener('blur', () => {
+        window.setTimeout(closeSuggestions, 200);
+    });
     const open = () => {
         header.classList.add('search-active');
         toggle.setAttribute('aria-expanded', 'true');
         input?.focus();
     };
     const close = () => {
+        closeSuggestions();
         header.classList.remove('search-active');
         toggle.setAttribute('aria-expanded', 'false');
         toggle.focus();
@@ -720,6 +809,14 @@ function initReportCrime() {
         });
     }
 }
+/* Dev: column overlay toggle (remove for production)
+   -------------------------------------------------------------------------- */
+function initColumnToggle() {
+    const toggle = $('.toggle');
+    if (!toggle)
+        return;
+    toggle.addEventListener('click', () => document.body.classList.toggle('show-cols'));
+}
 /* Init
    -------------------------------------------------------------------------- */
 async function main() {
@@ -733,6 +830,7 @@ async function main() {
     initSearch();
     $$('.carousel').forEach((c) => initCarousel(c));
     initReportCrime();
+    initColumnToggle();
 }
 main().catch((err) => console.error('[main] Startup failed:', err));
 //# sourceMappingURL=main.js.map

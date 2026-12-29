@@ -790,6 +790,97 @@ function initSearch(): void {
   const form = $<HTMLFormElement>('.search-bar');
   if (!header || !toggle) return;
 
+  // Autocomplete dropdown
+  const dropdown = document.createElement('ul');
+  dropdown.className = 'search-autocomplete';
+  dropdown.setAttribute('role', 'listbox');
+  dropdown.setAttribute('aria-label', 'Search suggestions');
+  form?.appendChild(dropdown);
+  input?.setAttribute('role', 'combobox');
+  input?.setAttribute('aria-autocomplete', 'list');
+  input?.setAttribute('aria-expanded', 'false');
+  input?.setAttribute('aria-controls', 'search-autocomplete');
+  dropdown.id = 'search-autocomplete';
+
+  interface Suggestion { slug: string; title: string; }
+  let suggestions: Suggestion[] = [];
+  let activeIndex = -1;
+
+  const closeSuggestions = (): void => {
+    dropdown.innerHTML = '';
+    dropdown.classList.remove('open');
+    activeIndex = -1;
+    input?.setAttribute('aria-expanded', 'false');
+  };
+
+  const showSuggestions = (items: Suggestion[]): void => {
+    dropdown.innerHTML = '';
+    if (items.length === 0) { closeSuggestions(); return; }
+    suggestions = items;
+    activeIndex = -1;
+    for (let i = 0; i < items.length; i++) {
+      const li = document.createElement('li');
+      li.setAttribute('role', 'option');
+      li.textContent = items[i].title;
+      li.addEventListener('pointerdown', (e: PointerEvent) => {
+        e.preventDefault();
+        location.href = `page.html?page=${encodeURIComponent(items[i].slug)}`;
+      });
+      dropdown.appendChild(li);
+    }
+    dropdown.classList.add('open');
+    input?.setAttribute('aria-expanded', 'true');
+  };
+
+  const setActive = (i: number): void => {
+    const items = $$<HTMLLIElement>('li', dropdown);
+    items.forEach((li) => li.classList.remove('active'));
+    activeIndex = i;
+    if (i >= 0 && i < items.length) {
+      items[i].classList.add('active');
+      items[i].scrollIntoView({ block: 'nearest' });
+    }
+  };
+
+  let debounceTimer: number | undefined;
+  input?.addEventListener('input', () => {
+    window.clearTimeout(debounceTimer);
+    const q = input.value.trim().toLowerCase();
+    if (q.length < 2) { closeSuggestions(); return; }
+    debounceTimer = window.setTimeout(() => {
+      fetchPages().then(({ pages }) => {
+        const matches: Suggestion[] = [];
+        for (const [slug, page] of Object.entries(pages)) {
+          const title = t(page.titleKey);
+          const text = collectPageText(page);
+          if (title.toLowerCase().includes(q) || text.toLowerCase().includes(q)) {
+            matches.push({ slug, title });
+          }
+          if (matches.length >= 6) break;
+        }
+        showSuggestions(matches);
+      }).catch(() => closeSuggestions());
+    }, 150);
+  });
+
+  input?.addEventListener('keydown', (e: KeyboardEvent) => {
+    if (!dropdown.classList.contains('open')) return;
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      setActive(Math.min(activeIndex + 1, suggestions.length - 1));
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      setActive(Math.max(activeIndex - 1, -1));
+    } else if (e.key === 'Enter' && activeIndex >= 0) {
+      e.preventDefault();
+      location.href = `page.html?page=${encodeURIComponent(suggestions[activeIndex].slug)}`;
+    }
+  });
+
+  input?.addEventListener('blur', () => {
+    window.setTimeout(closeSuggestions, 200);
+  });
+
   const open = (): void => {
     header.classList.add('search-active');
     toggle.setAttribute('aria-expanded', 'true');
@@ -797,6 +888,7 @@ function initSearch(): void {
   };
 
   const close = (): void => {
+    closeSuggestions();
     header.classList.remove('search-active');
     toggle.setAttribute('aria-expanded', 'false');
     toggle.focus();

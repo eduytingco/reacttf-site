@@ -610,6 +610,38 @@ body[data-animate] .brand-tagline {
   outline-offset: 2px;
 }
 
+.search-autocomplete {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin: 4px 0 0;
+  padding: 4px 0;
+  list-style: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  z-index: 22;
+  max-height: 260px;
+  overflow-y: auto;
+}
+.search-autocomplete.open {
+  display: block;
+}
+.search-autocomplete li {
+  padding: 8px 14px;
+  font-size: 14px;
+  color: var(--text);
+  cursor: pointer;
+  transition: background 0.1s;
+}
+.search-autocomplete li:hover, .search-autocomplete li.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
 .header.search-active .search-toggle {
   display: none;
 }
@@ -618,6 +650,7 @@ body[data-animate] .brand-tagline {
 }
 .header.search-active .search-bar {
   display: flex;
+  position: relative;
   margin-left: auto;
   width: 100%;
   max-width: 400px;
@@ -1788,5 +1821,41 @@ body[data-animate] .brand-tagline {
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06), 0 0 0 0.5px rgba(255, 255, 255, 0.5) inset;
 }
 
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+.overlay .grid {
+  height: 100%;
+}
+.overlay .grid > div {
+  grid-column: span 1;
+  background: var(--accent-soft);
+  outline: 1px dashed var(--accent);
+  opacity: 0.6;
+}
+
+body.show-cols .overlay {
+  display: block;
+}
+
+.toggle {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 30;
+  padding: 6px 10px;
+  background: var(--accent);
+  border: 0;
+  border-radius: 6px;
+  color: #fff;
+  font: inherit;
+  font-size: 12px;
+  opacity: 0.85;
+  cursor: pointer;
+}
 
 /*# sourceMappingURL=styles.css.map */

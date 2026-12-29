@@ -365,10 +365,44 @@ body[data-animate] {
   &:focus-visible { @include focus-ring(2px); }
 }
 
+.search-autocomplete {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin: 4px 0 0;
+  padding: 4px 0;
+  list-style: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: $radius-md;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .1);
+  z-index: $z-menu + 2;
+  max-height: 260px;
+  overflow-y: auto;
+
+  &.open { display: block; }
+
+  li {
+    padding: 8px 14px;
+    font-size: 14px;
+    color: var(--text);
+    cursor: pointer;
+    transition: background .1s;
+
+    &:hover,
+    &.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+  }
+}
+
 .header.search-active {
   .search-toggle { display: none; }
   .site-nav      { display: none; }
-  .search-bar    { display: flex; margin-left: auto; width: 100%; max-width: 400px; }
+  .search-bar    { display: flex; position: relative; margin-left: auto; width: 100%; max-width: 400px; }
 }
 
 @include down(nav) {
