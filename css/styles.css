@@ -1535,6 +1535,12 @@ body[data-animate] .brand-tagline {
   line-height: 1.6;
   max-width: 68ch;
 }
+.search-result-snippet mark {
+  background: rgba(59, 91, 219, 0.12);
+  color: var(--accent);
+  padding: 1px 2px;
+  border-radius: 2px;
+}
 
 .media-form-section,
 .media-table-section {

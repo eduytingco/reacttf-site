@@ -411,18 +411,34 @@ function collectPageText(page) {
 }
 function snippetAround(text, query, radius = 120) {
     const lower = text.toLowerCase();
-    const pos = lower.indexOf(query.toLowerCase());
-    if (pos === -1)
-        return text.slice(0, radius * 2) + '…';
+    const qLower = query.toLowerCase();
+    const pos = lower.indexOf(qLower);
+    if (pos === -1) {
+        return [document.createTextNode(text.slice(0, radius * 2) + '…')];
+    }
     const start = Math.max(0, pos - radius);
     const end = Math.min(text.length, pos + query.length + radius);
-    let snippet = '';
+    const snippet = text.slice(start, end);
+    const nodes = [];
     if (start > 0)
-        snippet += '…';
-    snippet += text.slice(start, end);
+        nodes.push(document.createTextNode('…'));
+    const snippetLower = snippet.toLowerCase();
+    let last = 0;
+    let idx = snippetLower.indexOf(qLower);
+    while (idx !== -1) {
+        if (idx > last)
+            nodes.push(document.createTextNode(snippet.slice(last, idx)));
+        const mark = document.createElement('mark');
+        mark.textContent = snippet.slice(idx, idx + query.length);
+        nodes.push(mark);
+        last = idx + query.length;
+        idx = snippetLower.indexOf(qLower, last);
+    }
+    if (last < snippet.length)
+        nodes.push(document.createTextNode(snippet.slice(last)));
     if (end < text.length)
-        snippet += '…';
-    return snippet;
+        nodes.push(document.createTextNode('…'));
+    return nodes;
 }
 function renderSearchResults() {
     const container = $('[data-search-results]');
@@ -486,7 +502,7 @@ function renderSearchResults() {
                         el('a', { text: t(page.titleKey), attrs: { href: `page.html?page=${encodeURIComponent(slug)}` } }),
                     ]),
                     el('p', { className: 'search-result-category', text: t(CATEGORY_INFO[page.category].titleKey) }),
-                    el('p', { className: 'search-result-snippet', text: snippetAround(text, query) }),
+                    el('p', { className: 'search-result-snippet' }, snippetAround(text, query)),
                 ])),
             ]);
             container.replaceChildren(hero, breadcrumb, list);

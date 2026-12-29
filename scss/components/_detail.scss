@@ -259,4 +259,11 @@
   color: $color-text-body;
   line-height: 1.6;
   max-width: 68ch;
+
+  mark {
+    background: rgba(59, 91, 219, .12);
+    color: var(--accent);
+    padding: 1px 2px;
+    border-radius: 2px;
+  }
 }
