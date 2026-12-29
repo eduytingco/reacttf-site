@@ -1,0 +1,48 @@
+name: Weekly Data Backup
+
+on:
+  schedule:
+    - cron: '0 9 * * 1'  # Every Monday at 9am UTC
+  workflow_dispatch:        # Allow manual trigger
+
+permissions:
+  contents: write
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Fetch live data
+        run: |
+          curl -sf "https://api.reacttf.org/pages.php?format=json" -o static/data/pages.json
+          curl -sf "https://api.reacttf.org/media.php" | node -e "
+            const d = JSON.parse(require('fs').readFileSync('/dev/stdin','utf8'));
+            const out = Array.isArray(d) ? { entries: d } : d;
+            require('fs').writeFileSync('static/data/media.json', JSON.stringify(out, null, 2) + '\n');
+          "
+
+      - name: Convert to CSV
+        run: |
+          node scripts/json2csv.js
+          node scripts/media-json2csv.js
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add static/data/pages.csv static/data/pages.json \
+                  static/data/media.csv static/data/media.json
+          if git diff --cached --quiet; then
+            echo "No changes — backup is current."
+          else
+            git commit -m "Backup: $(date -u '+%Y-%m-%d') data from live API"
+            git push
+          fi
