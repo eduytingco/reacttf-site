@@ -18,7 +18,8 @@
     "watch:js": "tsc --watch",
     "typecheck": "tsc --noEmit",
     "serve": "node server.js",
-    "start": "npm run build && npm run serve"
+    "start": "npm run build && npm run serve",
+    "backup": "bash scripts/backup.sh"
   },
   "dependencies": {
     "express": "^5.3.0",
