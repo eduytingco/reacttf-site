@@ -396,6 +396,11 @@ body[data-animate] {
       background: var(--accent-soft);
       color: var(--accent);
     }
+
+    &.did-you-mean {
+      font-style: italic;
+      color: var(--text-muted, #666);
+    }
   }
 }
 

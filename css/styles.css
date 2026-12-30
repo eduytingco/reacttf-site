@@ -641,6 +641,10 @@ body[data-animate] .brand-tagline {
   background: var(--accent-soft);
   color: var(--accent);
 }
+.search-autocomplete li.did-you-mean {
+  font-style: italic;
+  color: var(--text-muted, #666);
+}
 
 .header.search-active .search-toggle {
   display: none;
@@ -1469,6 +1473,19 @@ body[data-animate] .brand-tagline {
 .detail-message p {
   color: var(--muted);
   max-width: 60ch;
+}
+
+.did-you-mean {
+  font-size: 1.1rem;
+  color: var(--text) !important;
+  margin-top: 8px;
+}
+
+.did-you-mean-link {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .detail-back {

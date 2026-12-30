@@ -199,6 +199,19 @@
 
 .detail-message p { color: var(--muted); max-width: 60ch; }
 
+.did-you-mean {
+  font-size: 1.1rem;
+  color: var(--text) !important;
+  margin-top: 8px;
+}
+
+.did-you-mean-link {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .detail-back {
   display: inline-block;
   margin-top: 8px;

@@ -440,6 +440,67 @@ function snippetAround(text, query, radius = 120) {
         nodes.push(document.createTextNode('…'));
     return nodes;
 }
+function levenshtein(a, b) {
+    const m = a.length;
+    const n = b.length;
+    const dp = Array.from({ length: n + 1 }, (_, i) => i);
+    for (let i = 1; i <= m; i++) {
+        let prev = i - 1;
+        dp[0] = i;
+        for (let j = 1; j <= n; j++) {
+            const temp = dp[j];
+            dp[j] = a[i - 1] === b[j - 1]
+                ? prev
+                : 1 + Math.min(prev, dp[j], dp[j - 1]);
+            prev = temp;
+        }
+    }
+    return dp[n];
+}
+function findDidYouMean(query, pages) {
+    const q = query.toLowerCase();
+    const candidates = [];
+    for (const page of Object.values(pages)) {
+        candidates.push(t(page.titleKey));
+        for (const section of page.sections) {
+            if (section.heading)
+                candidates.push(section.heading);
+        }
+    }
+    let best = '';
+    let bestDist = Infinity;
+    // Full-query match against candidate phrases
+    for (const candidate of candidates) {
+        const c = candidate.toLowerCase();
+        if (c === q)
+            continue;
+        const dist = levenshtein(q, c);
+        const threshold = Math.max(2, Math.floor(q.length * 0.4));
+        if (dist < bestDist && dist > 0 && dist <= threshold) {
+            best = candidate;
+            bestDist = dist;
+        }
+    }
+    // Word-level match: if one word in the query is close to a word in a candidate
+    if (!best) {
+        const qWords = q.split(/\s+/);
+        for (const candidate of candidates) {
+            const cWords = candidate.toLowerCase().split(/\s+/);
+            for (const qw of qWords) {
+                for (const cw of cWords) {
+                    if (qw === cw)
+                        continue;
+                    const dist = levenshtein(qw, cw);
+                    if (dist > 0 && dist <= 3 && dist < bestDist) {
+                        best = candidate;
+                        bestDist = dist;
+                    }
+                }
+            }
+        }
+    }
+    return best || null;
+}
 function renderSearchResults() {
     const container = $('[data-search-results]');
     if (!container)
@@ -484,15 +545,25 @@ function renderSearchResults() {
             ]),
         ]);
         if (results.length === 0) {
-            container.replaceChildren(hero, breadcrumb, el('div', { className: 'detail-message col-12 lg-8' }, [
+            const suggestion = findDidYouMean(query, pages);
+            const messageChildren = [
                 el('h2', { text: t('search.noResults', [query]) }),
-                el('p', { text: t('search.noResultsHint') }),
-                el('p', {}, [
-                    document.createTextNode('Try searching on '),
-                    el('a', { text: 'Google', attrs: { href: 'https://www.google.com', target: '_blank', rel: 'noopener noreferrer' } }),
-                ]),
-                el('a', { className: 'detail-back', text: t('detail.back'), attrs: { href: 'index-real.html' } }),
-            ]));
+            ];
+            if (suggestion) {
+                const suggestionLink = el('a', {
+                    text: suggestion,
+                    className: 'did-you-mean-link',
+                    attrs: { href: `search.html?q=${encodeURIComponent(suggestion)}` },
+                });
+                const didYouMean = el('p', { className: 'did-you-mean' });
+                didYouMean.append(document.createTextNode('Did you mean '), suggestionLink, document.createTextNode('?'));
+                messageChildren.push(didYouMean);
+            }
+            messageChildren.push(el('p', { text: t('search.noResultsHint') }), el('p', {}, [
+                document.createTextNode('Try searching on '),
+                el('a', { text: 'Google', attrs: { href: 'https://www.google.com', target: '_blank', rel: 'noopener noreferrer' } }),
+            ]), el('a', { className: 'detail-back', text: t('detail.back'), attrs: { href: 'index-real.html' } }));
+            container.replaceChildren(hero, breadcrumb, el('div', { className: 'detail-message col-12 lg-8' }, messageChildren));
         }
         else {
             const list = el('div', { className: 'search-results col-12 lg-8' }, [
@@ -703,7 +774,16 @@ function initSearch() {
             li.textContent = items[i].title;
             li.addEventListener('pointerdown', (e) => {
                 e.preventDefault();
-                location.href = `page.html?page=${encodeURIComponent(items[i].slug)}`;
+                if (items[i].slug === '__didyoumean__') {
+                    const match = items[i].title.match(/^Did you mean "(.+)"\?$/);
+                    if (match && input) {
+                        input.value = match[1];
+                        input.dispatchEvent(new Event('input'));
+                    }
+                }
+                else {
+                    location.href = `page.html?page=${encodeURIComponent(items[i].slug)}`;
+                }
             });
             dropdown.appendChild(li);
         }
@@ -739,6 +819,16 @@ function initSearch() {
                     if (matches.length >= 6)
                         break;
                 }
+                if (matches.length === 0) {
+                    const suggestion = findDidYouMean(input.value.trim(), pages);
+                    if (suggestion) {
+                        showSuggestions([{ slug: '__didyoumean__', title: `Did you mean "${suggestion}"?` }]);
+                        const firstLi = $('li', dropdown);
+                        if (firstLi)
+                            firstLi.classList.add('did-you-mean');
+                        return;
+                    }
+                }
                 showSuggestions(matches);
             }).catch(() => closeSuggestions());
         }, 150);
@@ -756,7 +846,17 @@ function initSearch() {
         }
         else if (e.key === 'Enter' && activeIndex >= 0) {
             e.preventDefault();
-            location.href = `page.html?page=${encodeURIComponent(suggestions[activeIndex].slug)}`;
+            const sel = suggestions[activeIndex];
+            if (sel.slug === '__didyoumean__') {
+                const match = sel.title.match(/^Did you mean "(.+)"\?$/);
+                if (match) {
+                    input.value = match[1];
+                    input.dispatchEvent(new Event('input'));
+                }
+            }
+            else {
+                location.href = `page.html?page=${encodeURIComponent(sel.slug)}`;
+            }
         }
     });
     input?.addEventListener('blur', () => {
