@@ -20,6 +20,7 @@ function $(selector, root = document) {
 function $$(selector, root = document) {
     return Array.from(root.querySelectorAll(selector));
 }
+/** Returns true when the visitor has enabled the "reduce motion" OS/browser preference. */
 const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const MESSAGES_BASE = 'messages';
 /**
@@ -91,6 +92,7 @@ function parseProperties(text) {
     }
     return result;
 }
+/** Fetches and parses a .properties file. Returns null on any network/parse failure. */
 async function fetchProperties(url, signal) {
     try {
         const res = await fetch(url, { signal, cache: 'no-cache' });
@@ -236,10 +238,12 @@ const CATEGORY_INFO = {
     about: { anchor: 'page.html?page=about', titleKey: 'nav.about' },
     contacts: { anchor: 'page.html?page=contacts', titleKey: 'nav.contacts' },
 };
+/** Type-guard that validates the parsed JSON has the expected `{ pages }` shape. */
 function isPagesFile(value) {
     return typeof value === 'object' && value !== null
         && typeof value.pages === 'object';
 }
+/** Fetches pages.json from the API (production) or local static file (dev). */
 async function fetchPages() {
     if (location.protocol === 'file:')
         throw new Error('Opened from disk');
@@ -251,6 +255,7 @@ async function fetchPages() {
         throw new Error('pages.json has an unexpected shape');
     return data;
 }
+/** Builds the breadcrumb trail (Home > Category > Page) for a secondary page. */
 function renderBreadcrumb(page) {
     const category = CATEGORY_INFO[page.category];
     const crumb = (href, text) => el('li', {}, [
@@ -267,6 +272,7 @@ function renderBreadcrumb(page) {
         el('ol', {}, crumbs),
     ]);
 }
+/** Renders the coloured hero banner with the page title. */
 function renderPageHero(page) {
     const wrapper = el('section', { className: 'page-hero bleed', attrs: { 'data-category': page.category } });
     const inner = el('div', { className: 'page-hero-inner' }, [
@@ -275,9 +281,11 @@ function renderPageHero(page) {
     wrapper.appendChild(inner);
     return wrapper;
 }
+/** Converts arbitrary text to a URL-safe, lowercase, hyphen-separated slug. */
 function slugify(text) {
     return text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 }
+/** Parses Markdown-style `[text](url)` links in a string into text and anchor nodes. */
 function parseInlineLinks(text) {
     const nodes = [];
     const re = /\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g;
@@ -293,6 +301,7 @@ function parseInlineLinks(text) {
         nodes.push(document.createTextNode(text.slice(last)));
     return nodes;
 }
+/** Renders the main article body with all sections, paragraphs, and lists. */
 function renderArticle(page) {
     const sections = page.sections.map((section) => el('section', { className: `detail-section${section.alert ? ' detail-alert' : ''}` }, [
         el(section.list?.length ? 'h3' : !section.paragraphs?.length ? 'h2' : 'h3', { attrs: { id: slugify(section.heading) } }, section.url
@@ -311,6 +320,7 @@ function renderArticle(page) {
         ...sections,
     ]);
 }
+/** Renders the sidebar with related pages in the same category, or quick-links for contacts. */
 function renderRelated(slug, page, all) {
     const useQuickLinks = slug === 'contacts';
     if (useQuickLinks) {
@@ -354,6 +364,7 @@ function renderRelated(slug, page, all) {
         ...downloads,
     ]);
 }
+/** Renders a simple title + body + back-link message (used for errors and not-found). */
 function renderMessage(titleKey, bodyKey) {
     return [
         el('div', { className: 'detail-message col-12 lg-8' }, [
@@ -399,6 +410,7 @@ async function renderPage() {
 }
 /* Search results (search.html?q=<query>)
    -------------------------------------------------------------------------- */
+/** Concatenates all searchable text from a page (title, intro, sections) into one string. */
 function collectPageText(page) {
     const parts = [t(page.titleKey), page.intro];
     for (const section of page.sections) {
@@ -409,6 +421,7 @@ function collectPageText(page) {
     }
     return parts.join(' ');
 }
+/** Extracts a text snippet around the first match of `query`, with `<mark>` highlights. */
 function snippetAround(text, query, radius = 120) {
     const lower = text.toLowerCase();
     const qLower = query.toLowerCase();
@@ -440,6 +453,7 @@ function snippetAround(text, query, radius = 120) {
         nodes.push(document.createTextNode('…'));
     return nodes;
 }
+/** Computes the Levenshtein (edit) distance between two strings. */
 function levenshtein(a, b) {
     const m = a.length;
     const n = b.length;
@@ -457,6 +471,7 @@ function levenshtein(a, b) {
     }
     return dp[n];
 }
+/** Finds the closest page title or section heading to `query` using Levenshtein distance. Returns null if nothing is close enough. */
 function findDidYouMean(query, pages) {
     const q = query.toLowerCase();
     const candidates = [];
@@ -501,6 +516,7 @@ function findDidYouMean(query, pages) {
     }
     return best || null;
 }
+/** Renders the search.html results page, reading the query from `?q=`. */
 function renderSearchResults() {
     const container = $('[data-search-results]');
     if (!container)
@@ -587,6 +603,7 @@ function renderSearchResults() {
 }
 /* Mobile menu
    -------------------------------------------------------------------------- */
+/** Wires up the mobile hamburger menu toggle, dropdowns, and Escape-to-close. */
 function initMenu() {
     const btn = $('.menu-btn');
     const nav = document.getElementById('site-nav');
@@ -643,6 +660,7 @@ function getCarouselParts(carousel) {
     }
     return { track, slides, prev, next, dotsEl, counter };
 }
+/** Initialises a carousel: prev/next buttons, dots, keyboard nav, swipe sync, and optional intro autoplay. */
 function initCarousel(carousel, options = {}) {
     const opts = { ...DEFAULT_CAROUSEL_OPTIONS, ...options };
     const parts = getCarouselParts(carousel);
@@ -733,6 +751,7 @@ function initCarousel(carousel, options = {}) {
 }
 /* Search toggle
    -------------------------------------------------------------------------- */
+/** Initialises the header search bar: toggle open/close, autocomplete dropdown, and form submission. */
 function initSearch() {
     const header = $('.header');
     const toggle = $('.search-toggle');
@@ -888,6 +907,7 @@ function initSearch() {
 }
 /* Brand letter animation
    -------------------------------------------------------------------------- */
+/** Wraps each letter of the brand name in a `<span>` for staggered CSS animation. */
 function initBrandLetters() {
     if (!document.body.hasAttribute('data-animate'))
         return;
@@ -906,6 +926,7 @@ function initBrandLetters() {
 }
 /* Report-a-crime (geolocation-based Google search)
    -------------------------------------------------------------------------- */
+/** Opens a Google search for "how to report a crime near me", using geolocation when available. */
 function openReportCrimeSearch() {
     const fallback = 'https://www.google.com/search?q=how+to+report+a+crime+near+me';
     if (!navigator.geolocation) {
@@ -917,6 +938,7 @@ function openReportCrimeSearch() {
         window.open(`https://www.google.com/search?q=${q}`, '_blank');
     }, () => window.open(fallback, '_blank'));
 }
+/** Attaches click handlers to all report-a-crime links on the page. */
 function initReportCrime() {
     const links = [
         ...$$('#report-a-crime'),
@@ -931,6 +953,7 @@ function initReportCrime() {
 }
 /* Dev: column overlay toggle (remove for production)
    -------------------------------------------------------------------------- */
+/** Dev-only: toggles a CSS column-grid overlay for layout debugging. */
 function initColumnToggle() {
     const toggle = $('.toggle');
     if (!toggle)
@@ -939,6 +962,7 @@ function initColumnToggle() {
 }
 /* Init
    -------------------------------------------------------------------------- */
+/** Application entry point: loads partials and messages, then initialises every UI component. */
 async function main() {
     // Partials and messages load in parallel; text is applied once both are in
     await Promise.all([loadPartials(), loadMessages()]);

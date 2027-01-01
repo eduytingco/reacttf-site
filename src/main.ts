@@ -23,6 +23,7 @@ function $$<T extends Element>(selector: string, root: ParentNode = document): T
   return Array.from(root.querySelectorAll<T>(selector));
 }
 
+/** Returns true when the visitor has enabled the "reduce motion" OS/browser preference. */
 const prefersReducedMotion = (): boolean =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -106,6 +107,7 @@ function parseProperties(text: string): Messages {
   return result;
 }
 
+/** Fetches and parses a .properties file. Returns null on any network/parse failure. */
 async function fetchProperties(url: string, signal: AbortSignal): Promise<Messages | null> {
   try {
     const res = await fetch(url, { signal, cache: 'no-cache' });
@@ -235,6 +237,7 @@ async function loadPartials(root: ParentNode = document): Promise<void> {
 /* Element builder
    -------------------------------------------------------------------------- */
 
+/** Options accepted by the {@link el} helper. */
 interface ElOptions {
   className?: string;
   text?: string;
@@ -263,11 +266,13 @@ const PAGES_URL = IS_LOCAL ? 'static/data/pages.json' : 'https://api.reacttf.org
 
 type Category = 'crimes' | 'resources' | 'about' | 'contacts';
 
+/** A hyperlink inside a page section list item. */
 interface PageLink {
   text: string;
   url: string;
 }
 
+/** One collapsible section within a secondary page. */
 interface PageSection {
   heading: string;
   url?: string;
@@ -276,6 +281,7 @@ interface PageSection {
   alert?: boolean;
 }
 
+/** Full data for a single secondary page loaded from pages.json. */
 interface PageData {
   category: Category;
   /** Key in messages.properties, so tiles and pages share one name. */
@@ -284,6 +290,7 @@ interface PageData {
   sections: PageSection[];
 }
 
+/** Shape of the top-level pages.json file. */
 interface PagesFile {
   pages: Record<string, PageData>;
 }
@@ -296,11 +303,13 @@ const CATEGORY_INFO: Record<Category, { anchor: string; titleKey: string }> = {
   contacts: { anchor: 'page.html?page=contacts', titleKey: 'nav.contacts' },
 };
 
+/** Type-guard that validates the parsed JSON has the expected `{ pages }` shape. */
 function isPagesFile(value: unknown): value is PagesFile {
   return typeof value === 'object' && value !== null
     && typeof (value as { pages?: unknown }).pages === 'object';
 }
 
+/** Fetches pages.json from the API (production) or local static file (dev). */
 async function fetchPages(): Promise<PagesFile> {
   if (location.protocol === 'file:') throw new Error('Opened from disk');
   const res = await fetch(PAGES_URL);
@@ -310,6 +319,7 @@ async function fetchPages(): Promise<PagesFile> {
   return data;
 }
 
+/** Builds the breadcrumb trail (Home > Category > Page) for a secondary page. */
 function renderBreadcrumb(page: PageData): HTMLElement {
   const category = CATEGORY_INFO[page.category];
   const crumb = (href: string | null, text: string): HTMLLIElement =>
@@ -330,6 +340,7 @@ function renderBreadcrumb(page: PageData): HTMLElement {
   ]);
 }
 
+/** Renders the coloured hero banner with the page title. */
 function renderPageHero(page: PageData): HTMLElement {
   const wrapper = el('section', { className: 'page-hero bleed', attrs: { 'data-category': page.category } });
   const inner = el('div', { className: 'page-hero-inner' }, [
@@ -339,10 +350,12 @@ function renderPageHero(page: PageData): HTMLElement {
   return wrapper;
 }
 
+/** Converts arbitrary text to a URL-safe, lowercase, hyphen-separated slug. */
 function slugify(text: string): string {
   return text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 }
 
+/** Parses Markdown-style `[text](url)` links in a string into text and anchor nodes. */
 function parseInlineLinks(text: string): Node[] {
   const nodes: Node[] = [];
   const re = /\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g;
@@ -357,6 +370,7 @@ function parseInlineLinks(text: string): Node[] {
   return nodes;
 }
 
+/** Renders the main article body with all sections, paragraphs, and lists. */
 function renderArticle(page: PageData): HTMLElement {
   const sections = page.sections.map((section) =>
     el('section', { className: `detail-section${section.alert ? ' detail-alert' : ''}` }, [
@@ -378,6 +392,7 @@ function renderArticle(page: PageData): HTMLElement {
   ]);
 }
 
+/** Renders the sidebar with related pages in the same category, or quick-links for contacts. */
 function renderRelated(slug: string, page: PageData, all: Record<string, PageData>): HTMLElement {
   const useQuickLinks = slug === 'contacts';
 
@@ -435,6 +450,7 @@ function renderRelated(slug: string, page: PageData, all: Record<string, PageDat
   ]);
 }
 
+/** Renders a simple title + body + back-link message (used for errors and not-found). */
 function renderMessage(titleKey: string, bodyKey: string): HTMLElement[] {
   return [
     el('div', { className: 'detail-message col-12 lg-8' }, [
@@ -482,6 +498,7 @@ async function renderPage(): Promise<void> {
 /* Search results (search.html?q=<query>)
    -------------------------------------------------------------------------- */
 
+/** Concatenates all searchable text from a page (title, intro, sections) into one string. */
 function collectPageText(page: PageData): string {
   const parts = [t(page.titleKey), page.intro];
   for (const section of page.sections) {
@@ -492,6 +509,7 @@ function collectPageText(page: PageData): string {
   return parts.join(' ');
 }
 
+/** Extracts a text snippet around the first match of `query`, with `<mark>` highlights. */
 function snippetAround(text: string, query: string, radius: number = 120): Node[] {
   const lower = text.toLowerCase();
   const qLower = query.toLowerCase();
@@ -524,6 +542,7 @@ function snippetAround(text: string, query: string, radius: number = 120): Node[
   return nodes;
 }
 
+/** Computes the Levenshtein (edit) distance between two strings. */
 function levenshtein(a: string, b: string): number {
   const m = a.length;
   const n = b.length;
@@ -542,6 +561,7 @@ function levenshtein(a: string, b: string): number {
   return dp[n];
 }
 
+/** Finds the closest page title or section heading to `query` using Levenshtein distance. Returns null if nothing is close enough. */
 function findDidYouMean(query: string, pages: Record<string, PageData>): string | null {
   const q = query.toLowerCase();
   const candidates: string[] = [];
@@ -588,6 +608,7 @@ function findDidYouMean(query: string, pages: Record<string, PageData>): string 
   return best || null;
 }
 
+/** Renders the search.html results page, reading the query from `?q=`. */
 function renderSearchResults(): void {
   const container = $<HTMLElement>('[data-search-results]');
   if (!container) return;
@@ -697,6 +718,7 @@ function renderSearchResults(): void {
 /* Mobile menu
    -------------------------------------------------------------------------- */
 
+/** Wires up the mobile hamburger menu toggle, dropdowns, and Escape-to-close. */
 function initMenu(): void {
   const btn = $<HTMLButtonElement>('.menu-btn');
   const nav = document.getElementById('site-nav');
@@ -752,6 +774,7 @@ const DEFAULT_CAROUSEL_OPTIONS: CarouselOptions = {
   introAutoplay: true,
 };
 
+/** DOM references needed to drive a single carousel instance. */
 interface CarouselParts {
   track: HTMLElement;
   slides: HTMLElement[];
@@ -777,6 +800,7 @@ function getCarouselParts(carousel: HTMLElement): CarouselParts | null {
   return { track, slides, prev, next, dotsEl, counter };
 }
 
+/** Initialises a carousel: prev/next buttons, dots, keyboard nav, swipe sync, and optional intro autoplay. */
 function initCarousel(
   carousel: HTMLElement,
   options: Partial<CarouselOptions> = {},
@@ -882,6 +906,7 @@ function initCarousel(
 /* Search toggle
    -------------------------------------------------------------------------- */
 
+/** Initialises the header search bar: toggle open/close, autocomplete dropdown, and form submission. */
 function initSearch(): void {
   const header = $<HTMLElement>('.header');
   const toggle = $<HTMLButtonElement>('.search-toggle');
@@ -1036,6 +1061,7 @@ function initSearch(): void {
 /* Brand letter animation
    -------------------------------------------------------------------------- */
 
+/** Wraps each letter of the brand name in a `<span>` for staggered CSS animation. */
 function initBrandLetters(): void {
   if (!document.body.hasAttribute('data-animate')) return;
   const brandName = $<HTMLElement>('.brand-name');
@@ -1054,6 +1080,7 @@ function initBrandLetters(): void {
 /* Report-a-crime (geolocation-based Google search)
    -------------------------------------------------------------------------- */
 
+/** Opens a Google search for "how to report a crime near me", using geolocation when available. */
 function openReportCrimeSearch(): void {
   const fallback = 'https://www.google.com/search?q=how+to+report+a+crime+near+me';
   if (!navigator.geolocation) { window.open(fallback, '_blank'); return; }
@@ -1068,6 +1095,7 @@ function openReportCrimeSearch(): void {
   );
 }
 
+/** Attaches click handlers to all report-a-crime links on the page. */
 function initReportCrime(): void {
   const links = [
     ...$$<HTMLElement>('#report-a-crime'),
@@ -1084,6 +1112,7 @@ function initReportCrime(): void {
 /* Dev: column overlay toggle (remove for production)
    -------------------------------------------------------------------------- */
 
+/** Dev-only: toggles a CSS column-grid overlay for layout debugging. */
 function initColumnToggle(): void {
   const toggle = $<HTMLButtonElement>('.toggle');
   if (!toggle) return;
@@ -1093,6 +1122,7 @@ function initColumnToggle(): void {
 /* Init
    -------------------------------------------------------------------------- */
 
+/** Application entry point: loads partials and messages, then initialises every UI component. */
 async function main(): Promise<void> {
   // Partials and messages load in parallel; text is applied once both are in
   await Promise.all([loadPartials(), loadMessages()]);
