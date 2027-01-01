@@ -10,9 +10,12 @@
     "media-json2csv": "node scripts/media-json2csv.js",
     "sync-pages": "node scripts/json2csv.js && node scripts/csv2json.js",
     "sync-media": "node scripts/media-csv2json.js",
-    "build": "npm run sync-pages && npm run sync-media && npm run build:css && npm run build:js",
+    "build": "npm run sync-pages && npm run sync-media && npm run build:css && npm run build:js && npm run minify",
     "build:css": "sass scss/styles.scss css/styles.css --style=expanded --source-map",
     "build:js": "tsc",
+    "minify": "npm run minify:css && npm run minify:js",
+    "minify:css": "sass scss/styles.scss css/styles.min.css --style=compressed --source-map",
+    "minify:js": "terser js/main.js --compress --mangle --source-map \"content=js/main.js.map,url=main.min.js.map\" -o js/main.min.js",
     "watch": "npm run watch:css & npm run watch:js",
     "watch:css": "sass scss/styles.scss css/styles.css --style=expanded --source-map --watch",
     "watch:js": "tsc --watch",
@@ -24,6 +27,7 @@
   "dependencies": {
     "express": "^5.3.0",
     "sass": "1.107.1",
+    "terser": "^5.51.4",
     "typescript": "7.0.2"
   }
 }
